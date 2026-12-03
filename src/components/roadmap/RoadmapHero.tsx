@@ -1,6 +1,5 @@
 "use client";
 
-import { Layers, TableProperties } from "lucide-react";
 import { LevelId, RoadmapLevel } from "./types";
 
 interface RoadmapHeroProps {
@@ -19,80 +18,95 @@ export default function RoadmapHero({
   onSelectView,
 }: RoadmapHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[#E8E8E8] dark:border-border bg-white dark:bg-surface">
-      {/* Subtle brand orange halo like on other JavaBuilder hero sections */}
+    <section className="relative overflow-hidden border-b border-border bg-surface">
+      {/* Subtle brand primary radial aura */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,90,31,0.08),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(234,88,12,0.08),transparent_60%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(249,115,22,0.12),transparent_60%)]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 pt-7 sm:px-6 sm:pt-9 lg:px-8">
         {/* Top Header & View Switcher */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-4 sm:pb-6">
-          <div className="max-w-2xl space-y-2 sm:space-y-2.5">
-            <div className="inline-flex items-center rounded-full border border-[#FFD8C7] bg-[#FFF0E8] dark:border-orange-900/50 dark:bg-orange-950/40 px-3 py-1 text-xs font-semibold text-[#FF5A1F]">
-              <span>Khung năng lực kỹ sư phần mềm</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-6">
+          <div className="max-w-2xl space-y-2.5">
+            <div className="inline-flex items-center rounded-full border border-primary-soft-border bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
+              <span>Khung năng lực kỹ sư Java Backend</span>
             </div>
 
-            <h1 className="text-xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#171717] dark:text-foreground">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-foreground">
               Lộ Trình Sự Nghiệp{" "}
-              <span className="text-[#FF5A1F]">Java Backend</span>
+              <span className="text-primary">Java Backend</span>
             </h1>
 
-            <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400 leading-relaxed">
-              Khung tiêu chuẩn kỹ thuật phân cấp từ Intern đến Senior. Định hướng kỹ năng cần học, dự án thực chiến và tiêu chí phỏng vấn cho từng giai đoạn.
+            <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
+              Từ nền tảng Java Core 12 bước đến Spring Boot Production 17 bước, phân chia rõ 5 cấp bậc Intern → Senior kèm kỹ năng trọng tâm, dự án thực chiến và câu hỏi phỏng vấn.
             </p>
           </div>
 
-          {/* View Switcher Toggle - Chuẩn style hệ thống */}
-          <div className="inline-flex rounded-xl border border-[#E8E8E8] dark:border-border bg-[#F8F8F8] dark:bg-muted/40 p-1 flex-shrink-0 self-start md:self-auto shadow-2xs">
+          {/* View Switcher Toggle */}
+          <div className="inline-flex rounded-xl border border-border bg-background p-1 flex-shrink-0 self-start md:self-auto shadow-2xs">
             <button
               type="button"
               onClick={() => onSelectView("roadmap")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${activeView === "roadmap"
-                ? "bg-[#FF5A1F] text-white shadow-xs"
-                : "text-[#64748B] hover:text-[#171717] dark:text-slate-400 dark:hover:text-foreground"
-                }`}
+              className={`inline-flex items-center rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                activeView === "roadmap"
+                  ? "bg-primary text-primary-foreground shadow-xs"
+                  : "text-text-muted hover:text-foreground"
+              }`}
             >
-              <Layers className="h-4 w-4" />
               Lộ trình chi tiết
             </button>
             <button
               type="button"
               onClick={() => onSelectView("matrix")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${activeView === "matrix"
-                ? "bg-[#FF5A1F] text-white shadow-xs"
-                : "text-[#64748B] hover:text-[#171717] dark:text-slate-400 dark:hover:text-foreground"
-                }`}
+              className={`inline-flex items-center rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                activeView === "matrix"
+                  ? "bg-primary text-primary-foreground shadow-xs"
+                  : "text-text-muted hover:text-foreground"
+              }`}
             >
-              <TableProperties className="h-4 w-4" />
               So sánh 5 Level
             </button>
           </div>
         </div>
 
-        {/* Level Underline Tabs (Scroll mượt edge-to-edge trên mobile) */}
+        {/* 5-Step Level Stepper Tabs */}
         {activeView === "roadmap" && (
-          <div className="flex space-x-3 sm:space-x-8 overflow-x-auto scrollbar-none border-t border-[#E8E8E8] dark:border-border -mx-4 px-4 sm:mx-0 sm:px-0">
-            {levels.map((lvl) => {
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pb-4 border-t border-border pt-4">
+            {levels.map((lvl, idx) => {
               const isActive = activeLevel === lvl.id;
               return (
                 <button
                   key={lvl.id}
                   type="button"
                   onClick={() => onSelectLevel(lvl.id)}
-                  className={`flex-shrink-0 flex items-center gap-1.5 sm:gap-2 py-3 sm:py-3.5 px-1 border-b-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${isActive
-                    ? "border-[#FF5A1F] text-[#FF5A1F] font-bold"
-                    : "border-transparent text-[#64748B] hover:text-[#171717] dark:text-slate-400 dark:hover:text-foreground hover:border-[#E8E8E8]"
-                    }`}
+                  className={`group flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-all cursor-pointer ${
+                    isActive
+                      ? "border-primary bg-primary-soft shadow-xs"
+                      : "border-border bg-background/60 hover:bg-muted/60 hover:border-primary/40"
+                  }`}
                 >
-                  <span>{lvl.title}</span>
                   <span
-                    className={`text-[10px] sm:text-[11px] font-normal transition ${isActive ? "text-[#FF5A1F]/80" : "text-[#64748B]/80 dark:text-slate-500"
-                      }`}
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold transition-colors ${
+                      isActive
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-surface border border-border text-text-muted group-hover:text-foreground"
+                    }`}
                   >
-                    ({lvl.vietnameseTitle})
+                    0{idx + 1}
                   </span>
+                  <div className="min-w-0">
+                    <div
+                      className={`text-xs sm:text-sm font-bold truncate ${
+                        isActive ? "text-primary" : "text-foreground"
+                      }`}
+                    >
+                      {lvl.title}
+                    </div>
+                    <div className="text-[11px] text-text-muted truncate">
+                      {lvl.vietnameseTitle}
+                    </div>
+                  </div>
                 </button>
               );
             })}

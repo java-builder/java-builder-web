@@ -235,7 +235,7 @@ export default function Home() {
             {/* Course Cards */}
             {!isLoadingCourses &&
               !coursesError &&
-              courses.slice(0, 4).map((course, index) => (
+              courses.map((course, index) => (
                 <MotionWrapper
                   key={course.id}
                   animation="fadeInUp"
