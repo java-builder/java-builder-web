@@ -637,6 +637,10 @@ export default function ChallengeDetailClient({ challenge: initialChallenge }: P
     isDayDetailLoading ||
     (isFetching && (!activeDay || !activeDay.content));
 
+  const hasFloatingTasks = Boolean(
+    activeDay && !isLockedByPaywall && activeDay.tasks && activeDay.tasks.length > 0
+  );
+
   return (
     <main className="min-h-screen bg-[#F8F8F8] dark:bg-background transition-colors duration-300">
       {/* 1. Header (Breadcrumb, Hero, Progress or CTA) */}
@@ -774,8 +778,8 @@ export default function ChallengeDetailClient({ challenge: initialChallenge }: P
         )}
       </div>
 
-      {/* Floating Right Button to Open Drawer (When day is active, not locked, and has tasks) */}
-      {activeDay && !isLockedByPaywall && activeDay.tasks && activeDay.tasks.length > 0 && (() => {
+      {/* Floating Pill Button to Open Task Drawer */}
+      {hasFloatingTasks && activeDay && (() => {
         const doneTasks = activeDay.tasks.filter((t) => t.isCompleted).length;
         const totalTasks = activeDay.tasks.length;
         const allDone = doneTasks === totalTasks;
@@ -783,25 +787,28 @@ export default function ChallengeDetailClient({ challenge: initialChallenge }: P
           <button
             type="button"
             onClick={() => setIsSideDrawerOpen(true)}
-            className="fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-white dark:bg-surface hover:bg-primary-soft/40 text-foreground p-2 pr-2.5 rounded-l-2xl shadow-lg border border-r-0 border-border hover:border-primary/40 transition-all flex flex-col items-center gap-1.5 cursor-pointer group active:scale-95"
+            className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 h-10 pl-1.5 pr-3.5 rounded-full bg-surface/95 backdrop-blur-md text-foreground border border-border hover:border-primary/50 shadow-lg hover:shadow-xl transition-all cursor-pointer group active:scale-95"
             title={`Mở danh sách nhiệm vụ (${doneTasks}/${totalTasks})`}
           >
-            <div
-              className={`w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-xs transition-transform group-hover:scale-105 ${
-                allDone ? "bg-emerald-500" : "bg-[#FF5A1F]"
+            <span
+              className={`w-7 h-7 rounded-full flex items-center justify-center text-white transition-transform group-hover:scale-105 ${
+                allDone ? "bg-success" : "bg-primary"
               }`}
             >
               {allDone ? (
-                <Check className="w-4 h-4 stroke-[2.5]" />
+                <Check className="w-3.5 h-3.5 stroke-[2.5]" />
               ) : (
-                <ListTodo className="w-4 h-4" />
+                <ListTodo className="w-3.5 h-3.5" />
               )}
-            </div>
+            </span>
+            <span className="text-xs font-semibold text-foreground whitespace-nowrap">
+              Nhiệm vụ
+            </span>
             <span
-              className={`text-[11px] font-bold tabular-nums px-1.5 py-0.5 rounded-md ${
+              className={`text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-full border ${
                 allDone
-                  ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                  : "bg-muted text-foreground group-hover:bg-primary-soft group-hover:text-primary"
+                  ? "bg-success-soft text-success border-success-border"
+                  : "bg-primary-soft text-primary border-primary-soft-border"
               }`}
             >
               {doneTasks}/{totalTasks}
@@ -849,11 +856,14 @@ export default function ChallengeDetailClient({ challenge: initialChallenge }: P
       {/* Back to top button */}
       {showBackToTop && (
         <button
+          type="button"
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#FF5A1F] text-white shadow-lg hover:bg-[#e04b16] transition-all cursor-pointer"
+          className={`fixed right-6 z-40 w-10 h-10 rounded-full bg-surface/95 backdrop-blur-md text-foreground border border-border hover:border-primary/50 hover:text-primary shadow-md hover:shadow-lg flex items-center justify-center transition-all cursor-pointer active:scale-95 ${
+            hasFloatingTasks ? "bottom-20" : "bottom-6"
+          }`}
           aria-label="Lên đầu trang"
         >
-          <ArrowUp className="w-5 h-5" />
+          <ArrowUp className="w-4 h-4" />
         </button>
       )}
     </main>
