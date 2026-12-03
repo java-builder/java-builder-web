@@ -68,12 +68,13 @@ export interface Challenge {
   tagVariant: "hot" | "new" | "pro";
   colorGradient: string;
   iconName: string;
-  enrolledCount: number;
   price?: number;
   freePreviewDays?: number;
   isFree?: boolean;
   isEnrolled?: boolean;
   isPremium?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
   phases: PhaseInfo[];
   days: DayChallenge[];
 }

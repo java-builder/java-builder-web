@@ -131,14 +131,14 @@ export default function DocumentsPage() {
       {/* 2. FILTER & LIST SECTION */}
       <section id="list" className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
         {/* System Filter Bar using standard FilterSelect */}
-        <div className="rounded-2xl border border-[#E8E8E8] dark:border-border bg-white dark:bg-surface shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#E8E8E8] dark:border-border px-5 py-3.5 flex-wrap gap-3">
+        <div className="rounded-2xl border border-border bg-surface shadow-xs">
+          <div className="flex items-center justify-between border-b border-border px-5 py-3.5 flex-wrap gap-3">
             <div className="flex items-center gap-2.5">
-              <SlidersHorizontal className="h-4 w-4 text-[#FF5A1F]" />
-              <span className="text-sm font-bold text-[#171717] dark:text-white">
+              <SlidersHorizontal className="h-4 w-4 text-primary" />
+              <span className="text-sm font-bold text-foreground">
                 {t("documentsPage.filterLabel") || "Bộ lọc tài liệu & sách"}
               </span>
-              <span className="rounded-full bg-[#FFF0E8] dark:bg-orange-950/40 border border-[#FFD8C7] dark:border-orange-900/50 px-2.5 py-0.5 text-xs font-semibold text-[#FF5A1F]">
+              <span className="rounded-full bg-primary-soft border border-primary-soft-border px-2.5 py-0.5 text-xs font-semibold text-primary">
                 {loading ? "Đang tải..." : `${documents.length} tài liệu`}
               </span>
             </div>
@@ -147,7 +147,7 @@ export default function DocumentsPage() {
               <button
                 type="button"
                 onClick={handleClear}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#64748B] hover:text-[#FF5A1F] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-primary transition-colors cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
                 <span>Đặt lại</span>
@@ -160,13 +160,13 @@ export default function DocumentsPage() {
               {/* Search Input */}
               <div className="sm:col-span-8 lg:col-span-9">
                 <form onSubmit={handleSearchSubmit} className="relative">
-                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
                   <input
                     type="text"
                     placeholder={t("documentsPage.searchPlaceholder") || "Tìm kiếm sách, tài liệu, hướng dẫn..."}
                     value={searchText}
                     onChange={(e) => setSearchText(e.target.value)}
-                    className="h-10 w-full rounded-xl border border-[#E8E8E8] dark:border-border bg-slate-50 dark:bg-background py-2 pl-9 pr-3 text-xs sm:text-sm text-[#171717] dark:text-white placeholder:text-[#64748B] focus:border-[#FF5A1F] focus:bg-white dark:focus:bg-surface focus:outline-none focus:ring-2 focus:ring-[#FF5A1F]/20 transition-all"
+                    className="h-10 w-full rounded-xl border border-border bg-background py-2 pl-9 pr-3 text-xs sm:text-sm text-foreground placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                   />
                 </form>
               </div>
@@ -178,9 +178,10 @@ export default function DocumentsPage() {
                   onChange={(val) => setSelectedType(String(val))}
                   options={typeOptions}
                   placeholder={t("documentsPage.allTypes") || "Loại tài liệu: Tất cả"}
-                  icon={<BookOpen className="h-3.5 w-3.5 text-[#64748B] shrink-0" />}
+                  icon={<BookOpen className="h-3.5 w-3.5 text-text-muted shrink-0" />}
                   clearable={Boolean(selectedType)}
-                  size="md"
+                  size="lg"
+                  triggerClassName="bg-background hover:bg-muted/60 text-xs sm:text-sm"
                 />
               </div>
             </div>

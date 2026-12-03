@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Clock, Users, ArrowRight } from "lucide-react";
+import { Clock, ArrowRight, CalendarDays, CheckCircle2 } from "lucide-react";
 import { Challenge } from "@/app/challenges/types";
 import { ChallengeLevel } from "@/types/challenge";
+import { useI18n } from "@/contexts/I18nContext";
+import { formatRelativeTime } from "@/utils/dateUtils";
 
 interface ChallengeCardProps {
   challenge: Challenge;
@@ -40,11 +42,13 @@ export const LEVEL_STYLES: Record<ChallengeLevel, { label: string; className: st
 };
 
 export function ChallengeCard({ challenge, userProgress }: ChallengeCardProps) {
+  const { t } = useI18n();
   const isEnrolled = !!userProgress && userProgress.completedCount > 0;
   const progressPercent = userProgress
     ? Math.round((userProgress.completedCount / challenge.totalDays) * 100)
     : 0;
   const levelStyle = LEVEL_STYLES[challenge.level] || LEVEL_STYLES.JUNIOR;
+  const relativeDate = formatRelativeTime(challenge.updatedAt || challenge.createdAt, t);
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E8E8] dark:border-border bg-white dark:bg-surface shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#FF5A1F]/5">
@@ -110,8 +114,8 @@ export function ChallengeCard({ challenge, userProgress }: ChallengeCardProps) {
       {/* Card Body */}
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5 space-y-4">
         <div className="space-y-3">
-          {/* Level & Participants row */}
-          <div className="flex items-center justify-between text-xs">
+          {/* Level & Real Metadata row */}
+          <div className="flex items-center justify-between gap-2 text-xs">
             {levelStyle && (
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium ${levelStyle.className}`}
@@ -121,10 +125,17 @@ export function ChallengeCard({ challenge, userProgress }: ChallengeCardProps) {
               </span>
             )}
 
-            <span className="text-[#64748B] dark:text-slate-400 flex items-center gap-1 font-medium">
-              <Users className="w-3.5 h-3.5" />
-              {challenge.enrolledCount.toLocaleString()} người học
-            </span>
+            {challenge.isEnrolled || isEnrolled ? (
+              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-400 px-2.5 py-0.5 text-[11px] font-semibold">
+                <CheckCircle2 className="w-3 h-3" />
+                Đã tham gia
+              </span>
+            ) : (
+              <span className="text-[#64748B] dark:text-slate-400 flex items-center gap-1 font-medium">
+                <CalendarDays className="w-3.5 h-3.5" />
+                {relativeDate || `Lộ trình ${challenge.totalDays} ngày`}
+              </span>
+            )}
           </div>
 
           {/* Title (Linkable) */}

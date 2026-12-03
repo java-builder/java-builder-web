@@ -107,7 +107,7 @@ export const FilterSelect = <T = string | number, O = T>({
     size === "sm"
       ? "h-8 text-xs px-2.5"
       : size === "lg"
-        ? "h-10 text-base px-3.5"
+        ? "h-10 text-sm px-3.5"
         : "h-9 text-sm px-3";
 
   return (
@@ -118,9 +118,9 @@ export const FilterSelect = <T = string | number, O = T>({
         disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
         data-invalid={error ? "true" : undefined}
-        className={`flex w-full items-center justify-between rounded-xl border bg-surface text-foreground shadow-xs transition-colors hover:bg-slate-50 dark:hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${heightClass} ${
+        className={`flex w-full items-center justify-between rounded-xl border bg-surface text-foreground shadow-xs transition-colors hover:bg-muted/60 focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${heightClass} ${
           error
-            ? "border-red-500 focus:ring-red-500 dark:border-red-500"
+            ? "border-error focus:ring-error"
             : isOpen
               ? "ring-2 ring-primary/30 border-primary"
               : "border-border"
@@ -132,12 +132,12 @@ export const FilterSelect = <T = string | number, O = T>({
             <div className="flex items-center gap-1.5 overflow-hidden">
               {selectedOption.badge}
               {selectedOption.icon}
-              <span className="font-medium text-slate-900 dark:text-slate-100 truncate whitespace-nowrap">
+              <span className="font-medium text-foreground truncate whitespace-nowrap">
                 {selectedOption.label}
               </span>
             </div>
           ) : (
-            <span className="text-slate-400 dark:text-slate-500 truncate whitespace-nowrap">
+            <span className="text-text-muted truncate whitespace-nowrap">
               {placeholder}
             </span>
           )}
@@ -147,15 +147,15 @@ export const FilterSelect = <T = string | number, O = T>({
           {clearable && value !== "" && value !== undefined && value !== null && (
             <span
               onClick={handleClear}
-              className="flex h-4 w-4 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-muted hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer"
+              className="flex h-4 w-4 items-center justify-center rounded-full text-text-muted hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
               title="Xóa"
             >
               <X className="h-3 w-3" />
             </span>
           )}
           <ChevronDown
-            className={`h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-slate-500 transition-transform duration-200 ${
-              isOpen ? "rotate-180 text-slate-900 dark:text-slate-100" : ""
+            className={`h-3.5 w-3.5 shrink-0 text-text-muted transition-transform duration-200 ${
+              isOpen ? "rotate-180 text-foreground" : ""
             }`}
           />
         </div>
@@ -171,14 +171,14 @@ export const FilterSelect = <T = string | number, O = T>({
           {/* Optional Live Search Box */}
           {isSearchEnabled && (
             <div className="relative mb-1 p-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted" />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full rounded-lg border border-border bg-white dark:bg-background py-1 pl-8 pr-3 text-xs text-foreground placeholder:text-text-muted dark:placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                className="w-full rounded-lg border border-border bg-background py-1 pl-8 pr-3 text-xs text-foreground placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
               />
             </div>
           )}
