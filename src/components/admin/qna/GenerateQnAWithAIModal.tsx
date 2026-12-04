@@ -337,10 +337,10 @@ export default function GenerateQnAWithAIModal({ isOpen, onClose, onSuccess }: G
   const activeGroup = BACKEND_ROADMAP_GROUPS.find((g) => g.id === activeGroupId) || BACKEND_ROADMAP_GROUPS[0];
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-surface border border-border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+      <div className="bg-surface border border-border rounded-2xl w-full max-w-5xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Sleek Minimal Header */}
-        <div className="px-5 py-3.5 border-b border-border flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-muted/20">
           <div className="flex items-center gap-2.5">
             <div className="p-2 bg-primary-soft text-primary dark:bg-orange-950/40 dark:text-orange-400 border border-primary/20 rounded-xl">
               <Wand2 className="w-4.5 h-4.5" />
@@ -363,7 +363,7 @@ export default function GenerateQnAWithAIModal({ isOpen, onClose, onSuccess }: G
         </div>
 
         {/* Modal Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 space-y-5">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5">
           {error && (
             <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/20 flex items-center gap-2 text-xs text-destructive">
               <AlertCircle className="w-4 h-4 shrink-0" />
@@ -372,7 +372,7 @@ export default function GenerateQnAWithAIModal({ isOpen, onClose, onSuccess }: G
           )}
 
           {/* Section 1: Template Type & Difficulty Selector */}
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Post Type Selector Pills */}
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
@@ -463,7 +463,7 @@ export default function GenerateQnAWithAIModal({ isOpen, onClose, onSuccess }: G
             </div>
 
             {/* Active Group Topic List Cards */}
-            <div className="space-y-1.5 pt-1">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
               {activeGroup.topics.map((tItem, idx) => {
                 const isSelected = topic === tItem.title;
                 return (
@@ -524,7 +524,7 @@ export default function GenerateQnAWithAIModal({ isOpen, onClose, onSuccess }: G
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Nhập bối cảnh dự án, yêu cầu cụ thể, gợi ý hướng tiếp cận hoặc cách bạn muốn AI thiết kế bài viết..."
-                className="w-full px-3.5 py-2.5 bg-background border border-input rounded-full text-foreground text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-sm resize-none"
+                className="w-full px-4 py-2.5 bg-background border border-input rounded-2xl text-foreground text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-sm resize-none"
               />
             </div>
 
@@ -711,7 +711,7 @@ export default function GenerateQnAWithAIModal({ isOpen, onClose, onSuccess }: G
                   value={content}
                   onChange={(val) => setContent(val)}
                   placeholder="Nhập nội dung bài viết bằng định dạng Markdown..."
-                  height={360}
+                  height={420}
                 />
               </div>
             </div>
@@ -719,7 +719,7 @@ export default function GenerateQnAWithAIModal({ isOpen, onClose, onSuccess }: G
         </form>
 
         {/* Modal Footer */}
-        <div className="px-5 py-3.5 border-t border-border flex items-center justify-end gap-2.5 bg-muted/20">
+        <div className="px-6 py-4 border-t border-border flex items-center justify-end gap-2.5 bg-muted/20">
           <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={isSubmitting || isGeneratingAI} className="rounded-full px-4 border border-border cursor-pointer">
             Hủy bỏ
           </Button>
