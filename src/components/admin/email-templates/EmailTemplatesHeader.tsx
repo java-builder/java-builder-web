@@ -2,16 +2,21 @@
 
 import { Plus, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { useI18n } from "@/contexts/I18nContext";
 
 interface EmailTemplatesHeaderProps {
   totalCount: number;
   onCreate: () => void;
+  onRefresh?: () => void;
+  isLoading?: boolean;
 }
 
 export default function EmailTemplatesHeader({
   totalCount,
   onCreate,
+  onRefresh,
+  isLoading,
 }: EmailTemplatesHeaderProps) {
   const { t } = useI18n();
 
@@ -32,10 +37,13 @@ export default function EmailTemplatesHeader({
           {t("admin.emailTemplates.pageSubtitle")}
         </p>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-wrap">
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary-soft border border-primary/20 px-3 py-1 text-xs font-semibold text-primary dark:bg-orange-950/40 dark:text-orange-400">
           {totalCount.toLocaleString()} {t("admin.emailTemplates.colName")}
         </span>
+        {onRefresh && (
+          <RefreshButton onClick={onRefresh} isLoading={isLoading} />
+        )}
         <Button onClick={onCreate} variant="accent" className="gap-1.5 h-9 cursor-pointer">
           <Plus className="h-4 w-4" />
           {t("admin.emailTemplates.createBtn")}

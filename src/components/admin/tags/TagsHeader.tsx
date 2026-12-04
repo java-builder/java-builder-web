@@ -2,14 +2,22 @@
 
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { useI18n } from "@/contexts/I18nContext";
 
 interface TagsHeaderProps {
   totalCount: number;
   onCreate: () => void;
+  onRefresh?: () => void;
+  isLoading?: boolean;
 }
 
-export default function TagsHeader({ totalCount, onCreate }: TagsHeaderProps) {
+export default function TagsHeader({
+  totalCount,
+  onCreate,
+  onRefresh,
+  isLoading,
+}: TagsHeaderProps) {
   const { t } = useI18n();
 
   return (
@@ -22,10 +30,13 @@ export default function TagsHeader({ totalCount, onCreate }: TagsHeaderProps) {
           {t("admin.tags.pageSubtitle")}
         </p>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-wrap">
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary-soft border border-primary/20 px-3 py-1 text-xs font-semibold text-primary dark:bg-orange-950/40 dark:text-orange-400">
           {totalCount.toLocaleString()} {t("admin.tags.colName")}
         </span>
+        {onRefresh && (
+          <RefreshButton onClick={onRefresh} isLoading={isLoading} />
+        )}
         <Button
           onClick={onCreate}
           variant="accent"

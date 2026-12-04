@@ -31,6 +31,7 @@ import {
   SubscriptionMobileCard,
   SubscriptionTable,
 } from "@/components/admin/user-subscriptions";
+import { RefreshButton } from "@/components/ui/refresh-button";
 
 const PAGE_SIZE = 10;
 
@@ -284,6 +285,13 @@ export default function AdminUserSubscriptionsPage() {
             </span>{" "}
             subscription
           </span>
+          <RefreshButton
+            onClick={() => {
+              refetch();
+              fetchStats();
+            }}
+            isLoading={isLoading || isStatsLoading}
+          />
           <Button
             type="button"
             variant="accent"

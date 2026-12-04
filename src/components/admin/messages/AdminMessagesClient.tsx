@@ -23,6 +23,7 @@ import { BEMessageType, ChatMessageResponse, MessageAttachmentRequest } from "@/
 import { useWebSocket } from "@/components/providers/PresenceProvider";
 import { useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
+import { RefreshButton } from "@/components/ui/refresh-button";
 
 export default function AdminMessagesClient() {
   const currentUser = useChatCurrentUser();
@@ -38,6 +39,7 @@ export default function AdminMessagesClient() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [mutedConvIds, setMutedConvIds] = useState<string[]>([]);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const handleToggleMute = useCallback((convId: string) => {
     setMutedConvIds((prev) => {
@@ -89,45 +91,82 @@ export default function AdminMessagesClient() {
     });
   }, [activeConversationId]);
 
+  const mapApiMessages = useCallback((pageData: ChatMessageResponse[]): ChatMessage[] => {
+    const converted: ChatMessage[] = pageData.map((item) => {
+      const firstAtt = item.attachments?.[0];
+      let type: MessageType = "text";
+      if (item.messageType === "IMAGE") type = "image";
+      else if (item.messageType === "VIDEO") type = "video";
+      else if (item.messageType === "FILE") type = "file";
+
+      return {
+        id: item.id,
+        senderId: item.senderId,
+        senderName: item.senderName,
+        senderAvatar: item.senderAvatar,
+        conversationId: item.conversationId,
+        type,
+        content: item.content || "",
+        mediaUrl: firstAtt?.attachmentUrl,
+        attachments: item.attachments,
+        fileData: firstAtt
+          ? {
+            name: firstAtt.attachmentName,
+            size: (firstAtt.attachmentSize / (1024 * 1024)).toFixed(1) + " MB",
+            fileType: firstAtt.attachmentType === "IMAGE" ? "image" : "pdf",
+            url: firstAtt.attachmentUrl,
+          }
+          : undefined,
+        timestamp: item.createdAt || "Vừa xong",
+        isRead: true,
+      };
+    });
+
+    converted.reverse();
+    return converted;
+  }, []);
+
+  const fetchConversations = useCallback(async () => {
+    const res = await conversationApi.getMyConversations(1, 50);
+    const list = res?.data?.data || [];
+    const converted: Conversation[] = list.map((item) => ({
+      id: item.id,
+      type: item.conversationType || "PRIVATE",
+      name: item.name || "Cuộc trò chuyện",
+      avatar:
+        item.conversationAvatar ||
+        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=150&auto=format&fit=crop&q=80",
+      members: [],
+      unreadCount: item.unreadCount || 0,
+      lastMessage: item.lastMessage
+        ? {
+          id: `msg_last_${item.id}`,
+          conversationId: item.id,
+          senderId: "",
+          senderName: item.lastMessageSender,
+          content: item.lastMessage,
+          timestamp: item.lastMessageTime || "Vừa xong",
+          type: "text",
+        }
+        : undefined,
+    }));
+    setConversations(converted);
+  }, []);
+
   // Initial Fetch Conversations from Backend API
   useEffect(() => {
     let isMounted = true;
 
-    conversationApi.getMyConversations(1, 50)
-      .then((res) => {
-        if (!isMounted) return;
-        const list = res?.data?.data || [];
-        const converted: Conversation[] = list.map((item) => ({
-          id: item.id,
-          type: item.conversationType || "PRIVATE",
-          name: item.name || "Cuộc trò chuyện",
-          avatar:
-            item.conversationAvatar ||
-            "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=150&auto=format&fit=crop&q=80",
-          members: [],
-          unreadCount: item.unreadCount || 0,
-          lastMessage: item.lastMessage
-            ? {
-              id: `msg_last_${item.id}`,
-              conversationId: item.id,
-              senderId: "",
-              senderName: item.lastMessageSender,
-              content: item.lastMessage,
-              timestamp: item.lastMessageTime || "Vừa xong",
-              type: "text",
-            }
-            : undefined,
-        }));
-        setConversations(converted);
-      })
-      .catch((err) => {
+    fetchConversations().catch((err) => {
+      if (isMounted) {
         console.error("Lỗi khi tải danh sách cuộc trò chuyện Admin:", err);
-      });
+      }
+    });
 
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [fetchConversations]);
 
   // Fetch Message History when Active Conversation Changes
   useEffect(() => {
@@ -139,37 +178,7 @@ export default function AdminMessagesClient() {
       .then((res) => {
         if (!isMounted) return;
         const pageData = res?.data?.data || [];
-        const convertedMessages: ChatMessage[] = pageData.map((item) => {
-          const firstAtt = item.attachments?.[0];
-          let type: MessageType = "text";
-          if (item.messageType === "IMAGE") type = "image";
-          else if (item.messageType === "VIDEO") type = "video";
-          else if (item.messageType === "FILE") type = "file";
-
-          return {
-            id: item.id,
-            senderId: item.senderId,
-            senderName: item.senderName,
-            senderAvatar: item.senderAvatar,
-            conversationId: item.conversationId,
-            type,
-            content: item.content || "",
-            mediaUrl: firstAtt?.attachmentUrl,
-            attachments: item.attachments,
-            fileData: firstAtt
-              ? {
-                name: firstAtt.attachmentName,
-                size: (firstAtt.attachmentSize / (1024 * 1024)).toFixed(1) + " MB",
-                fileType: firstAtt.attachmentType === "IMAGE" ? "image" : "pdf",
-                url: firstAtt.attachmentUrl,
-              }
-              : undefined,
-            timestamp: item.createdAt || "Vừa xong",
-            isRead: true,
-          };
-        });
-
-        convertedMessages.reverse();
+        const convertedMessages = mapApiMessages(pageData);
 
         setMessagesMap((prev) => ({
           ...prev,
@@ -201,7 +210,26 @@ export default function AdminMessagesClient() {
     return () => {
       isMounted = false;
     };
-  }, [activeConversationId, queryClient]);
+  }, [activeConversationId, queryClient, mapApiMessages]);
+
+  const handleRefresh = useCallback(async () => {
+    setIsRefreshing(true);
+    try {
+      await fetchConversations();
+      if (activeConversationId) {
+        const res = await chatMessageApi.getMessagesByConversationId(activeConversationId, 1, 50);
+        const convertedMessages = mapApiMessages(res?.data?.data || []);
+        setMessagesMap((prev) => ({
+          ...prev,
+          [activeConversationId]: convertedMessages,
+        }));
+      }
+    } catch (err) {
+      console.error("Lỗi khi làm mới tin nhắn Admin:", err);
+    } finally {
+      setIsRefreshing(false);
+    }
+  }, [activeConversationId, fetchConversations, mapApiMessages]);
 
   const activeConversationIdRef = useRef(activeConversationId);
   useEffect(() => {
@@ -575,6 +603,12 @@ export default function AdminMessagesClient() {
 
   return (
     <div className="flex flex-col h-full w-full bg-background overflow-hidden relative">
+      {/* Top Toolbar */}
+      <div className="flex items-center justify-between border-b border-border bg-surface px-4 py-2.5 shrink-0">
+        <span className="text-sm font-semibold text-foreground">Tin nhắn &amp; Hỗ trợ</span>
+        <RefreshButton onClick={handleRefresh} isLoading={isRefreshing} />
+      </div>
+
       {/* Main Split Layout */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Sidebar */}

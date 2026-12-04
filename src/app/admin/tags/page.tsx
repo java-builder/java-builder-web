@@ -72,7 +72,12 @@ export default function TagsPage() {
 
   return (
     <div className="space-y-4 p-4 sm:space-y-6 sm:p-6">
-      <TagsHeader totalCount={tags.length} onCreate={() => setIsCreateOpen(true)} />
+      <TagsHeader
+        totalCount={tags.length}
+        onCreate={() => setIsCreateOpen(true)}
+        onRefresh={() => fetchTags(searchQuery)}
+        isLoading={isLoading}
+      />
 
       <TagsSearchBar
         searchQuery={searchQuery}

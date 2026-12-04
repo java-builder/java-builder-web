@@ -88,6 +88,8 @@ export default function EmailTemplatesPage() {
       <EmailTemplatesHeader
         totalCount={templates.length}
         onCreate={handleOpenCreate}
+        onRefresh={fetchTemplates}
+        isLoading={isLoading}
       />
 
       <EmailTemplatesSearchBar

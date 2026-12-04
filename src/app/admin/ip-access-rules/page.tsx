@@ -6,6 +6,7 @@ import { CreateRuleModal } from "@/components/admin/ip-access-rules/CreateRuleMo
 import { EditRuleModal } from "@/components/admin/ip-access-rules/EditRuleModal";
 import ConfirmModal from "@/components/ui/confirm-modal";
 import { Button } from "@/components/ui/button";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { CloudflareAccessRule } from "@/types/cloudflare";
 import { ChevronDown, Pencil, Trash2, ChevronLeft, ChevronRight } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
@@ -45,6 +46,7 @@ export default function AdminIpAccessRulesPage() {
     getModeBadge,
     getValuePlaceholder,
     blockedCount,
+    refresh,
   } = useIpAccessRules();
 
   return (
@@ -61,12 +63,15 @@ export default function AdminIpAccessRulesPage() {
             {t("admin.ipAccessRules.pageSubtitle")}
           </p>
         </div>
-        <button
-          onClick={() => setShowCreateModal(true)}
-          className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-full bg-primary text-white hover:bg-primary-hover transition-all cursor-pointer"
-        >
-          {t("admin.ipAccessRules.addRuleBtn")}
-        </button>
+        <div className="flex items-center gap-2">
+          <RefreshButton onClick={refresh} isLoading={isLoading} />
+          <button
+            onClick={() => setShowCreateModal(true)}
+            className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-full bg-primary text-white hover:bg-primary-hover transition-all cursor-pointer"
+          >
+            {t("admin.ipAccessRules.addRuleBtn")}
+          </button>
+        </div>
       </div>
 
       <div className="bg-surface border border-border rounded-2xl p-5 mb-6 shadow-xs">

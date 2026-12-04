@@ -24,7 +24,12 @@ export default function RolesPage() {
 
   return (
     <div className="space-y-4 p-4 sm:space-y-6 sm:p-6">
-      <RolesHeader totalCount={roles.length} onCreate={() => setIsCreateOpen(true)} />
+      <RolesHeader
+        totalCount={roles.length}
+        onCreate={() => setIsCreateOpen(true)}
+        onRefresh={refresh}
+        isLoading={isLoading}
+      />
 
       <RolesSearchBar
         searchQuery={searchQuery}

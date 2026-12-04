@@ -52,6 +52,7 @@ export default function PushNotificationManager() {
   const [pushList, setPushList] = useState<PushNotificationItem[]>(INITIAL_PUSHES);
   const [subscribedUsers, setSubscribedUsers] = useState<SubscribedUser[]>([]);
   const [totalSubscribers, setTotalSubscribers] = useState<number>(0);
+  const [isLoadingSubscribers, setIsLoadingSubscribers] = useState(false);
   const [selectedPush, setSelectedPush] = useState<PushNotificationItem | null>(null);
   const [directPushUser, setDirectPushUser] = useState<SubscribedUser | null>(null);
 
@@ -65,6 +66,7 @@ export default function PushNotificationManager() {
   const [selectedUser, setSelectedUser] = useState<SubscribedUser | null>(null);
 
   const fetchSubscribers = useCallback(async (keyword?: string) => {
+    setIsLoadingSubscribers(true);
     try {
       const response = await fcmService.getSubscribedUsers(keyword, 1, 20);
       console.log("FCM Subscribed Users API Response:", response);
@@ -76,6 +78,8 @@ export default function PushNotificationManager() {
       }
     } catch (error) {
       console.error("Failed to load FCM subscribers from API:", error);
+    } finally {
+      setIsLoadingSubscribers(false);
     }
   }, []);
 
@@ -168,6 +172,8 @@ export default function PushNotificationManager() {
           setSelectedUser(null);
           setActiveTab("create");
         }}
+        onRefresh={() => fetchSubscribers(debouncedSearch)}
+        isLoading={isLoadingSubscribers}
       />
 
       {/* Stats Cards */}

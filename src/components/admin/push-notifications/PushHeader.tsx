@@ -3,14 +3,22 @@
 import React from "react";
 import { Radio, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { useI18n } from "@/contexts/I18nContext";
 
 interface PushHeaderProps {
   totalCount: number;
   onOpenCreate: () => void;
+  onRefresh?: () => void;
+  isLoading?: boolean;
 }
 
-export default function PushHeader({ totalCount, onOpenCreate }: PushHeaderProps) {
+export default function PushHeader({
+  totalCount,
+  onOpenCreate,
+  onRefresh,
+  isLoading,
+}: PushHeaderProps) {
   const { t } = useI18n();
 
   return (
@@ -25,10 +33,14 @@ export default function PushHeader({ totalCount, onOpenCreate }: PushHeaderProps
         </p>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
         <span className="whitespace-nowrap rounded-full bg-primary-soft border border-primary/20 px-3 py-1 text-xs font-semibold text-primary dark:bg-orange-950/40 dark:text-orange-400">
           {totalCount} {t("admin.pushNotifications.colTitle")}
         </span>
+
+        {onRefresh && (
+          <RefreshButton onClick={onRefresh} isLoading={isLoading} />
+        )}
 
         <Button
           type="button"

@@ -6,12 +6,13 @@ import { StatCard } from "@/components/admin/dashboard/StatCard";
 import { RecentActivities } from "@/components/admin/dashboard/RecentActivities";
 import { ActiveUsersWidget } from "@/components/admin/dashboard/ActiveUsersWidget";
 import { useI18n } from "@/contexts/I18nContext";
+import { RefreshButton } from "@/components/ui/refresh-button";
 
 import { Users, UserPlus, BookOpen, GraduationCap } from "lucide-react";
 
 function AdminDashboardContent() {
   const { t } = useI18n();
-  const { overview, loading } = useAdminOverviewContext();
+  const { overview, loading, refetch } = useAdminOverviewContext();
 
   const stats = [
     {
@@ -49,9 +50,12 @@ function AdminDashboardContent() {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
-      <div>
-        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-foreground">{t("admin.dashboard.welcome")}</h1>
-        <p className="mt-1 sm:mt-2 text-sm sm:text-base text-muted-foreground">{t("admin.dashboard.subtitle")}</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-foreground">{t("admin.dashboard.welcome")}</h1>
+          <p className="mt-1 sm:mt-2 text-sm sm:text-base text-muted-foreground">{t("admin.dashboard.subtitle")}</p>
+        </div>
+        <RefreshButton onClick={refetch} isLoading={loading} className="self-start sm:self-auto" />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5 lg:gap-6">

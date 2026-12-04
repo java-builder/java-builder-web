@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Plus, Search, HelpCircle, CheckCircle2, AlertCircle, Sparkles, MessageSquare, Eye, Edit3, Trash2, Tag, Calendar, Wand2, Clock, Bug, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { FilterSelect } from "@/components/ui/select";
 import { Pagination } from "@/components/ui/pagination";
 import { postService } from "@/services/post.service";
@@ -128,6 +129,13 @@ export default function AdminQnAPage() {
           </p>
         </div>
         <div className="flex items-center gap-2.5 flex-wrap">
+          <RefreshButton
+            onClick={() => {
+              fetchPosts();
+              fetchCategories();
+            }}
+            isLoading={isLoading}
+          />
           <Button
             onClick={() => setIsAIModalOpen(true)}
             variant="outline"

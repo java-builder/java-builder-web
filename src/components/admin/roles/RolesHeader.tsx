@@ -2,14 +2,17 @@
 
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { useI18n } from "@/contexts/I18nContext";
 
 interface RolesHeaderProps {
   totalCount: number;
   onCreate: () => void;
+  onRefresh?: () => void;
+  isLoading?: boolean;
 }
 
-export default function RolesHeader({ totalCount, onCreate }: RolesHeaderProps) {
+export default function RolesHeader({ totalCount, onCreate, onRefresh, isLoading }: RolesHeaderProps) {
   const { t } = useI18n();
 
   return (
@@ -28,15 +31,20 @@ export default function RolesHeader({ totalCount, onCreate }: RolesHeaderProps) 
         </p>
       </div>
 
-      <Button
-        type="button"
-        variant="accent"
-        onClick={onCreate}
-        className="gap-1.5"
-      >
-        <Plus className="h-4 w-4" />
-        {t("admin.roles.createRoleBtn")}
-      </Button>
+      <div className="flex items-center gap-2 shrink-0">
+        {onRefresh && (
+          <RefreshButton onClick={onRefresh} isLoading={isLoading} />
+        )}
+        <Button
+          type="button"
+          variant="accent"
+          onClick={onCreate}
+          className="gap-1.5"
+        >
+          <Plus className="h-4 w-4" />
+          {t("admin.roles.createRoleBtn")}
+        </Button>
+      </div>
     </div>
   );
 }

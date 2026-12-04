@@ -248,5 +248,6 @@ export function useIpAccessRules() {
     getModeBadge,
     getValuePlaceholder,
     blockedCount,
+    refresh: refreshRulesAndStats,
   };
 }

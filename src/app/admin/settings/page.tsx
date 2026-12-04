@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useUser } from "@/hooks/useUser";
 import { useI18n } from "@/contexts/I18nContext";
+import { useSettingsContext } from "@/contexts/SettingsContext";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import SecurityTab from "@/components/profile/SecurityTab";
 import AppearanceTab from "@/components/admin/settings/AppearanceTab";
 import LanguageTab from "@/components/admin/settings/LanguageTab";
@@ -13,8 +15,20 @@ type Tab = "security" | "appearance" | "language";
 
 export default function AdminSettingsPage() {
   const { t } = useI18n();
-  const { user, loading, error, updateUser } = useUser();
+  const { user, loading, error, updateUser, refetch } = useUser();
+  const { loadSettings } = useSettingsContext();
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>("security");
+
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    try {
+      refetch();
+      await loadSettings();
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
 
   const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
     {
@@ -108,13 +122,19 @@ export default function AdminSettingsPage() {
       </nav>
 
       {/* Header */}
-      <div className="bg-surface rounded-2xl p-6 sm:p-8 border border-border shadow-sm">
-        <h1 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
-          {t("admin.settings.pageTitle")}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {t("admin.settings.pageSubtitle")}
-        </p>
+      <div className="bg-surface rounded-2xl p-6 sm:p-8 border border-border shadow-sm flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
+            {t("admin.settings.pageTitle")}
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {t("admin.settings.pageSubtitle")}
+          </p>
+        </div>
+        <RefreshButton
+          onClick={handleRefresh}
+          isLoading={loading || isRefreshing}
+        />
       </div>
 
       {/* Tabs + Content */}

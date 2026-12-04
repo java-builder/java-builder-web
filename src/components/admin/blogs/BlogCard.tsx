@@ -12,7 +12,7 @@ import {
 import { Blog, BlogTypeDisplayNames } from "@/types/blog";
 import BlogTypeIcon from "./BlogTypeIcon";
 import MarkdownRenderer from "@/components/ui/markdown-viewer";
-import { formatApiDate } from "@/utils/dateUtils";
+import { formatReadableDate, formatReadableDateTime } from "@/utils/dateUtils";
 import { Button } from "@/components/ui/button";
 
 interface BlogCardProps {
@@ -128,8 +128,11 @@ export default function BlogCard({
             <MessageSquare className="h-3.5 w-3.5" />
             {blog.commentCount}
           </span>
-          <span className="ml-auto truncate text-muted-foreground/80">
-            {formatApiDate(blog.createdAt)}
+          <span
+            className="ml-auto truncate tabular-nums text-muted-foreground/80"
+            title={blog.createdAt ? formatReadableDateTime(blog.createdAt) : undefined}
+          >
+            {blog.createdAt ? formatReadableDate(blog.createdAt) : "-"}
           </span>
         </div>
 
@@ -152,25 +155,25 @@ export default function BlogCard({
             variant="outline"
             size="sm"
             onClick={() => onEdit(blog)}
-            className="flex-1"
+            className="flex-1 hover:text-primary"
           >
             <Pencil className="h-3.5 w-3.5" />
             Sửa
           </Button>
           <Button
             type="button"
-            variant="destructive"
+            variant="outline"
             size="sm"
             onClick={() => onDelete(blog.id, blog.title)}
             disabled={isDeleting}
-            className="flex-1"
+            className="flex-1 border-destructive/25 text-destructive hover:bg-destructive/10 hover:border-destructive/40 hover:text-destructive dark:bg-surface"
           >
             {isDeleting ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
               <Trash2 className="h-3.5 w-3.5" />
             )}
-            {isDeleting ? "Đang xoá..." : "Xoá"}
+            {isDeleting ? "Đang xóa..." : "Xóa"}
           </Button>
         </div>
       </div>

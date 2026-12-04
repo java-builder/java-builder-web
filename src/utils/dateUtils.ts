@@ -11,13 +11,13 @@ export const parseDate = (dateString: string | null | undefined): Date | null =>
   }
 
   const parts = dateString.split(/[- :]/);
-  if (parts.length === 6) {
+  if (parts.length >= 3 && parts[0].length <= 2 && parts[2].length === 4) {
     const day = parseInt(parts[0], 10);
     const month = parseInt(parts[1], 10) - 1;
     const year = parseInt(parts[2], 10);
-    const hour = parseInt(parts[3], 10);
-    const minute = parseInt(parts[4], 10);
-    const second = parseInt(parts[5], 10);
+    const hour = parts[3] ? parseInt(parts[3], 10) : 0;
+    const minute = parts[4] ? parseInt(parts[4], 10) : 0;
+    const second = parts[5] ? parseInt(parts[5], 10) : 0;
 
     const parsed = new Date(year, month, day, hour, minute, second);
     if (!isNaN(parsed.getTime())) {
@@ -53,18 +53,28 @@ export const formatDate = (
 
 export const formatDateTime = (
   dateString: string | null | undefined,
-  locale: string = "vi-VN"
+  locale?: string
 ): string => {
   const date = parseDate(dateString);
-  if (!date) return "-";
+  if (!date) return dateString ? dateString : "-";
 
-  return date.toLocaleString(locale, {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  if (locale) {
+    return date.toLocaleString(locale, {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = date.getFullYear();
+  const hour = String(date.getHours()).padStart(2, "0");
+  const minute = String(date.getMinutes()).padStart(2, "0");
+
+  return `${day}/${month}/${year} ${hour}:${minute}`;
 };
 
 export const formatRelativeTime = (
@@ -107,5 +117,7 @@ export const formatShortDate = formatDate;
 export const formatReadableDate = formatDate;
 export const formatReadableDateTime = formatDateTime;
 export const formatLocaleString = formatDateTime;
-export const formatApiDate = (dateString: string | null | undefined): string => dateString || "";
-export const formatApiDateOnly = (dateString: string | null | undefined): string => dateString?.split(" ")[0] || "";
+export const formatApiDate = (dateString: string | null | undefined): string =>
+  dateString ? formatDateTime(dateString) : "";
+export const formatApiDateOnly = (dateString: string | null | undefined): string =>
+  dateString ? formatDate(dateString) : "";

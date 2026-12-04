@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useEmailCampaign } from "@/components/admin/notifications/useEmailCampaign";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import EmailPreviewPanel from "@/components/admin/notifications/EmailPreviewPanel";
 import {
   AudienceStep,
@@ -21,6 +22,22 @@ export default function SendNotificationPage() {
 
   return (
     <div className="space-y-5 p-4 sm:space-y-6 sm:p-6">
+      {/* Header + Refresh */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl font-bold text-foreground sm:text-2xl">
+            Gửi Email &amp; Chiến dịch thông báo
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Thiết lập nội dung, chọn nhóm người nhận và lên lịch gửi email hàng loạt.
+          </p>
+        </div>
+        <RefreshButton
+          onClick={c.reloadData}
+          isLoading={c.isLoadingTemplates || c.isLoadingUsers}
+        />
+      </div>
+
       {/* Step navigation with access guards */}
       <StepNav
         activeTab={c.activeTab}

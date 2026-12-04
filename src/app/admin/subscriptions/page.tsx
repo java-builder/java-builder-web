@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/contexts/I18nContext";
+import { RefreshButton } from "@/components/ui/refresh-button";
 
 const freePlan = {
   id: "free",
@@ -179,6 +180,7 @@ export default function AdminSubscriptionsPage() {
         </div>
 
         <div className="flex items-center gap-2">
+          <RefreshButton onClick={fetchPlans} isLoading={isLoading} />
           <Link href="/admin/user-subscriptions">
             <Button variant="outline" size="sm" className="gap-1.5 h-9 rounded-full cursor-pointer">
               <Users className="h-4 w-4 text-primary" />

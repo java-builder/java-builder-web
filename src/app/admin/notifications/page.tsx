@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { NotificationDetailResponse } from "@/types/notification";
 import { NotificationItem } from "@/types/notification";
 import { useNotifications } from "@/hooks/useNotifications";
@@ -18,6 +19,7 @@ import { Loader2 } from "lucide-react";
 export default function AdminNotificationsPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const queryClient = useQueryClient();
   const initialTab = searchParams.get("tab") === "unread" ? "unread" : "all";
   const [filter, setFilter] = useState<"all" | "unread">(initialTab);
   const [allNotifications, setAllNotifications] = useState<NotificationItem[]>([]);
@@ -165,6 +167,10 @@ export default function AdminNotificationsPage() {
           <NotificationListHeader
             totalCount={totalCount}
             unreadCount={unreadCount}
+            onRefresh={() =>
+              queryClient.invalidateQueries({ queryKey: ["notifications"] })
+            }
+            isLoading={isFetching}
           />
         )}
 

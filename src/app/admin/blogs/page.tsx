@@ -12,6 +12,7 @@ import { blogService } from "@/services/blog.service";
 import { Pagination } from "@/components/ui/pagination";
 import { Plus, Newspaper, CheckCircle2, Pencil, Archive, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { useI18n } from "@/contexts/I18nContext";
 
 export default function BlogsPage() {
@@ -92,11 +93,11 @@ export default function BlogsPage() {
         }
       },
       {
-        title: "Xác nhận xoá bài viết",
-        message: `Bạn có chắc muốn xoá bài viết <strong>"${title}"</strong>?`,
-        confirmText: "Xoá bài viết",
+        title: "Xác nhận xóa bài viết",
+        message: `Bạn có chắc muốn xóa bài viết <strong>"${title}"</strong>?`,
+        confirmText: "Xóa bài viết",
         cancelText: "Hủy",
-        type: "warning",
+        type: "danger",
       }
     );
   };
@@ -118,7 +119,8 @@ export default function BlogsPage() {
               {t("admin.blogs.pageSubtitle")}
             </p>
           </div>
-          <div className="mt-4 sm:mt-0">
+          <div className="mt-4 sm:mt-0 flex items-center gap-2">
+            <RefreshButton onClick={fetchBlogs} isLoading={isLoading} />
             <Button
               onClick={() => setIsCreateModalOpen(true)}
               variant="accent"

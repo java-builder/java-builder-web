@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MessageSquare, BookOpen, FileText } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import BlogCommentsTab from "@/components/admin/comments/BlogCommentsTab";
 import CourseCommentsTab from "@/components/admin/comments/CourseCommentsTab";
 import DocsCommentsTab from "@/components/admin/comments/DocsCommentsTab";
@@ -12,6 +13,7 @@ type TabType = "blogs" | "courses" | "docs";
 export default function CommentsPage() {
   const { t } = useI18n();
   const [activeTab, setActiveTab] = useState<TabType>("blogs");
+  const [refreshTick, setRefreshTick] = useState(0);
 
   return (
     <div className="space-y-4 p-4 sm:space-y-6 sm:p-6">
@@ -26,6 +28,7 @@ export default function CommentsPage() {
             {t("admin.comments.pageSubtitle")}
           </p>
         </div>
+        <RefreshButton onClick={() => setRefreshTick((prev) => prev + 1)} />
       </div>
 
       {/* Tabs */}
@@ -78,9 +81,9 @@ export default function CommentsPage() {
 
         {/* Tab Content */}
         <div className="p-4 sm:p-6">
-          {activeTab === "blogs" && <BlogCommentsTab />}
-          {activeTab === "courses" && <CourseCommentsTab />}
-          {activeTab === "docs" && <DocsCommentsTab />}
+          {activeTab === "blogs" && <BlogCommentsTab key={`blogs-${refreshTick}`} />}
+          {activeTab === "courses" && <CourseCommentsTab key={`courses-${refreshTick}`} />}
+          {activeTab === "docs" && <DocsCommentsTab key={`docs-${refreshTick}`} />}
         </div>
       </div>
     </div>

@@ -19,6 +19,7 @@ import { ExerciseTable } from "@/components/admin/exercises/ExerciseTable";
 import { LearnerPerformanceTable } from "@/components/admin/exercises/LearnerPerformanceTable";
 import { Pagination } from "@/components/ui/pagination";
 import { Button } from "@/components/ui/button";
+import { RefreshButton } from "@/components/ui/refresh-button";
 
 interface TabButtonProps {
   label: string;
@@ -72,8 +73,18 @@ export default function ExercisesPage() {
     size: 20,
   });
 
-  const { data: exercisesData, isLoading } = useExercises(filters);
-  const { data: submissionsData, isLoading: isLoadingSubmissions } = useExerciseSubmissions(submissionFilters);
+  const {
+    data: exercisesData,
+    isLoading,
+    isFetching: isFetchingExercises,
+    refetch: refetchExercises,
+  } = useExercises(filters);
+  const {
+    data: submissionsData,
+    isLoading: isLoadingSubmissions,
+    isFetching: isFetchingSubmissions,
+    refetch: refetchSubmissions,
+  } = useExerciseSubmissions(submissionFilters);
 
   // Helper function to format time spent
   const formatTimeSpent = (seconds: number): string => {
@@ -175,7 +186,19 @@ export default function ExercisesPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <RefreshButton
+            onClick={() =>
+              activeTab === "exerciseList"
+                ? refetchExercises()
+                : refetchSubmissions()
+            }
+            isLoading={
+              activeTab === "exerciseList"
+                ? isLoading || isFetchingExercises
+                : isLoadingSubmissions || isFetchingSubmissions
+            }
+          />
           <Button
             onClick={() => router.push("/admin/exercises/create")}
             variant="accent"

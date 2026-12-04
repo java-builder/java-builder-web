@@ -17,6 +17,7 @@ export const blogService = {
     size?: number;
     titleOrSummary?: string;
     blogType?: string;
+    categorySlug?: string;
   }): Promise<ApiResponse<PageResponse<Blog>>> {
     const response = await apiClient.get(API.GET_BLOGS, { params });
     return response.data;

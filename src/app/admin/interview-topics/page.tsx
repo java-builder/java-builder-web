@@ -14,6 +14,7 @@ import CreateInterviewTopicModal from "@/components/admin/interview/CreateInterv
 import UpdateInterviewTopicModal from "@/components/admin/interview/UpdateInterviewTopicModal";
 import { useI18n } from "@/contexts/I18nContext";
 import { Button } from "@/components/ui/button";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { Plus, BookOpen, Layers, HelpCircle, CheckCircle2, Pencil, ExternalLink, Trash2, Loader2 } from "lucide-react";
 
 export default function InterviewTopicsPage() {
@@ -89,7 +90,8 @@ export default function InterviewTopicsPage() {
             {t("admin.interviewTopics.pageSubtitle")}
           </p>
         </div>
-        <div>
+        <div className="flex flex-wrap items-center gap-2">
+          <RefreshButton onClick={fetchTopics} isLoading={isLoading} />
           <Button
             onClick={() => setIsCreateOpen(true)}
             variant="accent"

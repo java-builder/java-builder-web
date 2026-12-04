@@ -3,13 +3,16 @@
 import Link from "next/link";
 import { BarChart3 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { useI18n } from "@/contexts/I18nContext";
 
 interface SessionsHeaderProps {
   totalCount: number;
+  onRefresh?: () => void;
+  isLoading?: boolean;
 }
 
-export const SessionsHeader = ({ totalCount }: SessionsHeaderProps) => {
+export const SessionsHeader = ({ totalCount, onRefresh, isLoading }: SessionsHeaderProps) => {
   const { t } = useI18n();
 
   return (
@@ -22,7 +25,7 @@ export const SessionsHeader = ({ totalCount }: SessionsHeaderProps) => {
           {t("admin.sessions.pageSubtitle")}
         </p>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-2.5">
         {totalCount > 0 && (
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary-soft px-3 py-1 text-xs font-medium text-primary dark:bg-orange-950/40 dark:text-orange-400">
             {t("admin.sessionsAnalytics.totalSessions")}:{" "}
@@ -31,9 +34,12 @@ export const SessionsHeader = ({ totalCount }: SessionsHeaderProps) => {
             </span>
           </span>
         )}
+        {onRefresh && (
+          <RefreshButton onClick={onRefresh} isLoading={isLoading} />
+        )}
         <Link
           href="/admin/sessions/analytics"
-          className={buttonVariants({ variant: "outline", size: "sm", className: "rounded-full" })}
+          className={buttonVariants({ variant: "outline", size: "sm", className: "rounded-full h-9" })}
         >
           <BarChart3 className="h-4 w-4 mr-1.5" />
           {t("admin.sessions.analyticsBtn")}

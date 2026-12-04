@@ -149,7 +149,11 @@ export default function AdminSessionsPage() {
 
   return (
     <div className="space-y-4 p-4 sm:space-y-6 sm:p-6">
-      <SessionsHeader totalCount={pagination?.totalElements ?? 0} />
+      <SessionsHeader
+        totalCount={pagination?.totalElements ?? 0}
+        onRefresh={fetchSessions}
+        isLoading={isLoading}
+      />
 
       <SessionsSearchBar
         query={query}

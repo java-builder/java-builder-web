@@ -97,6 +97,8 @@ export default function CategoriesPage() {
       <CategoriesHeader
         totalCount={totalCount}
         onCreate={() => setIsCreateOpen(true)}
+        onRefresh={fetchAll}
+        isLoading={isLoading}
       />
 
       <CategoryTabs

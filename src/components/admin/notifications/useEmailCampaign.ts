@@ -99,42 +99,43 @@ export function useEmailCampaign() {
   const [isLoadingTemplates, setIsLoadingTemplates] = useState(false);
 
   // Fetch all templates from API
-  useEffect(() => {
-    const fetchTemplates = async () => {
-      setIsLoadingTemplates(true);
-      try {
-        const res = await emailTemplateService.getAllEmailTemplates();
-        if (res.data && res.data.length > 0) {
-          const apiTemplates: CampaignTemplateConfig[] = res.data.map((tpl) => {
-            const matches = tpl.htmlContent.match(/\{\{(\w+)\}\}/g) ?? tpl.htmlContent.match(/\{(\w+)\}/g) ?? [];
-            const vars = [...new Set(matches.map((m) => m.replace(/[{}]/g, "")))].filter(
-              (v) => v !== "username" && v !== "email"
-            );
+  const fetchTemplates = useCallback(async () => {
+    setIsLoadingTemplates(true);
+    try {
+      const res = await emailTemplateService.getAllEmailTemplates();
+      if (res.data && res.data.length > 0) {
+        const apiTemplates: CampaignTemplateConfig[] = res.data.map((tpl) => {
+          const matches = tpl.htmlContent.match(/\{\{(\w+)\}\}/g) ?? tpl.htmlContent.match(/\{(\w+)\}/g) ?? [];
+          const vars = [...new Set(matches.map((m) => m.replace(/[{}]/g, "")))].filter(
+            (v) => v !== "username" && v !== "email"
+          );
 
-            return {
-              id: tpl.templateName,
-              name: tpl.templateName,
-              emoji: getEmojiForTemplate(tpl.templateName),
-              subject: tpl.subject,
-              preheader: tpl.subject,
-              customVars: vars,
-              htmlContent: tpl.htmlContent,
-              textContent: tpl.textContent,
-            };
-          });
-          setCampaignTemplates(apiTemplates);
-        } else {
-          setCampaignTemplates(BUILT_IN_FALLBACK_TEMPLATES);
-        }
-      } catch (e) {
-        console.error("Failed to fetch templates for campaign", e);
+          return {
+            id: tpl.templateName,
+            name: tpl.templateName,
+            emoji: getEmojiForTemplate(tpl.templateName),
+            subject: tpl.subject,
+            preheader: tpl.subject,
+            customVars: vars,
+            htmlContent: tpl.htmlContent,
+            textContent: tpl.textContent,
+          };
+        });
+        setCampaignTemplates(apiTemplates);
+      } else {
         setCampaignTemplates(BUILT_IN_FALLBACK_TEMPLATES);
-      } finally {
-        setIsLoadingTemplates(false);
       }
-    };
-    fetchTemplates();
+    } catch (e) {
+      console.error("Failed to fetch templates for campaign", e);
+      setCampaignTemplates(BUILT_IN_FALLBACK_TEMPLATES);
+    } finally {
+      setIsLoadingTemplates(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchTemplates();
+  }, [fetchTemplates]);
 
   const currentTemplateCfg = useMemo(
     () => campaignTemplates.find((t) => t.id === selectedTemplate) || DEFAULT_BLANK_TEMPLATE,
@@ -512,5 +513,8 @@ export function useEmailCampaign() {
     handleNextFromAudience,
     selectCustomAndProceed,
     selectTemplateAndProceed,
+    reloadData: async () => {
+      await Promise.all([fetchTemplates(), loadUsers()]);
+    },
   };
 }
