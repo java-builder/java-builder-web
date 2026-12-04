@@ -13,7 +13,6 @@ import { useI18n } from "@/contexts/I18nContext";
 import {
   CheckCircle2,
   Clock,
-  MessageSquare,
   Eye,
   Tag as TagIcon,
   MoreVertical,
@@ -266,36 +265,32 @@ export default function PostList({
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl p-5 sm:p-6  space-y-4 shadow-sm"
+            className="rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row gap-4 sm:gap-5 animate-pulse"
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-slate-700" />
-                <div className="space-y-2">
-                  <div className="h-4 bg-gray-200 dark:bg-slate-700 rounded w-32" />
-                  <div className="h-3 bg-gray-200 dark:bg-slate-700 rounded w-20" />
+            <div className="sm:w-28 shrink-0 flex sm:flex-col items-center gap-3 sm:gap-2 sm:border-r sm:border-border/70 sm:pr-5">
+              <div className="h-14 w-24 sm:w-full rounded-xl bg-muted" />
+              <div className="h-4 w-20 rounded-full bg-muted" />
+            </div>
+
+            <div className="flex-1 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="h-6 w-6 rounded-full bg-muted" />
+                  <div className="h-3.5 w-32 rounded-full bg-muted" />
                 </div>
+                <div className="h-5 w-28 rounded-full bg-muted" />
               </div>
-              <div className="h-6 w-24 bg-gray-200 dark:bg-slate-700 rounded-lg" />
-            </div>
 
-            <div className="space-y-2 pt-1">
-              <div className="h-5 bg-gray-200 dark:bg-slate-700 rounded w-4/5" />
-              <div className="h-4 bg-gray-200 dark:bg-slate-700 rounded w-full" />
-              <div className="h-4 bg-gray-200 dark:bg-slate-700 rounded w-2/3" />
-            </div>
+              <div className="h-5 w-3/4 rounded-lg bg-muted" />
+              <div className="h-4 w-full rounded-lg bg-muted" />
 
-            <div className="flex gap-2 pt-1">
-              <div className="h-6 bg-gray-200 dark:bg-slate-700 rounded-md w-16" />
-              <div className="h-6 bg-gray-200 dark:bg-slate-700 rounded-md w-20" />
-            </div>
-
-            <div className="flex justify-between items-center pt-3 border-t border-gray-100 dark:border-slate-700/60">
-              <div className="flex gap-4">
-                <div className="h-5 bg-gray-200 dark:bg-slate-700 rounded-full w-24" />
-                <div className="h-5 bg-gray-200 dark:bg-slate-700 rounded-full w-20" />
+              <div className="flex items-center justify-between pt-3 border-t border-border/60">
+                <div className="flex gap-2">
+                  <div className="h-5 w-16 rounded-full bg-muted" />
+                  <div className="h-5 w-20 rounded-full bg-muted" />
+                </div>
+                <div className="h-4 w-20 rounded-full bg-muted" />
               </div>
-              <div className="h-4 bg-gray-200 dark:bg-slate-700 rounded w-20" />
             </div>
           </div>
         ))}
@@ -316,11 +311,7 @@ export default function PostList({
             ref={(el) => {
               cardRefs.current[post.id] = el;
             }}
-            className={`group relative bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl p-5 sm:p-6 transition-all duration-200 hover:shadow-md hover:border-gray-300 dark:hover:border-slate-600 ${
-              isResolved
-                ? "border-l-4 border-l-emerald-500"
-                : "border-l-4 border-l-amber-500"
-            }`}
+            className="group relative rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-xs transition-all duration-200 hover:border-primary/35 hover:shadow-md"
           >
             {/* Action menu for admin/owner */}
             {showActions && (
@@ -339,19 +330,19 @@ export default function PostList({
                   }}
                   aria-haspopup="true"
                   aria-expanded={openMenuFor === post.id}
-                  className="w-8 h-8 inline-flex items-center justify-center bg-gray-50 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-600 transition-colors pointer-events-auto"
+                  className="w-8 h-8 inline-flex items-center justify-center bg-muted/60 border border-border rounded-lg hover:bg-muted transition-colors pointer-events-auto cursor-pointer"
                   tabIndex={0}
                   role="button"
                   aria-label="More actions"
                   data-post-action={`post-${post.id}`}
                 >
-                  <MoreVertical className="w-4 h-4 text-gray-600 dark:text-gray-300" />
+                  <MoreVertical className="w-4 h-4 text-muted-foreground" />
                 </button>
 
                 {openMenuFor === post.id && (
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className="mt-2 w-36 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl shadow-lg py-1 z-50 overflow-hidden"
+                    className="mt-2 w-36 bg-surface border border-border rounded-xl shadow-lg py-1 z-50 overflow-hidden"
                     style={{ position: "absolute", right: 0, top: "36px" }}
                     data-post-action={`post-${post.id}`}
                   >
@@ -362,13 +353,13 @@ export default function PostList({
                         if (onEdit) onEdit(post);
                         setOpenMenuFor(null);
                       }}
-                      className="w-full flex items-center gap-2 px-4 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
+                      className="w-full flex items-center gap-2 px-4 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors"
                     >
-                      <Edit3 className="w-3.5 h-3.5 text-accent" />
+                      <Edit3 className="w-3.5 h-3.5 text-primary" />
                       {t("qnaPage.edit")}
                     </button>
 
-                    <div className="border-t border-gray-100 dark:border-slate-700" />
+                    <div className="border-t border-border" />
 
                     <button
                       onClick={(e) => {
@@ -377,9 +368,9 @@ export default function PostList({
                         if (onDelete) onDelete(post);
                         setOpenMenuFor(null);
                       }}
-                      className="w-full flex items-center gap-2 px-4 py-2 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors"
+                      className="w-full flex items-center gap-2 px-4 py-2 text-xs font-medium text-error hover:bg-error-soft transition-colors"
                     >
-                      <Trash2 className="w-3.5 h-3.5 text-red-500" />
+                      <Trash2 className="w-3.5 h-3.5 text-error" />
                       {t("qnaPage.delete")}
                     </button>
                   </div>
@@ -387,127 +378,126 @@ export default function PostList({
               </div>
             )}
 
-            {/* Header: User avatar, name, status badge, category */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-3 pr-8 sm:pr-10">
-              <div className="flex items-center gap-3">
-                {post.author?.avatarUrl ? (
-                  <Image
-                    src={post.author.avatarUrl}
-                    alt={post.author.username ?? "avatar"}
-                    width={38}
-                    height={38}
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ring-gray-100 dark:ring-slate-700 flex-shrink-0"
-                  />
-                ) : (
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-accent text-white font-bold flex items-center justify-center text-sm shadow-sm flex-shrink-0">
-                    {(post.author?.username || "U").charAt(0).toUpperCase()}
-                  </div>
-                )}
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-accent transition-colors">
-                      {post.author?.username || "Khách"}
-                    </span>
-                    <span className="text-gray-300 dark:text-gray-600">•</span>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">
-                      {(() => {
-                        const date = parseDate(post.createdAt);
-                        return date
-                          ? formatDistanceToNow(date, { addSuffix: true, locale: dateLocale })
-                          : t("time.justNow");
-                      })()}
-                    </span>
-                  </div>
-
-                  {/* Status indicator */}
-                  <div className="flex items-center gap-2 mt-0.5">
-                    {isResolved ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60">
-                        <CheckCircle2 className="w-3 h-3" />
-                        Đã giải quyết
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 px-2.5 py-0.5 rounded-full border border-amber-200 dark:border-amber-800/60">
-                        <Clock className="w-3 h-3" />
-                        Đang chờ trả lời
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Category pill */}
-              {post.category?.name && (
-                <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-0.5 rounded-md bg-accent/10 text-accent border border-accent/20">
-                  <TagIcon className="w-3 h-3" />
-                  {post.category.name}
-                </span>
-              )}
-            </div>
-
-            {/* Question Title */}
-            <div className="mb-2">
-              <Link
-                href={`/qna/${post.slug}`}
-                className="text-base sm:text-lg font-bold text-gray-900 dark:text-white hover:text-accent transition-colors line-clamp-2 leading-snug"
-              >
-                {post.title}
-              </Link>
-            </div>
-
-            {/* Question Excerpt Teaser */}
-            {excerpt && (
-              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 line-clamp-2 leading-relaxed mb-3">
-                {excerpt}
-              </p>
-            )}
-
-            {/* Tag Pills */}
-            {post.tags && post.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {post.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center text-[11px] font-medium px-2 py-0.5 rounded bg-gray-100 dark:bg-slate-700/60 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-600 transition-colors"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {/* Footer Stats & View Details Link */}
-            <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-slate-700/60 text-xs text-gray-500 dark:text-gray-400">
-              <div className="flex items-center gap-2 sm:gap-4">
-                {/* Comments / Answers Badge */}
+            <div className="flex flex-col sm:flex-row sm:items-stretch gap-4 sm:gap-5">
+              {/* Left Metrics Column */}
+              <div className="sm:w-28 shrink-0 flex sm:flex-col items-center sm:justify-center gap-3 sm:gap-2.5 sm:border-r sm:border-border/70 sm:pr-5">
                 <div
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full font-medium ${
-                    isResolved || hasComments
-                      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold"
-                      : "bg-gray-100 dark:bg-slate-700/50 text-gray-600 dark:text-gray-300"
+                  className={`rounded-xl border px-3 py-2 text-center min-w-[88px] sm:w-full transition-colors ${
+                    isResolved
+                      ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                      : hasComments
+                      ? "border-primary/25 bg-primary-soft text-primary"
+                      : "border-border bg-muted/40 text-text-muted"
                   }`}
                 >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>{post.commentCount ?? 0}</span>
-                  <span className="hidden xs:inline">{t("qnaPage.answersCount")}</span>
+                  <div className="text-base sm:text-lg font-bold tabular-nums leading-none">
+                    {post.commentCount ?? 0}
+                  </div>
+                  <div className="text-[11px] font-medium mt-1 truncate">
+                    {t("qnaPage.answersCount")}
+                  </div>
                 </div>
 
-                {/* View count Badge */}
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-100 dark:bg-slate-700/50 text-gray-600 dark:text-gray-400 font-medium">
-                  <Eye className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center justify-center gap-1.5 text-xs text-text-muted tabular-nums">
+                  <Eye className="w-3.5 h-3.5 shrink-0" />
                   <span>{post.viewCount ?? 0}</span>
-                  <span className="hidden xs:inline">{t("qnaPage.viewsCount")}</span>
+                  <span>{t("qnaPage.viewsCount")}</span>
                 </div>
               </div>
 
-              {/* View details */}
-              <Link
-                href={`/qna/${post.slug}`}
-                className="inline-flex items-center gap-1 font-semibold text-accent hover:underline group-hover:translate-x-0.5 transition-all"
-              >
-                <span>Xem chi tiết</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              {/* Right Content Column */}
+              <div className="flex-1 min-w-0 flex flex-col justify-between">
+                <div>
+                  {/* Meta Row: Author + Time on Left, Status + Category on Right */}
+                  <div className={`flex flex-wrap items-center justify-between gap-2 mb-2.5 ${showActions ? "pr-10" : ""}`}>
+                    <div className="flex items-center gap-2 min-w-0">
+                      {post.author?.avatarUrl ? (
+                        <Image
+                          src={post.author.avatarUrl}
+                          alt={post.author.username ?? "avatar"}
+                          width={24}
+                          height={24}
+                          className="w-6 h-6 rounded-full object-cover ring-1 ring-border shrink-0"
+                        />
+                      ) : (
+                        <div className="w-6 h-6 rounded-full bg-primary text-white font-bold flex items-center justify-center text-[11px] shrink-0">
+                          {(post.author?.username || "U").charAt(0).toUpperCase()}
+                        </div>
+                      )}
+                      <span className="text-xs font-semibold text-foreground truncate">
+                        {post.author?.username || "Khách"}
+                      </span>
+                      <span className="text-border">•</span>
+                      <span className="text-xs text-text-muted whitespace-nowrap">
+                        {(() => {
+                          const date = parseDate(post.createdAt);
+                          return date
+                            ? formatDistanceToNow(date, { addSuffix: true, locale: dateLocale })
+                            : t("time.justNow");
+                        })()}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {isResolved ? (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                          <CheckCircle2 className="w-3 h-3" />
+                          <span>Đã giải quyết</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/50 px-2.5 py-0.5 text-[11px] font-medium text-text-muted">
+                          <Clock className="w-3 h-3" />
+                          <span>Chờ trả lời</span>
+                        </span>
+                      )}
+
+                      {post.category?.name && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary-soft px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                          <TagIcon className="w-3 h-3" />
+                          <span>{post.category.name}</span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Question Title */}
+                  <Link
+                    href={`/qna/${post.slug}`}
+                    className="block text-base sm:text-lg font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug"
+                  >
+                    {post.title}
+                  </Link>
+
+                  {/* Question Excerpt */}
+                  {excerpt && (
+                    <p className="mt-1.5 text-xs sm:text-sm text-text-muted line-clamp-2 leading-relaxed">
+                      {excerpt}
+                    </p>
+                  )}
+                </div>
+
+                {/* Footer Row: Tags & Action Link */}
+                <div className="mt-4 pt-3 border-t border-border/60 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {post.tags && post.tags.length > 0 && post.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center rounded-full border border-border bg-muted/40 px-2.5 py-0.5 text-[11px] font-medium text-text-muted hover:text-foreground transition-colors"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Link
+                    href={`/qna/${post.slug}`}
+                    className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline group-hover:translate-x-0.5 transition-all"
+                  >
+                    <span>Xem chi tiết</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         );
@@ -527,14 +517,14 @@ export default function PostList({
 
       {/* Empty State */}
       {filtered.length === 0 && (
-        <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl p-10 text-center shadow-sm">
-          <div className="w-16 h-16 bg-accent/10 text-accent rounded-full flex items-center justify-center mx-auto mb-4 border border-accent/20">
-            <HelpCircle className="w-8 h-8" />
+        <div className="rounded-2xl border border-border bg-surface p-10 text-center shadow-xs">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary-soft text-primary">
+            <HelpCircle className="w-7 h-7" />
           </div>
-          <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">
+          <h3 className="text-lg font-bold text-foreground mb-1">
             Không tìm thấy câu hỏi nào
           </h3>
-          <p className="text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto mb-6">
+          <p className="text-sm text-text-muted max-w-md mx-auto">
             {searchQuery || filterTag !== "all"
               ? "Thử thay đổi từ khóa tìm kiếm hoặc bỏ chọn các bộ lọc để thấy nhiều kết quả hơn."
               : t("qnaPage.emptyText")}
