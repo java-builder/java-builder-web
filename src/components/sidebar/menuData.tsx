@@ -101,7 +101,7 @@ export const menuGroups: MenuGroup[] = [
       },
       {
         href: "/qna",
-        label: "Hỏi đáp",
+        label: "Cộng đồng",
         labelKey: "sidebar.qna",
         icon: <HelpCircle className="w-5 h-5" />,
         color: "text-cyan-600 dark:text-cyan-400",

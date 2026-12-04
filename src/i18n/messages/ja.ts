@@ -194,7 +194,7 @@ export const ja = {
     roadmap: "ロードマップ",
     architecture: "アーキテクチャ図",
     mentor: "1-1 メンターシップ",
-    qna: "質疑応答",
+    qna: "コミュニティ",
     chatbot: "AIチャットボット",
     notifications: "通知",
     messages: "メッセージ",

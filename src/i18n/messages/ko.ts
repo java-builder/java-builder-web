@@ -194,7 +194,7 @@ export const ko = {
     roadmap: "학습 로드맵",
     architecture: "아키텍처 시뮬레이터",
     mentor: "1-1 멘토링",
-    qna: "질문 답변",
+    qna: "커뮤니티",
     chatbot: "AI 챗봇",
     notifications: "알림",
     messages: "메시지",

@@ -194,7 +194,7 @@ export const en = {
     roadmap: "Roadmap",
     architecture: "Architecture Visualizer",
     mentor: "1-1 Mentorship",
-    qna: "Q&A",
+    qna: "Community",
     chatbot: "AI Chatbot",
     notifications: "Notifications",
     messages: "Messages",

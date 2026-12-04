@@ -194,7 +194,7 @@ export const vi = {
     roadmap: "Lộ trình học tập",
     architecture: "Mô phỏng Kiến trúc",
     mentor: "Đào tạo Mentor 1-1",
-    qna: "Hỏi đáp",
+    qna: "Cộng đồng",
     chatbot: "AI Chatbot",
     notifications: "Thông báo",
     messages: "Nhắn tin",
