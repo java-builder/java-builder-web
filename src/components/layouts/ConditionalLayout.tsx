@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
 import { useSidebar } from "@/contexts/SidebarContext";
 import TopHeader from "./TopHeader";
+import SiteFooter from "./SiteFooter";
 
 export default function ConditionalLayout({
   children,
@@ -21,6 +22,11 @@ export default function ConditionalLayout({
     "/reset-password",
     "/terms",
     "/privacy-policy",
+    "/complaints",
+    "/pricing-policy",
+    "/payment-policy",
+    "/refund-policy",
+    "/contact",
     "/oauth2/callback",
     "/learn",
     "/docs",
@@ -30,14 +36,18 @@ export default function ConditionalLayout({
     pathname?.startsWith(route)
   );
 
+  const shouldShowFooter =
+    !shouldRemoveMargin && !pathname?.startsWith("/messages");
+
   return (
     <div
-      className={`transition-all duration-300 ${
+      className={`min-h-screen flex flex-col transition-all duration-300 ${
         shouldRemoveMargin ? "" : isCollapsed ? "lg:ml-20" : "lg:ml-64"
       }`}
     >
       {!shouldRemoveMargin && <TopHeader />}
-      {children}
+      <div className="flex-1">{children}</div>
+      {shouldShowFooter && <SiteFooter />}
     </div>
   );
 }
