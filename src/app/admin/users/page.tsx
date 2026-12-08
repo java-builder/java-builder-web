@@ -3,7 +3,9 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { AlertCircle } from "lucide-react";
+import { toast } from "react-hot-toast";
 import { userApi } from "@/services/user.service";
+import { extractBlobErrorMessage } from "@/utils/fileDownload";
 import { useConfirm } from "@/hooks/useConfirm";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useUsersList } from "@/hooks/useUser";
@@ -26,6 +28,7 @@ export default function UsersPage() {
   const debouncedSearch = useDebounce(search, 500);
   const [currentPage, setCurrentPage] = useState(0);
   const [isDeleting, setIsDeleting] = useState<string>("");
+  const [isExporting, setIsExporting] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState<UserDetailResponse | null>(null);
@@ -98,6 +101,23 @@ export default function UsersPage() {
   const handleCreateSuccess = () => {
     closeCreateModal();
     refetch();
+  };
+
+  const handleExportUsers = async () => {
+    setIsExporting(true);
+    try {
+      await userApi.exportExcel({
+        search: debouncedSearch || undefined,
+        startDate: startDate || undefined,
+        endDate: endDate || undefined,
+      });
+      toast.success(t("admin.users.exportSuccess"));
+    } catch (err: unknown) {
+      const message = await extractBlobErrorMessage(err, t("admin.users.exportError"));
+      toast.error(message);
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   if (isLoading && !response) {
@@ -176,6 +196,8 @@ export default function UsersPage() {
       <UsersHeader
         totalCount={totalCount}
         searchTerm={debouncedSearch}
+        isExporting={isExporting}
+        onExport={handleExportUsers}
         onCreate={() => setIsCreateModalOpen(true)}
       />
 

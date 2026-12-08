@@ -31,6 +31,10 @@ const isAnonymousEndpoint = (url: string | undefined): boolean => {
 const isPublicEndpoint = (url: string | undefined, method?: string): boolean => {
   if (!url) return false;
 
+  if (url.includes("/export")) {
+    return false;
+  }
+
   if (isAnonymousEndpoint(url)) {
     return true;
   }
@@ -88,6 +92,10 @@ apiClient.interceptors.request.use(
 
 apiClient.interceptors.response.use(
   (response) => {
+    if (response.config.responseType === "blob" || response.data instanceof Blob) {
+      return response;
+    }
+
     const apiResponse = response.data as ApiResponse<unknown>;
 
     if (apiResponse.code < 200 || apiResponse.code > 299) {

@@ -1,6 +1,7 @@
 import { apiClient } from "@/api/axios";
 import { API } from "@/api/api";
 import { ApiResponse } from "@/types/api";
+import { downloadBlobFromResponse } from "@/utils/fileDownload";
 import {
   CreateInterviewQuestionRequest,
   UpdateInterviewQuestionRequest,
@@ -56,5 +57,16 @@ export const interviewQuestionService = {
       `${API.DELETE_INTERVIEW_QUESTION}/${questionId}`
     );
     return response.data;
+  },
+
+  exportJson: async (params?: { topicId?: string; questionSetId?: string }) => {
+    const response = await apiClient.get<Blob>(API.EXPORT_INTERVIEW_QUESTIONS, {
+      params: {
+        topicId: params?.topicId || undefined,
+        questionSetId: params?.questionSetId || undefined,
+      },
+      responseType: "blob",
+    });
+    downloadBlobFromResponse(response, "interview_questions.json");
   },
 };

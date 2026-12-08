@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState, useCallback } from "react";
-import { Plus, Loader2 } from "lucide-react";
+import { Plus, Loader2, Download } from "lucide-react";
 import toast from "react-hot-toast";
+import { useI18n } from "@/contexts/I18nContext";
+import { extractBlobErrorMessage } from "@/utils/fileDownload";
 import { useUserSubscriptions } from "@/hooks/useUserSubscriptions";
 import { userSubscriptionService } from "@/services/user-subscription.service";
 import { subscriptionPlanService } from "@/services/subscription-plan.service";
@@ -36,10 +38,12 @@ import { RefreshButton } from "@/components/ui/refresh-button";
 const PAGE_SIZE = 10;
 
 export default function AdminUserSubscriptionsPage() {
+  const { t } = useI18n();
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState("");
   const [search, setSearch] = useState("");
   const [searchInput, setSearchInput] = useState("");
+  const [isExporting, setIsExporting] = useState(false);
 
   const [showAssignModal, setShowAssignModal] = useState(false);
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
@@ -265,6 +269,25 @@ export default function AdminUserSubscriptionsPage() {
     );
   }
 
+  const handleExportSubscriptions = async () => {
+    setIsExporting(true);
+    try {
+      await userSubscriptionService.exportExcel({
+        status: status || undefined,
+        search: search || undefined,
+      });
+      toast.success(t("admin.userSubscriptions.exportSuccess"));
+    } catch (error: unknown) {
+      const message = await extractBlobErrorMessage(
+        error,
+        t("admin.userSubscriptions.exportError")
+      );
+      toast.error(message);
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   return (
     <div className="space-y-4 p-4 sm:space-y-6 sm:p-6">
       {/* Header */}
@@ -277,7 +300,7 @@ export default function AdminUserSubscriptionsPage() {
             Danh sách người dùng đã đăng ký gói Premium
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary-soft border border-primary/20 px-3 py-1 text-xs font-semibold text-primary">
             Tổng{" "}
             <span className="tabular-nums">
@@ -292,6 +315,16 @@ export default function AdminUserSubscriptionsPage() {
             }}
             isLoading={isLoading || isStatsLoading}
           />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleExportSubscriptions}
+            loading={isExporting}
+            className="h-9 gap-1.5"
+          >
+            {!isExporting && <Download className="h-4 w-4" />}
+            {t("admin.userSubscriptions.exportExcelBtn")}
+          </Button>
           <Button
             type="button"
             variant="accent"

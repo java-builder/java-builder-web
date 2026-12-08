@@ -15,12 +15,16 @@ import UpdateInterviewTopicModal from "@/components/admin/interview/UpdateInterv
 import { useI18n } from "@/contexts/I18nContext";
 import { Button } from "@/components/ui/button";
 import { RefreshButton } from "@/components/ui/refresh-button";
-import { Plus, BookOpen, Layers, HelpCircle, CheckCircle2, Pencil, ExternalLink, Trash2, Loader2 } from "lucide-react";
+import { Plus, BookOpen, Layers, HelpCircle, CheckCircle2, Pencil, ExternalLink, Trash2, Loader2, Download } from "lucide-react";
+import { toast } from "react-hot-toast";
+import { interviewQuestionService } from "@/services/interview-question.service";
+import { extractBlobErrorMessage } from "@/utils/fileDownload";
 
 export default function InterviewTopicsPage() {
   const { t, locale } = useI18n();
   const [topics, setTopics] = useState<InterviewTopicDetailResponse[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
@@ -53,6 +57,19 @@ export default function InterviewTopicsPage() {
   useEffect(() => {
     fetchTopics();
   }, [locale]);
+
+  const handleExportQuestions = async () => {
+    setIsExporting(true);
+    try {
+      await interviewQuestionService.exportJson();
+      toast.success(t("admin.interviewTopics.exportSuccess"));
+    } catch (e: unknown) {
+      const message = await extractBlobErrorMessage(e, t("admin.interviewTopics.exportError"));
+      toast.error(message);
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   const handleDelete = async (id: string, name: string) => {
     const message = t("admin.interviewTopics.deleteConfirmMessage").replace("{name}", `<strong>${name}</strong>`);
@@ -92,6 +109,16 @@ export default function InterviewTopicsPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <RefreshButton onClick={fetchTopics} isLoading={isLoading} />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleExportQuestions}
+            loading={isExporting}
+            className="gap-2"
+          >
+            {!isExporting && <Download className="w-4 h-4" />}
+            <span>{t("admin.interviewTopics.exportJsonBtn")}</span>
+          </Button>
           <Button
             onClick={() => setIsCreateOpen(true)}
             variant="accent"

@@ -25,17 +25,21 @@ import {
   Pencil,
   ExternalLink,
   Trash2,
+  Download,
 } from "lucide-react";
+import { interviewQuestionService } from "@/services/interview-question.service";
+import { extractBlobErrorMessage } from "@/utils/fileDownload";
 
 export default function EditInterviewTopicPage() {
   const params = useParams();
   const router = useRouter();
   const topicId = params.id as string;
-  const { locale } = useI18n();
+  const { t, locale } = useI18n();
 
   const [questionSets, setQuestionSets] = useState<QuestionSetDetailResponse[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
   const [deletingSetId, setDeletingSetId] = useState<string | null>(null);
   const { confirm } = useConfirm();
 
@@ -121,6 +125,19 @@ export default function EditInterviewTopicPage() {
       toast.error("Cập nhật thất bại");
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handleExportTopicQuestions = async () => {
+    setIsExporting(true);
+    try {
+      await interviewQuestionService.exportJson({ topicId });
+      toast.success(t("admin.interviewTopics.exportSuccess"));
+    } catch (error: unknown) {
+      const message = await extractBlobErrorMessage(error, t("admin.interviewTopics.exportError"));
+      toast.error(message);
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -226,16 +243,28 @@ export default function EditInterviewTopicPage() {
             <p className="text-xs sm:text-sm text-muted-foreground truncate">{name}</p>
           </div>
         </div>
-        <Button
-          onClick={handleSaveTopic}
-          disabled={isSaving}
-          variant="accent"
-          className="h-10 gap-2 flex-shrink-0"
-        >
-          {isSaving && <Loader2 className="animate-spin w-4 h-4" />}
-          <span className="hidden sm:inline">Lưu thay đổi</span>
-          <span className="sm:hidden">Lưu</span>
-        </Button>
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleExportTopicQuestions}
+            loading={isExporting}
+            className="h-10 gap-2"
+          >
+            {!isExporting && <Download className="w-4 h-4" />}
+            <span className="hidden sm:inline">{t("admin.interviewTopics.exportJsonBtn")}</span>
+          </Button>
+          <Button
+            onClick={handleSaveTopic}
+            disabled={isSaving}
+            variant="accent"
+            className="h-10 gap-2 flex-shrink-0"
+          >
+            {isSaving && <Loader2 className="animate-spin w-4 h-4" />}
+            <span className="hidden sm:inline">Lưu thay đổi</span>
+            <span className="sm:hidden">Lưu</span>
+          </Button>
+        </div>
       </div>
 
       {/* Content */}

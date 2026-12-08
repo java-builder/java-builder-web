@@ -10,14 +10,17 @@ import BlogPreviewModal from "@/components/admin/blogs/BlogPreviewModal";
 import { Blog } from "@/types/blog";
 import { blogService } from "@/services/blog.service";
 import { Pagination } from "@/components/ui/pagination";
-import { Plus, Newspaper, CheckCircle2, Pencil, Archive, Search } from "lucide-react";
+import { Plus, Newspaper, CheckCircle2, Pencil, Archive, Search, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RefreshButton } from "@/components/ui/refresh-button";
 import { useI18n } from "@/contexts/I18nContext";
+import { toast } from "react-hot-toast";
+import { extractBlobErrorMessage } from "@/utils/fileDownload";
 
 export default function BlogsPage() {
   const { t } = useI18n();
   const [isLoading, setIsLoading] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
   const [search, setSearch] = useState("");
   const [isDeleting, setIsDeleting] = useState<string>("");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -79,6 +82,21 @@ export default function BlogsPage() {
     setPagination((prev) => ({ ...prev, page: 1 }));
   };
 
+  const handleExportBlogs = async () => {
+    setIsExporting(true);
+    try {
+      await blogService.exportJson({
+        titleOrSummary: search || undefined,
+      });
+      toast.success(t("admin.blogs.exportSuccess"));
+    } catch (error: unknown) {
+      const message = await extractBlobErrorMessage(error, t("admin.blogs.exportError"));
+      toast.error(message);
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   const handleDelete = async (id: string, title: string) => {
     await confirm(
       async () => {
@@ -119,8 +137,18 @@ export default function BlogsPage() {
               {t("admin.blogs.pageSubtitle")}
             </p>
           </div>
-          <div className="mt-4 sm:mt-0 flex items-center gap-2">
+          <div className="mt-4 sm:mt-0 flex flex-wrap items-center gap-2">
             <RefreshButton onClick={fetchBlogs} isLoading={isLoading} />
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleExportBlogs}
+              loading={isExporting}
+              className="gap-2 h-9 cursor-pointer"
+            >
+              {!isExporting && <Download className="h-4 w-4" />}
+              {t("admin.blogs.exportJsonBtn")}
+            </Button>
             <Button
               onClick={() => setIsCreateModalOpen(true)}
               variant="accent"

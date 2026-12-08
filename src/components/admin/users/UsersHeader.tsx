@@ -1,18 +1,22 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Download, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/contexts/I18nContext";
 
 interface UsersHeaderProps {
   totalCount: number;
   searchTerm?: string;
+  isExporting?: boolean;
+  onExport: () => void;
   onCreate: () => void;
 }
 
 export const UsersHeader = ({
   totalCount,
   searchTerm,
+  isExporting = false,
+  onExport,
   onCreate,
 }: UsersHeaderProps) => {
   const { t } = useI18n();
@@ -37,7 +41,7 @@ export const UsersHeader = ({
           )}
         </p>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-2.5">
         {!searchTerm && totalCount > 0 && (
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary-soft border border-primary/20 px-3 py-1 text-xs font-medium text-primary dark:bg-orange-950/40 dark:text-orange-400">
             {t("admin.users.totalUsers")}:{" "}
@@ -46,6 +50,16 @@ export const UsersHeader = ({
             </span>
           </span>
         )}
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onExport}
+          loading={isExporting}
+          className="gap-1.5"
+        >
+          {!isExporting && <Download className="h-4 w-4" />}
+          {t("admin.users.exportExcelBtn")}
+        </Button>
         <Button
           type="button"
           variant="accent"

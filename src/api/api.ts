@@ -19,6 +19,7 @@ export const API = {
     GET_USER_BY_ID: "/api/v1/users", // + /:id
     GET_DEFAULT_ADMIN_USER: "/api/v1/users/default-admin",
     USER_SEARCH: "/api/v1/users/search",
+    USER_EXPORT: "/api/v1/exports/users",
     USER_PROFILE: "/api/v1/users/me",
     USER_PROFILE_DETAILS: "/api/v1/profiles/details",
     USER_STATISTICS: "/api/v1/users/statistics",
@@ -61,6 +62,7 @@ export const API = {
     USER_SUBSCRIPTION_ADMIN_ASSIGN: "/api/v1/user-subscriptions/admin/assign",
     USER_SUBSCRIPTION_ADMIN_ALL: "/api/v1/user-subscriptions/admin/all",
     USER_SUBSCRIPTION_ADMIN_STATS: "/api/v1/user-subscriptions/admin/stats",
+    USER_SUBSCRIPTION_EXPORT: "/api/v1/exports/user-subscriptions",
 
     // USER STREAK
     USER_STREAK_MY: "/api/v1/user-streak/me",
@@ -89,6 +91,7 @@ export const API = {
     PAYMENT_CREATE_LINK: "/api/v1/payments/create-link",
     PAYMENT_MY_HISTORY: "/api/v1/payments/my-history",
     PAYMENT_ALL: "/api/v1/payments/all",
+    PAYMENT_EXPORT: "/api/v1/exports/payments",
     PAYMENT_DELETE: "/api/v1/payments", // + /:id
     PAYMENT_DELETE_ALL_EXPIRED: "/api/v1/payments/expired",
 
@@ -181,6 +184,7 @@ export const API = {
     GET_BLOG_BY_ID: "/api/v1/blogs", // + /:id
     GET_BLOG_BY_SLUG: "/api/v1/blogs/slug", // + /:slug
     GET_BLOGS: "/api/v1/blogs",
+    EXPORT_BLOGS: "/api/v1/exports/blogs",
     GET_FEATURED_BLOGS: "/api/v1/blogs/featured",
     GET_MAX_FEATURED_ORDER: "/api/v1/blogs/max-featured-order",
     INCREMENT_VIEW: "/api/v1/blogs", // + /:slug/increment-view
@@ -234,6 +238,7 @@ export const API = {
     GET_INTERVIEW_QUESTION_FOR_ADMIN: "/api/v1/interview-questions/admin", // + /:questionId
     UPDATE_INTERVIEW_QUESTION: "/api/v1/interview-questions", // + /:questionId
     DELETE_INTERVIEW_QUESTION: "/api/v1/interview-questions", // + /:questionId
+    EXPORT_INTERVIEW_QUESTIONS: "/api/v1/exports/interview-questions",
 
     // QUESTION CONTRIBUTION
     CREATE_QUESTION_CONTRIBUTION: "/api/v1/question-contributions",

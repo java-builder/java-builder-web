@@ -24,17 +24,20 @@ import {
   HelpCircle,
   Pencil,
   Trash2,
+  Download,
 } from "lucide-react";
+import { extractBlobErrorMessage } from "@/utils/fileDownload";
 
 export default function EditQuestionSetPage() {
   const params = useParams();
   const router = useRouter();
   const questionSetId = params.id as string;
-  const { locale } = useI18n();
+  const { t, locale } = useI18n();
 
   const [questionSet, setQuestionSet] = useState<QuestionSetDetailResponse | null>(null);
   const [questions, setQuestions] = useState<InterviewQuestionResponse[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isExporting, setIsExporting] = useState(false);
   const [expandedQuestionId, setExpandedQuestionId] = useState<string | null>(null);
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -88,6 +91,19 @@ export default function EditQuestionSetPage() {
     },
     [locale]
   );
+
+  const handleExportSetQuestions = async () => {
+    setIsExporting(true);
+    try {
+      await interviewQuestionService.exportJson({ questionSetId });
+      toast.success(t("admin.interviewTopics.exportSuccess"));
+    } catch (error: unknown) {
+      const message = await extractBlobErrorMessage(error, t("admin.interviewTopics.exportError"));
+      toast.error(message);
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   const handleDeleteQuestion = async (questionId: string, displayQuestion: string) => {
     await confirm(
@@ -180,14 +196,26 @@ export default function EditQuestionSetPage() {
             <p className="text-xs sm:text-sm text-muted-foreground truncate">{setTitle}</p>
           </div>
         </div>
-        <Button
-          onClick={() => setIsCreateOpen(true)}
-          variant="accent"
-          className="w-full sm:w-auto gap-2"
-        >
-          <Plus className="w-4 h-4" />
-          Thêm câu hỏi
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleExportSetQuestions}
+            loading={isExporting}
+            className="w-full sm:w-auto gap-2"
+          >
+            {!isExporting && <Download className="w-4 h-4" />}
+            {t("admin.interviewTopics.exportJsonBtn")}
+          </Button>
+          <Button
+            onClick={() => setIsCreateOpen(true)}
+            variant="accent"
+            className="w-full sm:w-auto gap-2"
+          >
+            <Plus className="w-4 h-4" />
+            Thêm câu hỏi
+          </Button>
+        </div>
       </div>
 
       {/* Content */}

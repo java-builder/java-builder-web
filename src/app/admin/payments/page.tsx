@@ -14,11 +14,13 @@ import { Pagination } from "@/components/ui/pagination";
 import ConfirmModal from "@/components/ui/confirm-modal";
 import { Button } from "@/components/ui/button";
 import { PaymentDetailResponse, PaymentStatus } from "@/types/payment";
-import { Trash2, CreditCard, RotateCcw } from "lucide-react";
+import { Trash2, CreditCard, RotateCcw, Download } from "lucide-react";
 import { useResizableColumns, ResizableColumn } from "@/hooks/useResizableColumns";
 import { toast } from "react-hot-toast";
 import { isAxiosError } from "axios";
 import { useI18n } from "@/contexts/I18nContext";
+import { paymentApi } from "@/services/payment.service";
+import { extractBlobErrorMessage } from "@/utils/fileDownload";
 
 export default function PaymentsPage() {
   const { t } = useI18n();
@@ -28,6 +30,7 @@ export default function PaymentsPage() {
   const [endDate, setEndDate] = useState("");
   const [status, setStatus] = useState<PaymentStatus | "">("");
   const [selectedPayment, setSelectedPayment] = useState<PaymentDetailResponse | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
 
   // Delete modal state
   const [singleDeleteModal, setSingleDeleteModal] = useState<{
@@ -57,6 +60,24 @@ export default function PaymentsPage() {
     setEndDate("");
     setStatus("");
     setCurrentPage(1);
+  };
+
+  const handleExportPayments = async () => {
+    setIsExporting(true);
+    try {
+      await paymentApi.exportExcel({
+        orderCode: orderCode ? Number(orderCode) : undefined,
+        startDate: startDate || undefined,
+        endDate: endDate || undefined,
+        status: status || undefined,
+      });
+      toast.success(t("admin.payments.exportSuccess"));
+    } catch (error: unknown) {
+      const message = await extractBlobErrorMessage(error, t("admin.payments.exportError"));
+      toast.error(message);
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const handleConfirmSingleDelete = async () => {
@@ -153,6 +174,16 @@ export default function PaymentsPage() {
               )}
             </span>
           )}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleExportPayments}
+            loading={isExporting}
+            className="gap-1.5 h-8 rounded-full cursor-pointer"
+          >
+            {!isExporting && <Download className="h-3.5 w-3.5" />}
+            {t("admin.payments.exportExcelBtn")}
+          </Button>
           <Button
             variant="outline"
             size="sm"

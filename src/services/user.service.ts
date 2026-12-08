@@ -1,6 +1,7 @@
 import { apiClient } from "@/api/axios";
 import { ApiResponse, PageResponse } from "@/types/api";
 import { API } from "@/api/api";
+import { downloadBlobFromResponse } from "@/utils/fileDownload";
 import {
   UserDetailResponse,
   ProfileDetailResponse,
@@ -21,6 +22,28 @@ export interface UserSearchParams {
   endDate?: string;
 }
 
+function buildUserSearchSpecs(params: Omit<UserSearchParams, "page">): string[] {
+  const usersSpecList: string[] = [];
+
+  if (params.search && params.search.trim()) {
+    const searchText = params.search.trim();
+    usersSpecList.push(`username~${searchText}|`);
+    usersSpecList.push(`email~${searchText}`);
+  }
+
+  if (params.startDate && params.startDate.trim()) {
+    const start = params.startDate.includes("T") ? params.startDate : `${params.startDate}T00:00:00`;
+    usersSpecList.push(`createdAt>${start}`);
+  }
+
+  if (params.endDate && params.endDate.trim()) {
+    const end = params.endDate.includes("T") ? params.endDate : `${params.endDate}T23:59:59`;
+    usersSpecList.push(`createdAt<${end}`);
+  }
+
+  return usersSpecList;
+}
+
 export const userApi = {
   create: async (data: CreateUserRequest) => {
     const response = await apiClient.post<ApiResponse<CreateUserResponse>>(
@@ -36,24 +59,7 @@ export const userApi = {
       size: 20,
     };
 
-    const usersSpecList: string[] = [];
-
-    if (params.search && params.search.trim()) {
-      const searchText = params.search.trim();
-      usersSpecList.push(`username~${searchText}|`);
-      usersSpecList.push(`email~${searchText}`);
-    }
-
-    if (params.startDate && params.startDate.trim()) {
-      const start = params.startDate.includes("T") ? params.startDate : `${params.startDate}T00:00:00`;
-      usersSpecList.push(`createdAt>${start}`);
-    }
-
-    if (params.endDate && params.endDate.trim()) {
-      const end = params.endDate.includes("T") ? params.endDate : `${params.endDate}T23:59:59`;
-      usersSpecList.push(`createdAt<${end}`);
-    }
-
+    const usersSpecList = buildUserSearchSpecs(params);
     if (usersSpecList.length > 0) {
       queryParams.users = usersSpecList;
     }
@@ -69,6 +75,18 @@ export const userApi = {
 
 
     return response.data;
+  },
+
+  exportExcel: async (params: Omit<UserSearchParams, "page"> = {}) => {
+    const usersSpecList = buildUserSearchSpecs(params);
+    const response = await apiClient.get<Blob>(API.USER_EXPORT, {
+      params: usersSpecList.length > 0 ? { users: usersSpecList } : undefined,
+      paramsSerializer: {
+        indexes: null,
+      },
+      responseType: "blob",
+    });
+    downloadBlobFromResponse(response, "users.xlsx");
   },
 
   getById: async (id: string) => {

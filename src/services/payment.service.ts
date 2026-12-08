@@ -2,6 +2,7 @@ import { apiClient } from "@/api/axios";
 import { ApiResponse, PageResponse } from "@/types/api";
 import { CreatePaymentResponse, PaymentDetailResponse } from "@/types/payment";
 import { API } from "@/api/api";
+import { downloadBlobFromResponse } from "@/utils/fileDownload";
 
 export interface PaymentSearchParams {
   page?: number;
@@ -68,5 +69,18 @@ export const paymentApi = {
       API.PAYMENT_DELETE_ALL_EXPIRED
     );
     return response.data;
+  },
+
+  exportExcel: async (params: Omit<PaymentSearchParams, "page" | "size"> = {}) => {
+    const response = await apiClient.get<Blob>(API.PAYMENT_EXPORT, {
+      params: {
+        orderCode: params.orderCode,
+        startDate: params.startDate,
+        endDate: params.endDate,
+        status: params.status,
+      },
+      responseType: "blob",
+    });
+    downloadBlobFromResponse(response, "payments.xlsx");
   },
 };

@@ -1,6 +1,7 @@
 import { apiClient } from "@/api/axios";
 import { ApiResponse, PageResponse } from "@/types/api";
 import { API } from "@/api/api";
+import { downloadBlobFromResponse } from "@/utils/fileDownload";
 import {
   UserSubscription,
   SubscribeRequest,
@@ -95,5 +96,17 @@ export const userSubscriptionService = {
       : API.USER_SUBSCRIPTION_ADMIN_STATS;
     const response = await apiClient.get<ApiResponse<SubscriptionStatsResponse>>(url);
     return response.data;
+  },
+
+  // Admin: Export user subscriptions ra Excel
+  exportExcel: async (params?: { status?: string; search?: string }) => {
+    const response = await apiClient.get<Blob>(API.USER_SUBSCRIPTION_EXPORT, {
+      params: {
+        status: params?.status || undefined,
+        search: params?.search || undefined,
+      },
+      responseType: "blob",
+    });
+    downloadBlobFromResponse(response, "user_subscriptions.xlsx");
   },
 };

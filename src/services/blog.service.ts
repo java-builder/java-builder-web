@@ -2,6 +2,7 @@ import { apiClient } from "@/api/axios";
 import { CreateBlogRequest, CreateBlogResponse, Blog } from "@/types/blog";
 import { API } from "@/api/api";
 import { ApiResponse, PageResponse } from "@/types/api";
+import { downloadBlobFromResponse } from "@/utils/fileDownload";
 import { fileApi } from "./course.service";
 
 export const blogService = {
@@ -80,5 +81,22 @@ export const blogService = {
   // Upload ảnh featured bằng presigned URL
   async uploadFeaturedImage(file: File): Promise<{ key: string }> {
     return fileApi.uploadPublicImage(file);
+  },
+
+  // Export blogs ra JSON
+  async exportJson(params?: {
+    titleOrSummary?: string;
+    blogType?: string;
+    categorySlug?: string;
+  }): Promise<void> {
+    const response = await apiClient.get<Blob>(API.EXPORT_BLOGS, {
+      params: {
+        titleOrSummary: params?.titleOrSummary || undefined,
+        blogType: params?.blogType || undefined,
+        categorySlug: params?.categorySlug || undefined,
+      },
+      responseType: "blob",
+    });
+    downloadBlobFromResponse(response, "blogs.json");
   },
 };
