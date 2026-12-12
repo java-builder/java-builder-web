@@ -3,7 +3,7 @@ import { ApiResponse, ErrorResponse } from "@/types/api";
 import { localeStorageKey } from "@/i18n/config";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/f-learning";
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/java-builder";
 
 let refreshPromise: Promise<string> | null = null;
 

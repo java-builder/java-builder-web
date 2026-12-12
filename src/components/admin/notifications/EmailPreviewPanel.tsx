@@ -109,7 +109,7 @@ export default function EmailPreviewPanel({
           </span>
           <span className="text-foreground/80 font-bold truncate">
             {senderName || "JavaBuilder"} &lt;
-            {senderEmail || "noreply@javabuilder.online"}&gt;
+            {senderEmail || "noreply@javabuilder.vn"}&gt;
           </span>
         </div>
         <div className="flex border-b border-border/50 pb-1.5">

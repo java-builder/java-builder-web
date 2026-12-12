@@ -5,6 +5,8 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { courseApi, lessonApi } from "@/services/course.service";
+import { enrollmentApi } from "@/services/enrollment.service";
+import toast from "react-hot-toast";
 import {
   CourseDetailResponse,
   LessonDetailResponse,
@@ -28,6 +30,8 @@ export default function LearnCoursePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [accessDenied, setAccessDenied] = useState(false);
+  const [isEnrollingFree, setIsEnrollingFree] = useState(false);
+  const [isLessonLocked, setIsLessonLocked] = useState(false);
 
   const [currentLesson, setCurrentLesson] =
     useState<LessonDetailResponse | null>(null);
@@ -111,21 +115,87 @@ export default function LearnCoursePage() {
         return;
       }
 
-      setCourse(courseResult.data);
+      const courseData = courseResult.data;
+      setCourse(courseData);
 
-      const canAccess = Boolean(
-        courseResult.data.isEnrolled || courseResult.data.isPremiumUser
+      const isFreeCourse = !courseData.price || courseData.price === 0;
+      const canFullAccess = Boolean(
+        courseData.isEnrolled || courseData.isPremiumUser
       );
-      if (!canAccess) {
+
+      if (canFullAccess) {
+        if (courseData.chapters?.length) {
+          const firstChapter = courseData.chapters[0];
+          setExpandedChapters(new Set([firstChapter.id]));
+          setCurrentChapter(firstChapter);
+          await loadChapterLessons(firstChapter.id, true);
+        }
+        return;
+      }
+
+      // Free courses require enrolling first (like Udemy) so progress and certificates are tracked
+      if (isFreeCourse) {
         setAccessDenied(true);
         return;
       }
 
-      if (courseResult.data.chapters?.length) {
-        const firstChapter = courseResult.data.chapters[0];
-        setExpandedChapters(new Set([firstChapter.id]));
-        setCurrentChapter(firstChapter);
-        await loadChapterLessons(firstChapter.id, true);
+      // Paid course without enrollment/premium: allow entry if any lesson has isFreePreview
+      const chapters = courseData.chapters || [];
+      if (chapters.length === 0) {
+        setAccessDenied(true);
+        return;
+      }
+
+      const lessonsMap: Record<string, LessonDetailResponse[]> = {};
+      let previewChapter: ChapterDetailResponse | null = null;
+      let previewLesson: LessonDetailResponse | null = null;
+
+      const firstRes = await lessonApi.getByChapterId(chapters[0].id);
+      const firstLessons = firstRes.data || [];
+      lessonsMap[chapters[0].id] = firstLessons;
+      const firstPreview = firstLessons.find((l) => Boolean(l.isFreePreview));
+      if (firstPreview) {
+        previewChapter = chapters[0];
+        previewLesson = firstPreview;
+      } else if (chapters.length > 1) {
+        const restResults = await Promise.all(
+          chapters.slice(1).map(async (ch) => {
+            try {
+              const res = await lessonApi.getByChapterId(ch.id);
+              return { chapter: ch, lessons: res.data || [] };
+            } catch {
+              return { chapter: ch, lessons: [] as LessonDetailResponse[] };
+            }
+          })
+        );
+        for (const item of restResults) {
+          lessonsMap[item.chapter.id] = item.lessons;
+          if (!previewLesson) {
+            const found = item.lessons.find((l) => Boolean(l.isFreePreview));
+            if (found) {
+              previewChapter = item.chapter;
+              previewLesson = found;
+            }
+          }
+        }
+      }
+
+      setChapterLessons((prev) => ({ ...prev, ...lessonsMap }));
+
+      if (!previewChapter || !previewLesson) {
+        setAccessDenied(true);
+        return;
+      }
+
+      setExpandedChapters(new Set([previewChapter.id]));
+      setCurrentChapter(previewChapter);
+      const previewDetail = await lessonApi.getById(previewLesson.id);
+      if (previewDetail.data) {
+        setCurrentLesson(previewDetail.data);
+        setIsLessonLocked(false);
+      } else {
+        setCurrentLesson(previewLesson);
+        setIsLessonLocked(true);
       }
     } catch (error) {
       console.error("Failed to initialize course:", error);
@@ -245,32 +315,73 @@ export default function LearnCoursePage() {
     isCompletedRef.current = false;
   }, []);
 
-  const selectLesson = useCallback(
+  const hasFullAccess = useMemo(() => {
+    if (!course) return false;
+    return Boolean(course.isEnrolled || course.isPremiumUser);
+  }, [course]);
+
+  const handleEnrollFreeCourse = useCallback(async () => {
+    if (!course || isEnrollingFree) return;
+    setIsEnrollingFree(true);
+    try {
+      await enrollmentApi.enrollFreeCourse(course.id);
+      toast.success("Đăng ký khóa học thành công!");
+      setCourse((prev) => (prev ? { ...prev, isEnrolled: true } : prev));
+      setAccessDenied(false);
+      if (course.chapters?.length) {
+        const firstChapter = course.chapters[0];
+        setExpandedChapters(new Set([firstChapter.id]));
+        setCurrentChapter(firstChapter);
+        await loadChapterLessons(firstChapter.id, true);
+      }
+    } catch {
+      toast.error("Không thể đăng ký khóa học. Vui lòng thử lại.");
+    } finally {
+      setIsEnrollingFree(false);
+    }
+  }, [course, isEnrollingFree, loadChapterLessons]);
+
+  const openLesson = useCallback(
     async (lesson: LessonDetailResponse, chapter: ChapterDetailResponse) => {
-      if (currentLesson?.id === lesson.id) return;
-
       await saveProgress();
-      setIsLoadingLesson(true);
+      setCurrentChapter(chapter);
+      resetProgressTracking();
 
+      if (!hasFullAccess && !lesson.isFreePreview) {
+        setCurrentLesson(lesson);
+        setIsLessonLocked(true);
+        setIsLoadingLesson(false);
+        return;
+      }
+
+      setIsLoadingLesson(true);
       try {
         const response = await lessonApi.getById(lesson.id);
         if (response.data) {
           setCurrentLesson(response.data);
+          setIsLessonLocked(false);
         }
       } catch {
         setCurrentLesson(lesson);
+        setIsLessonLocked(true);
       } finally {
         setIsLoadingLesson(false);
       }
+    },
+    [hasFullAccess, saveProgress, resetProgressTracking]
+  );
 
-      setCurrentChapter(chapter);
-      resetProgressTracking();
+  const selectLesson = useCallback(
+    async (lesson: LessonDetailResponse, chapter: ChapterDetailResponse) => {
+      if (currentLesson?.id === lesson.id) return;
+
+      await openLesson(lesson, chapter);
 
       if (window.innerWidth < 1024) {
         setSidebarOpen(false);
       }
     },
-    [currentLesson?.id, saveProgress, resetProgressTracking]
+    [currentLesson?.id, openLesson]
   );
 
   const allLessons = useMemo(() => {
@@ -301,43 +412,20 @@ export default function LearnCoursePage() {
   const navigateLesson = useCallback(
     async (direction: "next" | "prev") => {
       if (currentLessonIndex === -1) return;
-      await saveProgress();
-      setIsLoadingLesson(true);
 
       const newIndex =
         direction === "next" ? currentLessonIndex + 1 : currentLessonIndex - 1;
 
       if (newIndex >= 0 && newIndex < allLessons.length) {
         const { lesson, chapter } = allLessons[newIndex];
-
-        try {
-          const response = await lessonApi.getById(lesson.id);
-          if (response.data) {
-            setCurrentLesson(response.data);
-          }
-        } catch {
-          setCurrentLesson(lesson);
-        } finally {
-          setIsLoadingLesson(false);
-        }
-
-        setCurrentChapter(chapter);
-        resetProgressTracking();
+        await openLesson(lesson, chapter);
 
         if (!expandedChapters.has(chapter.id)) {
           setExpandedChapters((prev) => new Set(prev).add(chapter.id));
         }
-      } else {
-        setIsLoadingLesson(false);
       }
     },
-    [
-      currentLessonIndex,
-      allLessons,
-      saveProgress,
-      resetProgressTracking,
-      expandedChapters,
-    ]
+    [currentLessonIndex, allLessons, openLesson, expandedChapters]
   );
 
   const canPrev = currentLessonIndex > 0;
@@ -432,21 +520,37 @@ export default function LearnCoursePage() {
           )}
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-            <Link
-              href={`/courses/${slug}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 font-semibold rounded-full transition-all text-sm cursor-pointer shadow-sm hover:shadow active:scale-95 bg-primary hover:bg-primary-hover text-white"
-            >
-              {isFree ? (
-                <UserPlus className="w-4 h-4" />
-              ) : (
+            {isFree ? (
+              <>
+                <button
+                  type="button"
+                  onClick={handleEnrollFreeCourse}
+                  disabled={isEnrollingFree}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 font-semibold rounded-full transition-all text-sm cursor-pointer shadow-sm hover:shadow active:scale-95 bg-primary hover:bg-primary-hover text-white disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <UserPlus className="w-4 h-4" />
+                  <span>
+                    {isEnrollingFree
+                      ? "Đang đăng ký..."
+                      : "Tham gia khóa học miễn phí"}
+                  </span>
+                </button>
+                <Link
+                  href={`/courses/${slug}`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 font-semibold rounded-full transition-all text-sm border border-border bg-background hover:bg-muted text-foreground"
+                >
+                  <span>Xem chi tiết khóa học</span>
+                </Link>
+              </>
+            ) : (
+              <Link
+                href={`/courses/${slug}`}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 font-semibold rounded-full transition-all text-sm cursor-pointer shadow-sm hover:shadow active:scale-95 bg-primary hover:bg-primary-hover text-white"
+              >
                 <ShoppingBag className="w-4 h-4" />
-              )}
-              <span>
-                {isFree
-                  ? "Tham gia khóa học miễn phí"
-                  : "Mua khóa học để truy cập"}
-              </span>
-            </Link>
+                <span>Mua khóa học để truy cập</span>
+              </Link>
+            )}
           </div>
 
           <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-xs font-semibold text-text-muted">
@@ -477,6 +581,7 @@ export default function LearnCoursePage() {
         expandedChapters={expandedChapters}
         loadingChapters={loadingChapters}
         currentLessonId={currentLesson?.id}
+        hasFullAccess={hasFullAccess}
         isOpen={sidebarOpen}
         onClose={handleCloseSidebar}
         onToggleChapter={toggleChapter}
@@ -503,6 +608,8 @@ export default function LearnCoursePage() {
             initialTime={initialTime}
             canNext={canNext}
             isLoading={isLoadingLesson}
+            isLocked={isLessonLocked}
+            courseSlug={slug}
             onTimeUpdate={handleTimeUpdate}
             onNext={handleNext}
           />

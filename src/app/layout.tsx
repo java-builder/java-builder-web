@@ -7,7 +7,7 @@ import ConditionalLayout from "@/components/layouts/ConditionalLayout";
 import GoogleAnalytics from "@/components/common/GoogleAnalytics";
 import { generateSEO, generateOrganizationStructuredData, generateWebsiteStructuredData, generateEducationalOrganizationStructuredData, generateFAQStructuredData } from "@/lib/seo";
 import { cookies } from "next/headers";
-import { localeStorageKey, Locale, isLocale } from "@/i18n/config";
+import { localeStorageKey, Locale, isLocale, defaultLocale } from "@/i18n/config";
 
 const inter = Inter({
   subsets: ["latin", "vietnamese"],
@@ -25,18 +25,17 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://javabuilder.vn";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
 };
 
 export const metadata: Metadata = {
   ...generateSEO({
-    title: "JavaBuilder - Java Builder Online - Làm chủ Backend Java",
-    description: "JavaBuilder (Java Builder Online) - Nền tảng học lập trình Java Backend chuyên sâu. Làm chủ Java Core, Spring Boot, Microservices với lộ trình bài bản và mentor chuyên nghiệp. Học Java online tại javabuilder.online",
+    title: "JavaBuilder - Làm chủ Backend Java",
+    description: "JavaBuilder (javabuilder.vn) - Nền tảng học lập trình Java Backend chuyên sâu. Làm chủ Java Core, Spring Boot, Microservices với lộ trình bài bản và chương trình Mentor 1-1.",
     url: "/",
     tags: [
       "javabuilder", 
@@ -66,7 +65,7 @@ export default async function RootLayout({
 }>) {
   const cookieStore = await cookies();
   const localeCookie = cookieStore.get(localeStorageKey)?.value;
-  const locale: Locale = isLocale(localeCookie) ? localeCookie : "en";
+  const locale: Locale = isLocale(localeCookie) ? localeCookie : defaultLocale;
 
   const organizationSchema = generateOrganizationStructuredData();
   const websiteSchema = generateWebsiteStructuredData();

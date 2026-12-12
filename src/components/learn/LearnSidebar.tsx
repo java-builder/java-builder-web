@@ -5,6 +5,7 @@ import { ChapterDetailResponse, LessonDetailResponse } from "@/types/course";
 import {
   CheckCircle2,
   ChevronDown,
+  Lock,
   PlayCircle,
   Search,
   X,
@@ -17,6 +18,7 @@ interface LearnSidebarProps {
   expandedChapters: Set<string>;
   loadingChapters: Set<string>;
   currentLessonId?: string;
+  hasFullAccess?: boolean;
   isOpen: boolean;
   onClose: () => void;
   onToggleChapter: (chapter: ChapterDetailResponse) => void;
@@ -32,6 +34,7 @@ export default function LearnSidebar({
   expandedChapters,
   loadingChapters,
   currentLessonId,
+  hasFullAccess = true,
   isOpen,
   onClose,
   onToggleChapter,
@@ -167,6 +170,7 @@ export default function LearnSidebar({
                     ) : lessons.length > 0 ? (
                       lessons.map((lesson, lessonIndex) => {
                         const isActive = currentLessonId === lesson.id;
+                        const isLocked = !hasFullAccess && !lesson.isFreePreview;
                         const strippedTitle = lesson.lessonName.replace(
                           /^\s*\d+[\.\)]\s*/,
                           ""
@@ -181,10 +185,18 @@ export default function LearnSidebar({
                               className={`w-full text-left px-3 py-2 rounded-xl text-[13px] transition-all flex items-start gap-2.5 cursor-pointer group/item ${
                                 isActive
                                   ? "bg-primary-soft text-primary font-semibold"
-                                  : "text-foreground/80 hover:bg-muted/70 hover:text-foreground font-medium"
+                                  : isLocked
+                                    ? "text-text-muted/80 hover:bg-muted/50 hover:text-foreground font-medium"
+                                    : "text-foreground/80 hover:bg-muted/70 hover:text-foreground font-medium"
                               }`}
                             >
-                              {lesson.completed ? (
+                              {isLocked ? (
+                                <Lock
+                                  className={`w-4 h-4 shrink-0 mt-0.5 ${
+                                    isActive ? "text-primary" : "text-text-muted/60"
+                                  }`}
+                                />
+                              ) : lesson.completed ? (
                                 <CheckCircle2
                                   className={`w-4 h-4 shrink-0 mt-0.5 ${
                                     isActive ? "text-primary" : "text-success"
@@ -202,6 +214,11 @@ export default function LearnSidebar({
                               <span className="flex-1 leading-snug break-words min-w-0">
                                 {lessonIndex + 1}. {strippedTitle}
                               </span>
+                              {!hasFullAccess && lesson.isFreePreview && (
+                                <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                                  Học thử
+                                </span>
+                              )}
                             </button>
                           </li>
                         );

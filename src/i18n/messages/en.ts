@@ -1966,7 +1966,7 @@ export const en = {
       desc: "Certification of mastering JPA query optimization, n-tier clean architecture, distributed Redis Caching integration, and advanced database system design.",
       grade: "Excellent",
     },
-    verifyUrl: "Verify at: javabuilder.online/verify",
+    verifyUrl: "Verify at: javabuilder.vn/verify",
     certTitle: "CERTIFICATE OF COMPLETION",
     presentedTo: "This certificate is proudly presented to",
     forCompleting: "for successfully mastering the advanced curriculum of",

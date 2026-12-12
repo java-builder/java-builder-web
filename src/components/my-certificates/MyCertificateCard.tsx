@@ -28,11 +28,11 @@ export default function MyCertificateCard({
     if (typeof window !== "undefined") {
       const baseOrigin =
         window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
-          ? "https://javabuilder.online"
+          ? "https://javabuilder.vn"
           : window.location.origin;
       return `${baseOrigin}/verify-certificate?code=${encodeURIComponent(code)}`;
     }
-    return cert.verifyUrl || `https://javabuilder.online/verify-certificate?code=${encodeURIComponent(code)}`;
+    return cert.verifyUrl || `https://javabuilder.vn/verify-certificate?code=${encodeURIComponent(code)}`;
   };
 
   const handleShareLinkedIn = () => {

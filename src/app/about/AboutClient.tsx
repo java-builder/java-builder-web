@@ -223,12 +223,12 @@ export default function AboutClient() {
                 Java Developer chuyên sâu về <strong className="text-gray-950 dark:text-white font-semibold">Java</strong> và <strong className="text-gray-950 dark:text-white font-semibold">Spring Framework Ecosystem</strong>,{" "}
                 <strong className="text-gray-950 dark:text-white font-semibold">DevOps & Cloud Computing (AWS, GCP)</strong>. Người sáng lập và phát triển nền tảng học tập trực tuyến{" "}
                 <a
-                  href="https://javabuilder.online"
+                  href="https://javabuilder.vn"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-accent underline hover:opacity-80 font-semibold break-all sm:break-normal"
                 >
-                  javabuilder.online
+                  javabuilder.vn
                 </a>
                 .
               </p>
@@ -258,12 +258,12 @@ export default function AboutClient() {
               <span>
                 🌐 Nền tảng:{" "}
                 <a
-                  href="https://javabuilder.online"
+                  href="https://javabuilder.vn"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-accent hover:underline font-semibold"
                 >
-                  javabuilder.online
+                  javabuilder.vn
                 </a>
               </span>
               <div className="flex items-center gap-2">

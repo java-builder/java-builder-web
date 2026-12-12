@@ -76,7 +76,7 @@ export default function PushPreviewCard({ title, body }: PushPreviewCardProps) {
                 <p className="text-[11px] text-slate-300 mt-1 line-clamp-2 leading-relaxed">
                   {body || "Nội dung chi tiết sẽ xuất hiện ở góc dưới trình duyệt khi người dùng đang lướt web..."}
                 </p>
-                <p className="text-[10px] text-slate-400 mt-1">javabuilder.online</p>
+                <p className="text-[10px] text-slate-400 mt-1">javabuilder.vn</p>
               </div>
             </div>
           </div>

@@ -51,9 +51,9 @@ const buildPromo = (v: Record<string, string>) =>
     <div style="display: flex;"><span style="color: #ea580c; margin-right: 8px; font-weight: bold;">✓</span><span style="color: #475569; font-size: 14.5px;">Ưu tiên Review mã nguồn bởi Mentor.</span></div>
   </div>
   <div style="text-align: center; margin-bottom: 30px;">
-    <a href="https://javabuilder.online/pricing" style="background-color: #ea580c; color: #fff; padding: 14px 32px; text-decoration: none; font-weight: 700; border-radius: 8px; display: inline-block;">Nâng Cấp Premium Ngay</a>
+    <a href="https://javabuilder.vn/pricing" style="background-color: #ea580c; color: #fff; padding: 14px 32px; text-decoration: none; font-weight: 700; border-radius: 8px; display: inline-block;">Nâng Cấp Premium Ngay</a>
   </div>
-  <p style="color: #94a3b8; font-size: 12px; text-align: center;">*Ưu đãi áp dụng giới hạn thời gian. Liên hệ support@javabuilder.online nếu cần hỗ trợ.</p>`);
+  <p style="color: #94a3b8; font-size: 12px; text-align: center;">*Ưu đãi áp dụng giới hạn thời gian. Liên hệ javabuilder.platform@gmail.com nếu cần hỗ trợ.</p>`);
 
 const buildAlert = (v: Record<string, string>) =>
   WRAPPER(`
@@ -99,7 +99,7 @@ const buildReEngage = (v: Record<string, string>) =>
   </div>
   <p style="color: #475569; line-height: 1.7; font-size: 15px; margin-bottom: 28px; text-align: center;">Chỉ cần <strong>15 phút mỗi ngày</strong> là đủ để duy trì đà học tập!</p>
   <div style="text-align: center; margin-bottom: 28px;">
-    <a href="https://javabuilder.online/my-courses" style="background-color: #f97316; color: #fff; padding: 14px 32px; text-decoration: none; font-weight: 700; border-radius: 8px; display: inline-block;">Tiếp Tục Học Ngay →</a>
+    <a href="https://javabuilder.vn/my-courses" style="background-color: #f97316; color: #fff; padding: 14px 32px; text-decoration: none; font-weight: 700; border-radius: 8px; display: inline-block;">Tiếp Tục Học Ngay →</a>
   </div>${FOOTER}`);
 
 const buildNewCourse = (v: Record<string, string>) =>
@@ -125,7 +125,7 @@ const buildNewCourse = (v: Record<string, string>) =>
     </div>
   </div>
   <div style="text-align: center; margin-bottom: 28px;">
-    <a href="https://javabuilder.online/courses/${v.courseSlug || ""}" style="background-color: #f97316; color: #fff; padding: 14px 32px; text-decoration: none; font-weight: 700; border-radius: 8px; display: inline-block;">Xem Khóa Học Ngay →</a>
+    <a href="https://javabuilder.vn/courses/${v.courseSlug || ""}" style="background-color: #f97316; color: #fff; padding: 14px 32px; text-decoration: none; font-weight: 700; border-radius: 8px; display: inline-block;">Xem Khóa Học Ngay →</a>
   </div>${FOOTER}`);
 
 const buildThankYou = (v: Record<string, string>) =>
@@ -142,7 +142,7 @@ const buildThankYou = (v: Record<string, string>) =>
     </p>
     <p style="color: #9a3412; font-size: 14px; margin: 0;">
       Nếu bạn có bất kỳ câu hỏi, góp ý hoặc cần hỗ trợ, đừng ngần ngại liên hệ với chúng tôi qua email
-      <a href="mailto:support@javabuilder.online" style="color: #f97316; font-weight: 600;">support@javabuilder.online</a>.
+      <a href="mailto:javabuilder.platform@gmail.com" style="color: #f97316; font-weight: 600;">javabuilder.platform@gmail.com</a>.
       Chúng tôi luôn sẵn sàng lắng nghe!
     </p>
   </div>
@@ -151,7 +151,7 @@ const buildThankYou = (v: Record<string, string>) =>
     <p style="color: #64748b; font-size: 14px; margin: 0;">Mỗi dòng code bạn viết hôm nay là một bước tiến trên con đường trở thành lập trình viên chuyên nghiệp.</p>
   </div>
   <div style="text-align: center; margin-bottom: 28px;">
-    <a href="https://javabuilder.online/courses" style="background-color: #f97316; color: #fff; padding: 14px 32px; text-decoration: none; font-weight: 700; border-radius: 8px; display: inline-block;">Tiếp Tục Học Ngay →</a>
+    <a href="https://javabuilder.vn/courses" style="background-color: #f97316; color: #fff; padding: 14px 32px; text-decoration: none; font-weight: 700; border-radius: 8px; display: inline-block;">Tiếp Tục Học Ngay →</a>
   </div>${FOOTER}`);
 
 export const TEMPLATE_LIST: TemplateConfig[] = [

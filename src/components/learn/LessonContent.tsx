@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import VideoPlayer, { VideoPlayerRef } from "@/components/common/VideoPlayer";
 import { LessonDetailResponse } from "@/types/course";
 import LessonComments from "./LessonComments";
@@ -7,10 +8,13 @@ import LessonNotes from "./LessonNotes";
 import { useState, useRef, useCallback } from "react";
 import {
   ChevronRight,
+  Crown,
   FileText,
   Info,
+  Lock,
   MessageSquare,
   PlayCircle,
+  ShoppingBag,
   VideoOff,
 } from "lucide-react";
 
@@ -19,6 +23,8 @@ interface LessonContentProps {
   initialTime: number;
   canNext: boolean;
   isLoading?: boolean;
+  isLocked?: boolean;
+  courseSlug?: string;
   onTimeUpdate: (time: number, duration: number) => void;
   onNext: () => void;
 }
@@ -30,6 +36,8 @@ export default function LessonContent({
   initialTime,
   canNext,
   isLoading = false,
+  isLocked = false,
+  courseSlug,
   onTimeUpdate,
   onNext,
 }: LessonContentProps) {
@@ -82,6 +90,59 @@ export default function LessonContent({
             <div className="h-4 bg-muted rounded w-full animate-pulse" />
             <div className="h-4 bg-muted rounded w-5/6 animate-pulse" />
             <div className="h-4 bg-muted rounded w-4/6 animate-pulse" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (isLocked) {
+    return (
+      <div className="animate-in fade-in duration-300 flex flex-col bg-background min-h-screen">
+        <div className="bg-slate-950 shrink-0 w-full">
+          <div className="aspect-video w-full max-w-5xl mx-auto flex items-center justify-center p-6">
+            <div className="max-w-md w-full text-center space-y-4">
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+                <Lock className="w-7 h-7" />
+              </div>
+              <div className="space-y-1.5">
+                <h2 className="text-lg sm:text-xl font-bold text-white">
+                  Bài học này cần đăng ký khóa học
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Bạn đang xem trước nội dung học thử. Đăng ký khóa học hoặc nâng cấp gói Premium để mở khóa toàn bộ bài giảng.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                {courseSlug && (
+                  <Link
+                    href={`/courses/${courseSlug}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-primary hover:bg-primary-hover text-white transition-colors"
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>Đăng ký khóa học</span>
+                  </Link>
+                )}
+                <Link
+                  href="/pricing"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors"
+                >
+                  <Crown className="w-4 h-4 text-amber-400" />
+                  <span>Xem gói Premium</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6">
+          <div className="bg-surface rounded-2xl border border-border p-5 sm:p-8 space-y-3">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-foreground leading-tight">
+              {lesson.lessonName}
+            </h1>
+            <p className="text-sm text-text-muted">
+              Chọn các bài có nhãn <span className="font-semibold text-emerald-600 dark:text-emerald-400">Học thử</span> ở thanh bên trái để xem miễn phí, hoặc mở khóa toàn bộ khóa học.
+            </p>
           </div>
         </div>
       </div>

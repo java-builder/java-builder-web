@@ -3,12 +3,12 @@ import { Suspense } from "react";
 import AboutClient from "./AboutClient";
 import { generateSEO } from "@/lib/seo";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://javabuilder.online";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://javabuilder.vn";
 
 export const metadata: Metadata = {
   ...generateSEO({
     title: "Về tác giả - Lê Khánh Đức | Java Developer & Cloud Engineer",
-    description: "Giới thiệu tác giả Lê Khánh Đức - Senior Java Developer & Cloud Engineer, AWS Certified Solutions Architect Associate (SSA-C03), Founder tại JavaBuilder.online. Chuyên sâu Spring Boot, Microservices, AWS, GCP và DevOps.",
+    description: "Giới thiệu tác giả Lê Khánh Đức - Senior Java Developer & Cloud Engineer, AWS Certified Solutions Architect Associate (SSA-C03), Founder tại JavaBuilder.vn. Chuyên sâu Spring Boot, Microservices, AWS, GCP và DevOps.",
     url: "/about",
     tags: [
       "Lê Khánh Đức",

@@ -89,7 +89,7 @@ export function useEmailCampaign() {
   const [subject, setSubject] = useState("");
   const [preheader, setPreheader] = useState("");
   const [senderName, setSenderName] = useState("JavaBuilder");
-  const [senderEmail, setSenderEmail] = useState("noreply@javabuilder.online");
+  const [senderEmail, setSenderEmail] = useState("noreply@javabuilder.vn");
   const [replyTo, setReplyTo] = useState("javabuilder.platform@gmail.com");
 
   const [content, setContent] = useState("");
@@ -172,7 +172,7 @@ export function useEmailCampaign() {
       const mock = [
         { id: "1", username: "alex_java",    email: "alex.java@gmail.com",        active: true, userStatus: "ACTIVE", mftEnable: false, createdAt: new Date().toISOString() },
         { id: "2", username: "tranthib",     email: "b.tranthi@outlook.com",      active: true, userStatus: "ACTIVE", mftEnable: false, createdAt: new Date().toISOString() },
-        { id: "3", username: "mentor_duc",   email: "duc.le@javabuilder.online",  active: true, userStatus: "ACTIVE", mftEnable: false, createdAt: new Date().toISOString() },
+        { id: "3", username: "mentor_duc",   email: "duc.le@javabuilder.vn",      active: true, userStatus: "ACTIVE", mftEnable: false, createdAt: new Date().toISOString() },
         { id: "4", username: "premium_user", email: "premium.dev@gmail.com",      active: true, userStatus: "ACTIVE", mftEnable: false, createdAt: new Date().toISOString() },
       ] as unknown as UserDetailResponse[];
       const q = debouncedSearchQuery.toLowerCase();

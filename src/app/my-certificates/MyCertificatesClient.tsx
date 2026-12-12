@@ -272,7 +272,7 @@ export default function MyCertificatesClient() {
               <div className="flex items-end gap-3">
                 <div className="p-1 bg-white rounded border border-slate-200">
                   <QRCodeSVG
-                    value={selectedCert.verifyUrl || `https://javabuilder.online/verify-certificate?code=${encodeURIComponent(selectedCert.certificateCode)}`}
+                    value={selectedCert.verifyUrl || `https://javabuilder.vn/verify-certificate?code=${encodeURIComponent(selectedCert.certificateCode)}`}
                     size={40}
                     level="H"
                     includeMargin={false}

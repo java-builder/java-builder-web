@@ -1954,7 +1954,7 @@ export const ja = {
       desc: "JPAクエリ最適化、N層クリーンアーキテクチャ設計、Redis分散キャッシュ統合、および高度なデータベースシステム設計コースの修了証明書。",
       grade: "優秀",
     },
-    verifyUrl: "検証サイト: javabuilder.online/verify",
+    verifyUrl: "検証サイト: javabuilder.vn/verify",
     certTitle: "修了証明書",
     presentedTo: "本証明書は、以下の者に授与されます",
     forCompleting: "上記の者は、以下の高度な専門カリキュラムを優秀な成績で修了したことを証明します",

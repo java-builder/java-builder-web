@@ -1954,7 +1954,7 @@ export const ko = {
       desc: "JPA 쿼리 최적화, N-Tier 클린 아키텍처 설계, Redis 분산 캐싱 연동 및 고급 데이터베이스 설계 과정 이수 증명.",
       grade: "최우수",
     },
-    verifyUrl: "검증 페이지: javabuilder.online/verify",
+    verifyUrl: "검증 페이지: javabuilder.vn/verify",
     certTitle: "수 료 증",
     presentedTo: "이 수료증은 다음 귀하에게 수여됩니다",
     forCompleting: "위 사람은 다음의 전문적이고 우수한 백엔드 교육 과정을 마스터하고 수료하였음을 증명합니다",

@@ -1966,7 +1966,7 @@ export const vi = {
       desc: "Chứng nhận hoàn thành khóa học tối ưu hóa truy vấn JPA, xây dựng kiến trúc phân tầng n-tier, tích hợp hệ thống lưu trữ phân tán Redis Caching và thiết kế cơ sở dữ liệu chuyên sâu.",
       grade: "Xuất sắc",
     },
-    verifyUrl: "Xác thực tại: javabuilder.online/verify",
+    verifyUrl: "Xác thực tại: javabuilder.vn/verify",
     certTitle: "CHỨNG CHỈ HOÀN THÀNH",
     presentedTo: "Chứng chỉ này được trao tặng trang trọng cho",
     forCompleting: "vì đã hoàn thành xuất sắc chương trình đào tạo chuyên sâu về",

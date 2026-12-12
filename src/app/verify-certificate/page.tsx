@@ -16,7 +16,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     let courseName = "";
 
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL || "https://api.javabuilder.online";
+      const baseUrl = process.env.NEXT_PUBLIC_API_URL || "https://api.javabuilder.vn";
       const res = await fetch(`${baseUrl}/api/v1/certificates/public/verify/${code}`, {
         next: { revalidate: 3600 },
       });
@@ -38,7 +38,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       ? `🎉 Chúc mừng ${studentName} đã xuất sắc hoàn thành khóa học "${courseName}" và được trao chứng chỉ bảo chứng mã ${code} từ JavaBuilder Authority. Nhấp để xem chi tiết bằng cấp!`
       : `🎉 Chúc mừng học viên đã xuất sắc hoàn thành khóa học và được trao chứng chỉ bảo chứng mã ${code} từ JavaBuilder Authority. Nhấp để xem chi tiết bằng cấp!`;
 
-    const url = `https://javabuilder.online/verify-certificate?code=${encodeURIComponent(code)}`;
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://javabuilder.vn";
+    const url = `${siteUrl}/verify-certificate?code=${encodeURIComponent(code)}`;
 
     return {
       title,

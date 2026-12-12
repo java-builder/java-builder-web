@@ -1,14 +1,16 @@
 import { Metadata } from 'next';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://javabuilder.vn';
 const SITE_NAME = 'JavaBuilder';
-const SITE_DESCRIPTION = 'JavaBuilder.online - Nền tảng học lập trình Java, Spring Boot, React online số 1 Việt Nam. Khóa học chất lượng cao với mentor chuyên nghiệp. Từ zero đến hero cùng JavaBuilder.';
+const SITE_DESCRIPTION = 'JavaBuilder.vn - Nền tảng học lập trình Java, Spring Boot, Microservices trực tuyến hàng đầu Việt Nam. Khóa học chất lượng cao với mentor chuyên nghiệp. Từ zero đến hero cùng JavaBuilder.';
 const SITE_KEYWORDS = [
   // Brand keywords - ưu tiên cao nhất
   'javabuilder',
   'java builder',
   'javabuilder online',
   'java builder online',
+  'javabuilder.vn',
+  'www.javabuilder.vn',
   'javabuilder.online',
   'www.javabuilder.online',
   'javabuilder việt nam',
@@ -244,7 +246,7 @@ export function generateOrganizationStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE_NAME,
-    alternateName: ['Java Builder', 'javabuilder', 'JavaBuilder.online'],
+    alternateName: ['Java Builder', 'javabuilder', 'JavaBuilder.vn'],
     url: SITE_URL,
     logo: `${SITE_URL}/logos/java-logo.png`,
     description: SITE_DESCRIPTION,
@@ -255,7 +257,7 @@ export function generateOrganizationStructuredData() {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Service',
-      email: 'contact@javabuilder.online',
+      email: 'javabuilder.platform@gmail.com',
     },
     sameAs: [
       'https://facebook.com/JavaBuilder',
@@ -289,7 +291,7 @@ export function generateEducationalOrganizationStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: SITE_NAME,
-    alternateName: ['Java Builder', 'javabuilder', 'JavaBuilder.online', 'javabuilder online'],
+    alternateName: ['Java Builder', 'javabuilder', 'JavaBuilder.vn', 'javabuilder vietnam'],
     url: SITE_URL,
     logo: `${SITE_URL}/logos/java-logo.png`,
     description: SITE_DESCRIPTION,
@@ -336,7 +338,7 @@ export function generateFAQStructuredData() {
         name: 'JavaBuilder là gì?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'JavaBuilder (javabuilder.online) là nền tảng học lập trình Java, Spring Boot, React online hàng đầu Việt Nam. Cung cấp khóa học chất lượng cao với mentor chuyên nghiệp, giúp bạn từ zero đến hero trong lập trình.',
+          text: 'JavaBuilder (javabuilder.vn) là nền tảng học lập trình Java, Spring Boot, Microservices hàng đầu Việt Nam. Cung cấp khóa học chất lượng cao với mentor chuyên nghiệp, giúp bạn từ zero đến hero trong lập trình.',
         },
       },
       {
@@ -344,7 +346,7 @@ export function generateFAQStructuredData() {
         name: 'Học Java ở đâu tốt nhất?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'JavaBuilder.online là lựa chọn tốt nhất để học Java tại Việt Nam. Với lộ trình học tập cá nhân hóa, mentor hỗ trợ 1-1, và cộng đồng học viên năng động.',
+          text: 'JavaBuilder.vn là lựa chọn hàng đầu để học Java Backend tại Việt Nam. Với lộ trình học tập cá nhân hóa, chương trình Mentor 1-1 và cộng đồng học viên năng động.',
         },
       },
       {
@@ -379,7 +381,7 @@ export function generateLocalBusinessStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     name: SITE_NAME,
-    alternateName: ['Java Builder', 'javabuilder', 'JavaBuilder.online'],
+    alternateName: ['Java Builder', 'javabuilder', 'JavaBuilder.vn'],
     image: `${SITE_URL}/logos/java-logo.png`,
     url: SITE_URL,
     description: SITE_DESCRIPTION,

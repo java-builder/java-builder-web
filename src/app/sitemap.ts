@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 import { parseApiDate } from '@/utils/dateUtils';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://javabuilder.vn';
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080/java-builder';
 
 interface BlogItem {
@@ -27,6 +27,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.95,
+    },
+    {
+      url: `${SITE_URL}/challenges`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/interview`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/roadmap`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/architecture`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/mentor`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/pricing`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
     },
     {
       url: `${SITE_URL}/blogs`,
@@ -140,7 +176,45 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // Ignore Q&A sitemap error if endpoint fails
     }
 
-    return [...staticPages, ...blogPages, ...coursePages, ...qnaPages];
+    let challengePages: MetadataRoute.Sitemap = [];
+    try {
+      const challengeResponse = await fetch(`${API_URL}/api/v1/challenges?status=ACTIVE&page=1&size=1000`, {
+        next: { revalidate: 3600 },
+      });
+      const challengeData = await challengeResponse.json();
+      const challenges: { slug: string; createdAt?: string }[] = challengeData?.data?.data || challengeData?.data || [];
+      challengePages = challenges
+        .filter((c) => Boolean(c?.slug))
+        .map((challenge) => ({
+          url: `${SITE_URL}/challenges/${challenge.slug}`,
+          lastModified: (challenge.createdAt && parseApiDate(challenge.createdAt)) || new Date(),
+          changeFrequency: 'weekly' as const,
+          priority: 0.85,
+        }));
+    } catch {
+      // Ignore challenge sitemap error if endpoint fails
+    }
+
+    let interviewPages: MetadataRoute.Sitemap = [];
+    try {
+      const topicResponse = await fetch(`${API_URL}/api/v1/interview-topics`, {
+        next: { revalidate: 3600 },
+      });
+      const topicData = await topicResponse.json();
+      const topics: { slug: string; updatedAt?: string; createdAt?: string }[] = topicData?.data?.data || topicData?.data || [];
+      interviewPages = topics
+        .filter((t) => Boolean(t?.slug))
+        .map((topic) => ({
+          url: `${SITE_URL}/interview/${topic.slug}`,
+          lastModified: (topic.updatedAt && parseApiDate(topic.updatedAt)) || (topic.createdAt && parseApiDate(topic.createdAt)) || new Date(),
+          changeFrequency: 'weekly' as const,
+          priority: 0.8,
+        }));
+    } catch {
+      // Ignore interview sitemap error if endpoint fails
+    }
+
+    return [...staticPages, ...blogPages, ...coursePages, ...qnaPages, ...challengePages, ...interviewPages];
   } catch (error) {
     console.error('Error generating sitemap:', error);
     return staticPages;
