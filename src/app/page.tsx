@@ -7,6 +7,7 @@ import PublicBlogCard from "@/components/blogs/PublicBlogCard";
 import DocumentCard from "@/components/documents/DocumentCard";
 import ViewAllLink from "@/components/ui/view-all-link";
 import FeaturedCourseCarousel from "@/components/home/FeaturedCourseCarousel";
+import InterviewSuccessSection from "@/components/home/InterviewSuccessSection";
 import { useFeaturedCourses } from "@/hooks/useCourses";
 import { useFeaturedBlogs } from "@/hooks/useBlogs";
 import { useFeaturedDocuments } from "@/hooks/useDocuments";
@@ -382,8 +383,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Featured Documents Section */}
-      <section className="relative overflow-hidden py-12 bg-background">
+      {/* 4. Student Interview Success Section */}
+      <InterviewSuccessSection />
+
+      {/* 5. Featured Documents Section */}
+      <section className="relative overflow-hidden py-12 bg-surface">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
           <MotionWrapper animation="fadeInUp" duration={0.8}>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">

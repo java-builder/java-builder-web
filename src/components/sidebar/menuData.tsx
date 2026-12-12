@@ -124,7 +124,7 @@ export const menuGroups: MenuGroup[] = [
       },
       {
         href: "/mentor",
-        label: "Đào tạo Mentor 1-1",
+        label: "Chương trình Mentor 1-1",
         labelKey: "sidebar.mentor",
         icon: <Users className="w-5 h-5" />,
         color: "text-pink-600 dark:text-pink-400",

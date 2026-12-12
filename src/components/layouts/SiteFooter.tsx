@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone, MapPin, FileText } from "lucide-react";
 import { OWNER_INFO, POLICY_LINKS } from "@/config/legal";
 
 export default function SiteFooter() {
@@ -37,36 +36,6 @@ export default function SiteFooter() {
             <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed max-w-md">
               Nền tảng học lập trình Java trực tuyến (khóa học, bài viết, tài liệu/ebook, câu hỏi phỏng vấn, diễn đàn Q&amp;A và gói Premium).
             </p>
-
-            <div className="rounded-xl border border-border bg-background/70 p-3.5 space-y-1.5 text-xs text-muted-foreground">
-              <p className="font-semibold text-foreground">
-                Chủ sở hữu: {OWNER_INFO.ownerName}
-              </p>
-              <div className="flex items-start gap-2">
-                <FileText className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                <span>MST / Số ĐKKD: {OWNER_INFO.taxOrBusinessId}</span>
-              </div>
-              <div className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                <span>Địa chỉ: {OWNER_INFO.address}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span>Số điện thoại: {OWNER_INFO.phone}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span>
-                  Email hỗ trợ:{" "}
-                  <a
-                    href={`mailto:${OWNER_INFO.email}`}
-                    className="font-semibold text-foreground hover:text-primary transition-colors"
-                  >
-                    {OWNER_INFO.email}
-                  </a>
-                </span>
-              </div>
-            </div>
           </div>
 
           {/* Platform Links */}
