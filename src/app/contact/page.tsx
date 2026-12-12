@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Globe, Mail, MapPin, Phone, FileText, Clock, ArrowRight } from "lucide-react";
+import { Globe, Mail, Phone, Clock, ArrowRight } from "lucide-react";
 import PolicyShell, { PolicyTocItem } from "@/components/legal/PolicyShell";
 import {
   PolicyCallout,
@@ -58,25 +58,17 @@ export default function ContactPage() {
               <span key="v1" className="font-medium text-foreground">{OWNER_INFO.ownerName}</span>,
             ],
             [
-              <span key="o2" className="inline-flex items-center gap-2 font-semibold text-foreground">
-                <MapPin className="w-4 h-4 text-primary" />
-                Địa chỉ
-              </span>,
-              <span key="v2">{OWNER_INFO.address}</span>,
-            ],
-            [
               <span key="o3" className="inline-flex items-center gap-2 font-semibold text-foreground">
                 <Phone className="w-4 h-4 text-primary" />
                 Số điện thoại
               </span>,
-              <span key="v3">{OWNER_INFO.phone}</span>,
-            ],
-            [
-              <span key="o4" className="inline-flex items-center gap-2 font-semibold text-foreground">
-                <FileText className="w-4 h-4 text-primary" />
-                MST / Số ĐKKD
-              </span>,
-              <span key="v4">{OWNER_INFO.taxOrBusinessId}</span>,
+              <a
+                key="v3"
+                href={`tel:${OWNER_INFO.phone}`}
+                className="text-primary font-semibold hover:underline"
+              >
+                {OWNER_INFO.phone}
+              </a>,
             ],
             [
               <span key="o5" className="inline-flex items-center gap-2 font-semibold text-foreground">

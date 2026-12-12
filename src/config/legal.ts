@@ -10,10 +10,10 @@ export const OWNER_INFO = {
   website: "https://javabuilder.vn",
   email: "javabuilder.platform@gmail.com",
   lastUpdated: "7/12/2026",
-  ownerName: "TODO",
-  address: "TODO",
-  phone: "TODO",
-  taxOrBusinessId: "TODO",
+  ownerName: "JavaBuilder (javabuilder.vn)",
+  address: "",
+  phone: "0368103455",
+  taxOrBusinessId: "",
 } as const;
 
 export const POLICY_LINKS: PolicyNavItem[] = [
