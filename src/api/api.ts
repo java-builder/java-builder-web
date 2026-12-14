@@ -129,6 +129,8 @@ export const API = {
 
     // COURSE
     CREATE_COURSE: "/api/v1/courses",
+    IMPORT_COURSES: "/api/v1/courses/import",
+    EXPORT_COURSES: "/api/v1/exports/courses", // + /:courseId for single course
     UPDATE_COURSE: "/api/v1/courses", // + /:id
     SOFT_DELETE_COURSE: "/api/v1/courses", // + /:id/soft
     PERMANENT_DELETE_COURSE: "/api/v1/courses", // + /:id/permanent

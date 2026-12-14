@@ -16,24 +16,29 @@ import {
   Trash2,
   BookOpen,
   Archive,
+  Download,
 } from "lucide-react";
 
 interface CourseCardProps {
   course: CourseDetailResponse;
   openMenuId: string | null;
   isDeleting: string;
+  isExportingId?: string;
   onMenuToggle: (id: string) => void;
   onDelete: (id: string, title: string, type?: "soft" | "permanent", status?: CourseStatus) => void;
   onEnroll: (courseId: string, courseTitle: string) => void;
+  onExport?: (courseId: string, slug: string) => void;
 }
 
 export const CourseCard = ({
   course,
   openMenuId,
   isDeleting,
+  isExportingId,
   onMenuToggle,
   onDelete,
   onEnroll,
+  onExport,
 }: CourseCardProps) => {
   return (
     <div className="bg-card rounded-xl border border-border hover:shadow-md transition-all duration-200">
@@ -190,6 +195,23 @@ export const CourseCard = ({
                         <Edit className="w-4 h-4 text-muted-foreground" />
                         Chỉnh sửa
                       </Link>
+                      {onExport && (
+                        <button
+                          onClick={() => {
+                            onExport(course.id, course.slug);
+                            onMenuToggle("");
+                          }}
+                          disabled={isExportingId === course.id}
+                          className="flex items-center gap-2 w-full px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors disabled:opacity-50 text-left cursor-pointer"
+                        >
+                          {isExportingId === course.id ? (
+                            <span className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                          ) : (
+                            <Download className="w-4 h-4 text-muted-foreground" />
+                          )}
+                          Xuất JSON
+                        </button>
+                      )}
                       <div className="border-t border-border my-1" />
                       <button
                         onClick={() => {

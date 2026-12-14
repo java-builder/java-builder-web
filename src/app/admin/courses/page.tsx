@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import ConfirmModal from "@/components/ui/confirm-modal";
 import { CourseDeleteType } from "@/types/admin";
 import CreateCourseModal from "@/components/admin/courses/CreateCourseModal";
+import ImportCourseModal from "@/components/admin/courses/ImportCourseModal";
 import EnrollUserModal from "@/components/admin/courses/EnrollUserModal";
 import { CourseFilters } from "@/components/admin/courses/CourseFilters";
 import { CourseStatsCards } from "@/components/admin/courses/CourseStatsCards";
@@ -15,10 +16,11 @@ import { useCourses } from "@/hooks/useCourses";
 import { courseApi } from "@/services/course.service";
 import { reportApi } from "@/services/report.service";
 import { formatCurrency } from "@/utils/formatters";
+import { extractBlobErrorMessage } from "@/utils/fileDownload";
 import { CourseFormat, CourseLevel, CourseStatus } from "@/types/course";
 import { CourseOverviewResponse } from "@/types/report";
 import { Button } from "@/components/ui/button";
-import { Plus, RotateCw, AlertCircle, BookOpen } from "lucide-react";
+import { Plus, RotateCw, AlertCircle, BookOpen, Download, Upload } from "lucide-react";
 
 type CourseFormatTab = CourseFormat | "ALL";
 
@@ -30,7 +32,10 @@ export default function CoursesPage() {
   const [levelFilter, setLevelFilter] = useState<string>("all");
   const [activeTab, setActiveTab] = useState<CourseFormatTab>("ALL");
   const [isDeleting, setIsDeleting] = useState<string>("");
+  const [isExporting, setIsExporting] = useState(false);
+  const [isExportingId, setIsExportingId] = useState<string>("");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const [deleteModal, setDeleteModal] = useState<{
     isOpen: boolean;
     id: string;
@@ -164,6 +169,41 @@ export default function CoursesPage() {
     refetch();
   };
 
+  const handleExportCourses = async () => {
+    setIsExporting(true);
+    try {
+      await courseApi.exportJson({
+        title: search.trim() || undefined,
+        level: levelFilter === "all" ? undefined : (levelFilter as CourseLevel),
+        courseFormat: activeTab === "ALL" ? undefined : activeTab,
+      });
+      toast.success(t("admin.courses.exportSuccess"));
+    } catch (err: unknown) {
+      const message = await extractBlobErrorMessage(err, t("admin.courses.exportError"));
+      toast.error(message);
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  const handleExportSingleCourse = async (courseId: string, slug: string) => {
+    setIsExportingId(courseId);
+    try {
+      await courseApi.exportByIdJson(courseId, slug);
+      toast.success(t("admin.courses.exportSingleSuccess"));
+    } catch (err: unknown) {
+      const message = await extractBlobErrorMessage(err, t("admin.courses.exportError"));
+      toast.error(message);
+    } finally {
+      setIsExportingId("");
+    }
+  };
+
+  const handleImportSuccess = () => {
+    refetch();
+    fetchCourseOverview();
+  };
+
   const filteredCourses = courses.filter((course) => {
     const term = search.trim().toLowerCase();
     if (!term) return true;
@@ -186,6 +226,25 @@ export default function CoursesPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setIsImportModalOpen(true)}
+            className="gap-2 font-medium cursor-pointer rounded-full border border-border"
+          >
+            <Upload className="w-4 h-4" />
+            {t("admin.courses.importJsonBtn")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleExportCourses}
+            loading={isExporting}
+            className="gap-2 font-medium cursor-pointer rounded-full border border-border"
+          >
+            {!isExporting && <Download className="w-4 h-4" />}
+            {t("admin.courses.exportJsonBtn")}
+          </Button>
           <Button
             variant="accent"
             onClick={() => setIsCreateModalOpen(true)}
@@ -280,9 +339,11 @@ export default function CoursesPage() {
             course={course}
             openMenuId={openMenuId}
             isDeleting={isDeleting}
+            isExportingId={isExportingId}
             onMenuToggle={(id) => setOpenMenuId(openMenuId === id ? null : id)}
             onDelete={handleDelete}
             onEnroll={(courseId, courseTitle) => setEnrollModal({ isOpen: true, courseId, courseTitle })}
+            onExport={handleExportSingleCourse}
           />
         ))}
       </div>
@@ -292,6 +353,13 @@ export default function CoursesPage() {
         isOpen={isCreateModalOpen}
         onClose={closeCreateModal}
         onSuccess={handleCreateSuccess}
+      />
+
+      {/* Import Course Modal */}
+      <ImportCourseModal
+        isOpen={isImportModalOpen}
+        onClose={() => setIsImportModalOpen(false)}
+        onSuccess={handleImportSuccess}
       />
 
       {/* Delete Course Confirm Modal */}

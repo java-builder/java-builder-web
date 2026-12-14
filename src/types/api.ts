@@ -19,3 +19,19 @@ export interface PageResponse<T> {
   totalElements: number;
   data: T[];
 }
+
+export type ImportConflictStrategy = "RENAME" | "SKIP";
+
+export interface ImportedItem {
+  id: string;
+  title: string;
+  slug: string;
+}
+
+export interface ImportResultResponse<T = ImportedItem> {
+  totalRequested: number;
+  importedCount: number;
+  skippedCount: number;
+  metadata?: Record<string, number>;
+  items?: T[];
+}

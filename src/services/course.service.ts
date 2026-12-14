@@ -1,5 +1,11 @@
 import { apiClient } from "@/api/axios";
-import { ApiResponse, PageResponse } from "@/types/api";
+import {
+  ApiResponse,
+  PageResponse,
+  ImportConflictStrategy,
+  ImportResultResponse,
+  ImportedItem,
+} from "@/types/api";
 import {
   CreateCourseRequest,
   CreateCourseResponse,
@@ -21,6 +27,7 @@ import {
   UpdateLessonProgressRequest,
 } from "@/types/course";
 import { API } from "@/api/api";
+import { downloadBlobFromResponse } from "@/utils/fileDownload";
 
 export const courseApi = {
   // Tạo khóa học mới
@@ -114,6 +121,53 @@ export const courseApi = {
     const response = await apiClient.delete<ApiResponse<string>>(
       `${API.PERMANENT_DELETE_COURSE}/${id}/permanent`,
     );
+    return response.data;
+  },
+
+  // Xuất danh sách khóa học ra JSON
+  exportJson: async (params?: {
+    title?: string;
+    level?: CourseLevel;
+    courseFormat?: CourseFormat;
+  }): Promise<void> => {
+    const response = await apiClient.get<Blob>(API.EXPORT_COURSES, {
+      params: {
+        title: params?.title || undefined,
+        level: params?.level || undefined,
+        courseFormat: params?.courseFormat || undefined,
+      },
+      responseType: "blob",
+    });
+    downloadBlobFromResponse(response, "courses.json");
+  },
+
+  // Xuất một khóa học ra JSON
+  exportByIdJson: async (courseId: string, slug?: string): Promise<void> => {
+    const response = await apiClient.get<Blob>(
+      `${API.EXPORT_COURSES}/${courseId}`,
+      {
+        responseType: "blob",
+      },
+    );
+    downloadBlobFromResponse(
+      response,
+      slug ? `course_${slug}.json` : "course.json",
+    );
+  },
+
+  // Nhập khóa học từ file JSON
+  importJson: async (
+    file: File,
+    onConflict: ImportConflictStrategy = "RENAME",
+  ): Promise<ApiResponse<ImportResultResponse<ImportedItem>>> => {
+    const formData = new FormData();
+    formData.append("file", file);
+    const response = await apiClient.post<
+      ApiResponse<ImportResultResponse<ImportedItem>>
+    >(API.IMPORT_COURSES, formData, {
+      params: { onConflict },
+      headers: { "Content-Type": "multipart/form-data" },
+    });
     return response.data;
   },
 };
