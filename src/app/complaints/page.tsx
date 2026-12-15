@@ -76,27 +76,27 @@ export default function ComplaintsPage() {
           headers={["Bước", "Nội dung thực hiện", "Thời hạn"]}
           rows={[
             [
-              <strong key="b1" className="text-foreground">Bước 1: Tiếp nhận</strong>,
+              <strong key="b1" className="text-foreground whitespace-nowrap">Bước 1: Tiếp nhận</strong>,
               "Ghi nhận thông tin và gửi email phản hồi xác nhận đã tiếp nhận yêu cầu.",
               "Trong 02 ngày làm việc",
             ],
             [
-              <strong key="b2" className="text-foreground">Bước 2: Xác minh</strong>,
+              <strong key="b2" className="text-foreground whitespace-nowrap">Bước 2: Xác minh</strong>,
               "Kiểm tra tài khoản, giao dịch, nhật ký hệ thống; có thể liên hệ yêu cầu bổ sung thông tin nếu cần thiết.",
               "Theo tiến độ xác minh",
             ],
             [
-              <strong key="b3" className="text-foreground">Bước 3: Xử lý</strong>,
+              <strong key="b3" className="text-foreground whitespace-nowrap">Bước 3: Xử lý</strong>,
               "Đề xuất và triển khai phương án giải quyết (khắc phục lỗi, hỗ trợ kỹ thuật, hoàn tiền theo chính sách hoàn tiền, gỡ nội dung vi phạm...).",
               "Thực hiện theo phương án",
             ],
             [
-              <strong key="b4" className="text-foreground">Bước 4: Phản hồi</strong>,
+              <strong key="b4" className="text-foreground whitespace-nowrap">Bước 4: Phản hồi</strong>,
               "Thông báo kết quả xử lý cụ thể tới người dùng qua email.",
               "Thông thường không quá 07 ngày làm việc; vụ việc phức tạp không quá 15 ngày làm việc kể từ khi nhận đủ thông tin",
             ],
             [
-              <strong key="b5" className="text-foreground">Bước 5: Hoàn tất</strong>,
+              <strong key="b5" className="text-foreground whitespace-nowrap">Bước 5: Hoàn tất</strong>,
               "Nếu người dùng đồng ý thì đóng vụ việc; nếu chưa đồng ý, người dùng phản hồi lại để được xem xét lại.",
               "Khi các bên thống nhất",
             ],
