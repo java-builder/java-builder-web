@@ -36,6 +36,37 @@ export default function SiteFooter() {
             <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed max-w-md">
               Nền tảng học lập trình Java trực tuyến (khóa học, bài viết, tài liệu/ebook, câu hỏi phỏng vấn, diễn đàn Q&amp;A và gói Premium).
             </p>
+
+            <div className="space-y-1.5 text-xs text-muted-foreground pt-1">
+              <p>
+                <span className="font-semibold text-foreground">Chủ sở hữu website:</span>{" "}
+                {OWNER_INFO.ownerName}
+              </p>
+              <p>
+                <span className="font-semibold text-foreground">Địa chỉ:</span>{" "}
+                {OWNER_INFO.address}
+              </p>
+              <p>
+                <span className="font-semibold text-foreground">Số điện thoại:</span>{" "}
+                <a href={`tel:${OWNER_INFO.phone}`} className="hover:text-primary transition-colors">
+                  {OWNER_INFO.phone}
+                </a>
+              </p>
+              <p>
+                <span className="font-semibold text-foreground">Email:</span>{" "}
+                <a href={`mailto:${OWNER_INFO.email}`} className="hover:text-primary transition-colors">
+                  {OWNER_INFO.email}
+                </a>
+              </p>
+              <p>
+                <span className="font-semibold text-foreground">MST:</span>{" "}
+                {OWNER_INFO.taxOrBusinessId}
+              </p>
+              <p>
+                <span className="font-semibold text-foreground">Số ĐKKD:</span>{" "}
+                {OWNER_INFO.businessRegistrationId}
+              </p>
+            </div>
           </div>
 
           {/* Platform Links */}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Globe, Mail, Phone, Clock, ArrowRight } from "lucide-react";
+import { Globe, Mail, Phone, Clock, ArrowRight, MapPin, FileText } from "lucide-react";
 import PolicyShell, { PolicyTocItem } from "@/components/legal/PolicyShell";
 import {
   PolicyCallout,
@@ -53,9 +53,16 @@ export default function ContactPage() {
             [
               <span key="o1" className="inline-flex items-center gap-2 font-semibold text-foreground">
                 <Globe className="w-4 h-4 text-primary" />
-                Tên đơn vị / Chủ sở hữu
+                Chủ sở hữu website
               </span>,
               <span key="v1" className="font-medium text-foreground">{OWNER_INFO.ownerName}</span>,
+            ],
+            [
+              <span key="o2" className="inline-flex items-center gap-2 font-semibold text-foreground">
+                <MapPin className="w-4 h-4 text-primary" />
+                Địa chỉ
+              </span>,
+              <span key="v2" className="font-medium text-foreground">{OWNER_INFO.address}</span>,
             ],
             [
               <span key="o3" className="inline-flex items-center gap-2 font-semibold text-foreground">
@@ -69,6 +76,20 @@ export default function ContactPage() {
               >
                 {OWNER_INFO.phone}
               </a>,
+            ],
+            [
+              <span key="o4" className="inline-flex items-center gap-2 font-semibold text-foreground">
+                <FileText className="w-4 h-4 text-primary" />
+                MST
+              </span>,
+              <span key="v4" className="font-medium text-foreground">{OWNER_INFO.taxOrBusinessId}</span>,
+            ],
+            [
+              <span key="o4b" className="inline-flex items-center gap-2 font-semibold text-foreground">
+                <FileText className="w-4 h-4 text-primary" />
+                Số ĐKKD
+              </span>,
+              <span key="v4b" className="font-medium text-foreground">{OWNER_INFO.businessRegistrationId}</span>,
             ],
             [
               <span key="o5" className="inline-flex items-center gap-2 font-semibold text-foreground">
