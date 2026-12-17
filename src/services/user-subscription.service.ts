@@ -1,20 +1,21 @@
 import { apiClient } from "@/api/axios";
 import { ApiResponse, PageResponse } from "@/types/api";
+import { CreatePaymentResponse } from "@/types/payment";
 import { API } from "@/api/api";
 import { downloadBlobFromResponse } from "@/utils/fileDownload";
 import {
   UserSubscription,
-  SubscribeRequest,
   SubscribeResponse,
   SubscriptionStatsResponse,
+  UpdateUserSubscriptionRequest,
 } from "@/types/user-subscription";
 
 export const userSubscriptionService = {
-  // Đăng ký Premium
+  // Đăng ký Premium (gọi thẳng Payment create-link)
   subscribe: async (planId: string) => {
     const response = await apiClient.post<ApiResponse<SubscribeResponse>>(
-      API.USER_SUBSCRIPTION_SUBSCRIBE,
-      { planId } as SubscribeRequest
+      API.PAYMENT_CREATE_LINK,
+      { subscriptionPlanId: planId }
     );
     return response.data;
   },
@@ -47,15 +48,10 @@ export const userSubscriptionService = {
     return response.data;
   },
 
-  // Gia hạn subscription
+  // Gia hạn subscription (gọi thẳng Payment create-link)
   renew: async (subscriptionPlanId: string) => {
-    const response = await apiClient.post<ApiResponse<{
-      subscriptionPlanId: string;
-      subscriptionPlanName: string;
-      startDate: string;
-      expirationDate: string;
-    }>>(
-      API.USER_SUBSCRIPTION_RENEW,
+    const response = await apiClient.post<ApiResponse<CreatePaymentResponse>>(
+      API.PAYMENT_CREATE_LINK,
       { subscriptionPlanId }
     );
     return response.data;
@@ -85,6 +81,26 @@ export const userSubscriptionService = {
     const response = await apiClient.post<ApiResponse<void>>(
       API.USER_SUBSCRIPTION_ADMIN_ASSIGN,
       { email, subscriptionPlanId }
+    );
+    return response.data;
+  },
+
+  // Admin: Cập nhật ngày bắt đầu / kết thúc / trạng thái subscription
+  updateUserSubscription: async (
+    subscriptionId: string,
+    data: UpdateUserSubscriptionRequest
+  ) => {
+    const response = await apiClient.put<ApiResponse<UserSubscription>>(
+      `${API.USER_SUBSCRIPTION_ADMIN_UPDATE}/${subscriptionId}`,
+      data
+    );
+    return response.data;
+  },
+
+  // Admin: Xóa user khỏi subscription
+  deleteUserSubscription: async (subscriptionId: string) => {
+    const response = await apiClient.delete<ApiResponse<void>>(
+      `${API.USER_SUBSCRIPTION_ADMIN_DELETE}/${subscriptionId}`
     );
     return response.data;
   },

@@ -5,6 +5,8 @@ export { default as SubscriptionMobileCard } from "./SubscriptionMobileCard";
 export { default as SubscriptionStatusPill } from "./SubscriptionStatusPill";
 export { default as UserAvatar } from "./UserAvatar";
 export { default as AssignSubscriptionModal } from "./AssignSubscriptionModal";
+export { default as EditSubscriptionModal } from "./EditSubscriptionModal";
+export { default as DeleteSubscriptionModal } from "./DeleteSubscriptionModal";
 export {
   STATUS_CONFIG,
   TONE_BADGE,

@@ -16,6 +16,12 @@ export interface SubscribeRequest {
   planId: string;
 }
 
+export interface UpdateUserSubscriptionRequest {
+  startDate: string;
+  endDate: string;
+  status?: "ACTIVE" | "EXPIRED" | "CANCELLED";
+}
+
 export interface SubscribeResponse {
   orderCode: number;
   checkoutUrl: string;

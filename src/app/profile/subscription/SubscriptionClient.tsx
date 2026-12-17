@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { userSubscriptionService } from "@/services/user-subscription.service";
 import { UserSubscription } from "@/types/user-subscription";
+import { CreatePaymentResponse } from "@/types/payment";
 import { formatDate } from "@/utils/dateUtils";
 import { useI18n } from "@/contexts/I18nContext";
+import PaymentModal from "@/components/courses/PaymentModal";
 import {
   NoSubscriptionState,
   RenewConfirmModal,
@@ -24,8 +26,17 @@ export default function SubscriptionClient() {
   const [isLoading, setIsLoading] = useState(true);
   const [showRenewModal, setShowRenewModal] = useState(false);
   const [isRenewing, setIsRenewing] = useState(false);
+  const [paymentModal, setPaymentModal] = useState<{
+    isOpen: boolean;
+    isLoading: boolean;
+    data: CreatePaymentResponse | null;
+  }>({
+    isOpen: false,
+    isLoading: false,
+    data: null,
+  });
 
-  const fetchSubscription = async () => {
+  const fetchSubscription = useCallback(async () => {
     try {
       setIsLoading(true);
       const response = await userSubscriptionService.getMySubscription();
@@ -36,26 +47,45 @@ export default function SubscriptionClient() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchSubscription();
-  }, []);
+  }, [fetchSubscription]);
+
+  useEffect(() => {
+    const handlePaymentSuccess = () => {
+      if (!paymentModal.isOpen) return;
+      setPaymentModal({ isOpen: false, isLoading: false, data: null });
+      toast.success(t("subscriptionPage.renewSuccess"));
+      fetchSubscription();
+    };
+
+    window.addEventListener("payment:success", handlePaymentSuccess);
+    return () => {
+      window.removeEventListener("payment:success", handlePaymentSuccess);
+    };
+  }, [paymentModal.isOpen, fetchSubscription, t]);
 
   const handleRenew = async () => {
     if (!subscription) return;
 
     try {
       setIsRenewing(true);
+      setShowRenewModal(false);
+      setPaymentModal({ isOpen: true, isLoading: true, data: null });
+
       const response = await userSubscriptionService.renew(subscription.planId);
 
-      if (response.code === 200) {
-        toast.success(t("subscriptionPage.renewSuccess"));
-        setShowRenewModal(false);
-        await fetchSubscription();
+      if (response.data) {
+        setPaymentModal({ isOpen: true, isLoading: false, data: response.data });
+      } else {
+        setPaymentModal({ isOpen: false, isLoading: false, data: null });
+        toast.error(t("subscriptionPage.renewFailed"));
       }
     } catch (error) {
       console.error("Error renewing subscription:", error);
+      setPaymentModal({ isOpen: false, isLoading: false, data: null });
       const errorMessage =
         error instanceof Error
           ? error.message
@@ -174,6 +204,16 @@ export default function SubscriptionClient() {
           onConfirm={handleRenew}
         />
       )}
+
+      <PaymentModal
+        isOpen={paymentModal.isOpen}
+        isLoading={paymentModal.isLoading}
+        data={paymentModal.data}
+        courseTitle={`Gia hạn ${subscription.planName}`}
+        modalTitle="Thanh toán gia hạn gói Premium"
+        footerNote="Thanh toán được bảo mật bởi PayOS. Thời hạn gói Premium sẽ được tự động cộng thêm ngay sau khi thanh toán thành công."
+        onClose={() => setPaymentModal({ isOpen: false, isLoading: false, data: null })}
+      />
     </div>
   );
 }

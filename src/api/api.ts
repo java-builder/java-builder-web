@@ -62,6 +62,8 @@ export const API = {
     USER_SUBSCRIPTION_ADMIN_ASSIGN: "/api/v1/user-subscriptions/admin/assign",
     USER_SUBSCRIPTION_ADMIN_ALL: "/api/v1/user-subscriptions/admin/all",
     USER_SUBSCRIPTION_ADMIN_STATS: "/api/v1/user-subscriptions/admin/stats",
+    USER_SUBSCRIPTION_ADMIN_UPDATE: "/api/v1/user-subscriptions/admin", // + /:subscriptionId
+    USER_SUBSCRIPTION_ADMIN_DELETE: "/api/v1/user-subscriptions/admin", // + /:subscriptionId
     USER_SUBSCRIPTION_EXPORT: "/api/v1/exports/user-subscriptions",
 
     // USER STREAK

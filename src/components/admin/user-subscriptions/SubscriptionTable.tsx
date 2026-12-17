@@ -6,6 +6,8 @@ import SubscriptionRow from "./SubscriptionRow";
 
 interface SubscriptionTableProps {
   subscriptions: UserSubscription[];
+  onEdit: (subscription: UserSubscription) => void;
+  onDelete: (subscription: UserSubscription) => void;
 }
 
 const COLUMN_HEADERS: { label: string; align?: "left" | "right" }[] = [
@@ -15,20 +17,26 @@ const COLUMN_HEADERS: { label: string; align?: "left" | "right" }[] = [
   { label: "Ngày bắt đầu" },
   { label: "Ngày kết thúc" },
   { label: "Còn lại", align: "right" },
+  { label: "Hành động", align: "right" },
 ];
 
-export default function SubscriptionTable({ subscriptions }: SubscriptionTableProps) {
+export default function SubscriptionTable({
+  subscriptions,
+  onEdit,
+  onDelete,
+}: SubscriptionTableProps) {
   return (
     <div className="hidden overflow-hidden rounded-2xl border border-border bg-surface shadow-sm md:block">
       <div className="overflow-x-auto">
         <table className="w-full table-fixed divide-y divide-border">
           <colgroup>
-            <col className="w-[28%]" />
-            <col className="w-[14%]" />
-            <col className="w-[14%]" />
-            <col className="w-[18%]" />
-            <col className="w-[18%]" />
-            <col className="w-[8%]" />
+            <col className="w-[24%]" />
+            <col className="w-[13%]" />
+            <col className="w-[13%]" />
+            <col className="w-[16%]" />
+            <col className="w-[16%]" />
+            <col className="w-[9%]" />
+            <col className="w-[9%]" />
           </colgroup>
           <thead className="bg-muted/40">
             <tr>
@@ -46,7 +54,12 @@ export default function SubscriptionTable({ subscriptions }: SubscriptionTablePr
           </thead>
           <tbody className="divide-y divide-border bg-transparent">
             {subscriptions.map((sub) => (
-              <SubscriptionRow key={sub.id} subscription={sub} />
+              <SubscriptionRow
+                key={sub.id}
+                subscription={sub}
+                onEdit={onEdit}
+                onDelete={onDelete}
+              />
             ))}
 
             {subscriptions.length === 0 && (

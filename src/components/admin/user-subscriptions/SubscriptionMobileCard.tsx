@@ -1,3 +1,4 @@
+import { Pencil, Trash2 } from "lucide-react";
 import { formatLocaleString } from "@/utils/dateUtils";
 import type { UserSubscription } from "@/types/user-subscription";
 import UserAvatar from "./UserAvatar";
@@ -6,10 +7,14 @@ import { getDaysRemainingTone } from "./helpers";
 
 interface SubscriptionMobileCardProps {
   subscription: UserSubscription;
+  onEdit: (subscription: UserSubscription) => void;
+  onDelete: (subscription: UserSubscription) => void;
 }
 
 export default function SubscriptionMobileCard({
   subscription,
+  onEdit,
+  onDelete,
 }: SubscriptionMobileCardProps) {
   const daysTone = getDaysRemainingTone(subscription.daysRemaining);
 
@@ -71,6 +76,26 @@ export default function SubscriptionMobileCard({
           </dd>
         </div>
       </dl>
+
+      {/* Actions */}
+      <div className="mt-3 flex items-center justify-end gap-2 border-t border-border pt-3">
+        <button
+          type="button"
+          onClick={() => onEdit(subscription)}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-foreground transition hover:bg-muted cursor-pointer"
+        >
+          <Pencil className="h-3.5 w-3.5" />
+          Chỉnh sửa
+        </button>
+        <button
+          type="button"
+          onClick={() => onDelete(subscription)}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs font-medium text-rose-600 transition hover:bg-rose-50 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-900/20 cursor-pointer"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+          Xóa
+        </button>
+      </div>
     </div>
   );
 }

@@ -8,8 +8,9 @@ import { extractBlobErrorMessage } from "@/utils/fileDownload";
 import { useUserSubscriptions } from "@/hooks/useUserSubscriptions";
 import { userSubscriptionService } from "@/services/user-subscription.service";
 import { subscriptionPlanService } from "@/services/subscription-plan.service";
+import { parseDate } from "@/utils/dateUtils";
 import type { SubscriptionPlan } from "@/types/subscription";
-import type { SubscriptionStatsResponse } from "@/types/user-subscription";
+import type { SubscriptionStatsResponse, UserSubscription } from "@/types/user-subscription";
 import { Pagination } from "@/components/ui/pagination";
 import { Button } from "@/components/ui/button";
 import { FilterSelect } from "@/components/ui/select";
@@ -29,13 +30,31 @@ import {
 } from "recharts";
 import {
   AssignSubscriptionModal,
+  DeleteSubscriptionModal,
+  EditSubscriptionModal,
   SubscriptionFilters,
   SubscriptionMobileCard,
   SubscriptionTable,
+  type SubscriptionStatus,
 } from "@/components/admin/user-subscriptions";
 import { RefreshButton } from "@/components/ui/refresh-button";
 
 const PAGE_SIZE = 10;
+
+const toDateTimeLocalValue = (dateString: string | null | undefined): string => {
+  const date = parseDate(dateString);
+  if (!date) return "";
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const hour = String(date.getHours()).padStart(2, "0");
+  const minute = String(date.getMinutes()).padStart(2, "0");
+  return `${year}-${month}-${day}T${hour}:${minute}`;
+};
+
+const toApiLocalDateTime = (value: string): string => {
+  return value.length === 16 ? `${value}:00` : value;
+};
 
 export default function AdminUserSubscriptionsPage() {
   const { t } = useI18n();
@@ -52,6 +71,21 @@ export default function AdminUserSubscriptionsPage() {
     subscriptionPlanId: "",
   });
   const [isAssigning, setIsAssigning] = useState(false);
+
+  const [editingSubscription, setEditingSubscription] = useState<UserSubscription | null>(null);
+  const [editForm, setEditForm] = useState<{
+    startDate: string;
+    endDate: string;
+    status: SubscriptionStatus;
+  }>({
+    startDate: "",
+    endDate: "",
+    status: "ACTIVE",
+  });
+  const [isUpdating, setIsUpdating] = useState(false);
+
+  const [deletingSubscription, setDeletingSubscription] = useState<UserSubscription | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const [statsTimeRange, setStatsTimeRange] = useState("");
   const [stats, setStats] = useState<SubscriptionStatsResponse | null>(null);
@@ -217,6 +251,57 @@ export default function AdminUserSubscriptionsPage() {
       toast.error("Gán gói thất bại");
     } finally {
       setIsAssigning(false);
+    }
+  };
+
+  const handleOpenEdit = (sub: UserSubscription) => {
+    setEditingSubscription(sub);
+    setEditForm({
+      startDate: toDateTimeLocalValue(sub.startDate),
+      endDate: toDateTimeLocalValue(sub.endDate),
+      status: sub.status,
+    });
+  };
+
+  const handleUpdateSubscription = async () => {
+    if (!editingSubscription) return;
+    if (!editForm.startDate || !editForm.endDate) {
+      toast.error("Vui lòng nhập đầy đủ ngày bắt đầu và ngày kết thúc");
+      return;
+    }
+
+    try {
+      setIsUpdating(true);
+      await userSubscriptionService.updateUserSubscription(editingSubscription.id, {
+        startDate: toApiLocalDateTime(editForm.startDate),
+        endDate: toApiLocalDateTime(editForm.endDate),
+        status: editForm.status,
+      });
+      toast.success("Cập nhật subscription thành công");
+      setEditingSubscription(null);
+      refetch();
+      fetchStats();
+    } catch {
+      toast.error("Cập nhật subscription thất bại");
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
+  const handleDeleteSubscription = async () => {
+    if (!deletingSubscription) return;
+
+    try {
+      setIsDeleting(true);
+      await userSubscriptionService.deleteUserSubscription(deletingSubscription.id);
+      toast.success("Đã xóa người dùng khỏi subscription");
+      setDeletingSubscription(null);
+      refetch();
+      fetchStats();
+    } catch {
+      toast.error("Xóa subscription thất bại");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -647,7 +732,12 @@ export default function AdminUserSubscriptionsPage() {
       {subscriptions.length > 0 && (
         <div className="space-y-3 md:hidden">
           {subscriptions.map((sub) => (
-            <SubscriptionMobileCard key={sub.id} subscription={sub} />
+            <SubscriptionMobileCard
+              key={sub.id}
+              subscription={sub}
+              onEdit={handleOpenEdit}
+              onDelete={setDeletingSubscription}
+            />
           ))}
         </div>
       )}
@@ -663,7 +753,11 @@ export default function AdminUserSubscriptionsPage() {
       )}
 
       {/* Desktop table */}
-      <SubscriptionTable subscriptions={subscriptions} />
+      <SubscriptionTable
+        subscriptions={subscriptions}
+        onEdit={handleOpenEdit}
+        onDelete={setDeletingSubscription}
+      />
 
       {/* Pagination */}
       {totalPages > 0 && subscriptions.length > 0 && (
@@ -696,6 +790,38 @@ export default function AdminUserSubscriptionsPage() {
             setShowAssignModal(false);
             setAssignForm({ email: "", subscriptionPlanId: "" });
           }
+        }}
+      />
+
+      {/* Edit modal */}
+      <EditSubscriptionModal
+        subscription={editingSubscription}
+        startDate={editForm.startDate}
+        endDate={editForm.endDate}
+        status={editForm.status}
+        isSaving={isUpdating}
+        onStartDateChange={(value) =>
+          setEditForm((prev) => ({ ...prev, startDate: value }))
+        }
+        onEndDateChange={(value) =>
+          setEditForm((prev) => ({ ...prev, endDate: value }))
+        }
+        onStatusChange={(value) =>
+          setEditForm((prev) => ({ ...prev, status: value }))
+        }
+        onSubmit={handleUpdateSubscription}
+        onClose={() => {
+          if (!isUpdating) setEditingSubscription(null);
+        }}
+      />
+
+      {/* Delete confirm modal */}
+      <DeleteSubscriptionModal
+        subscription={deletingSubscription}
+        isDeleting={isDeleting}
+        onConfirm={handleDeleteSubscription}
+        onClose={() => {
+          if (!isDeleting) setDeletingSubscription(null);
         }}
       />
     </div>
