@@ -15,9 +15,12 @@ import {
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+import dynamic from "next/dynamic";
 import type { Components } from "react-markdown";
+
+const CodeHighlighter = dynamic(() => import("@/components/markdown/CodeHighlighter"), {
+  ssr: false,
+});
 import { chatbotApi } from "@/services/chatbot.service";
 import type {
   ExplainQuestionRequest,
@@ -46,14 +49,12 @@ const markdownComponents: Components = {
     const codeString = String(children).replace(/\n$/, "");
     if (!inline && match) {
       return (
-        <SyntaxHighlighter
-          style={vscDarkPlus}
+        <CodeHighlighter
+          theme="dark"
           language={match[1]}
-          PreTag="div"
+          code={codeString}
           className="!my-2 rounded-lg text-xs"
-        >
-          {codeString}
-        </SyntaxHighlighter>
+        />
       );
     }
     return (

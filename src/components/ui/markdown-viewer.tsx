@@ -3,13 +3,9 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import {
-  vscDarkPlus,
-  oneLight,
-} from "react-syntax-highlighter/dist/esm/styles/prism";
+import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import type { Components } from "react-markdown";
 import { slugify } from "@/utils/markdown";
 import {
@@ -21,8 +17,15 @@ import {
   AlertCircle,
   AlertOctagon,
 } from "lucide-react";
-import MermaidBlock from "@/components/markdown/MermaidBlock";
 import { cn } from "@/lib/utils";
+
+const MermaidBlock = dynamic(() => import("@/components/markdown/MermaidBlock"), {
+  ssr: false,
+});
+
+const CodeHighlighter = dynamic(() => import("@/components/markdown/CodeHighlighter"), {
+  ssr: false,
+});
 
 export interface MarkdownViewerProps {
   content: string;
@@ -58,10 +61,7 @@ export function MarkdownViewer({
 }: MarkdownViewerProps) {
   const { resolvedTheme } = useTheme();
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
-
-  const codeStyle = useMemo(() => {
-    return resolvedTheme === "dark" ? vscDarkPlus : oneLight;
-  }, [resolvedTheme]);
+  const codeTheme: "dark" | "light" = resolvedTheme === "dark" ? "dark" : "light";
 
   const copyToClipboard = async (code: string, id: string) => {
     try {
@@ -200,10 +200,10 @@ export function MarkdownViewer({
             </div>
             {/* Code highlighter */}
             <div className="text-sm overflow-x-auto bg-slate-50 dark:bg-[#0d1117]">
-              <SyntaxHighlighter
+              <CodeHighlighter
                 language={highlightLanguage}
-                style={codeStyle}
-                PreTag="div"
+                code={codeString}
+                theme={codeTheme}
                 showLineNumbers={false}
                 wrapLines={true}
                 wrapLongLines={true}
@@ -215,9 +215,7 @@ export function MarkdownViewer({
                   fontFamily:
                     'JetBrains Mono, Fira Code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
                 }}
-              >
-                {codeString}
-              </SyntaxHighlighter>
+              />
             </div>
           </div>
         );

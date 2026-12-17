@@ -1,5 +1,5 @@
-import { initializeApp } from "firebase/app";
-import { getAnalytics, Analytics } from "firebase/analytics";
+import { initializeApp, getApps, type FirebaseApp } from "firebase/app";
+import { getAnalytics, type Analytics } from "firebase/analytics";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -11,11 +11,25 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
 };
 
-const app = initializeApp(firebaseConfig);
-
+let app: FirebaseApp | undefined;
 let analytics: Analytics | undefined;
-if (typeof window !== "undefined") {
-  analytics = getAnalytics(app);
+
+export function getFirebaseApp(): FirebaseApp | undefined {
+  if (typeof window === "undefined") return undefined;
+  if (!app) {
+    app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
+  }
+  return app;
+}
+
+export function getFirebaseAnalytics(): Analytics | undefined {
+  if (typeof window === "undefined") return undefined;
+  const firebaseApp = getFirebaseApp();
+  if (!firebaseApp) return undefined;
+  if (!analytics) {
+    analytics = getAnalytics(firebaseApp);
+  }
+  return analytics;
 }
 
 export { app, analytics, firebaseConfig };

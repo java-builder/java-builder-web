@@ -2,12 +2,15 @@ import { apiClient } from "@/api/axios";
 import { ApiResponse, PageResponse } from "@/types/api";
 import { FcmTokenRequest } from "@/types/fcm";
 import { API } from "@/api/api";
-import { getMessaging, getToken, onMessage, MessagePayload } from "firebase/messaging";
-import { app } from "@/configuration/firebaseConfiguration";
+import type { MessagePayload } from "firebase/messaging";
+import { getFirebaseApp } from "@/configuration/firebaseConfiguration";
 
 export const fcmService = {
   requestPermission: async (): Promise<string | null> => {
     try {
+      const firebaseApp = getFirebaseApp();
+      if (!firebaseApp) return null;
+
       const permission = await Notification.requestPermission();
       
       if (permission !== "granted") {
@@ -18,7 +21,8 @@ export const fcmService = {
       // Wait for service worker to be ready
       const registration = await navigator.serviceWorker.ready;
 
-      const messaging = getMessaging(app);
+      const { getMessaging, getToken } = await import("firebase/messaging");
+      const messaging = getMessaging(firebaseApp);
       const token = await getToken(messaging, {
         vapidKey: process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
         serviceWorkerRegistration: registration,
@@ -76,16 +80,28 @@ export const fcmService = {
 
   onForegroundMessage: (callback: (payload: MessagePayload) => void) => {
     if (typeof window === "undefined") return () => {};
-    
-    try {
-      const messaging = getMessaging(app);
-      return onMessage(messaging, (payload) => {
-        callback(payload);
+    const firebaseApp = getFirebaseApp();
+    if (!firebaseApp) return () => {};
+
+    let unsubscribe: (() => void) | undefined;
+    let cancelled = false;
+
+    import("firebase/messaging")
+      .then(({ getMessaging, onMessage }) => {
+        if (cancelled) return;
+        const messaging = getMessaging(firebaseApp);
+        unsubscribe = onMessage(messaging, (payload) => {
+          callback(payload);
+        });
+      })
+      .catch((error) => {
+        console.error("Error setting up foreground message listener:", error);
       });
-    } catch (error) {
-      console.error("Error setting up foreground message listener:", error);
-      return () => {};
-    }
+
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
   },
 
   isSupported: (): boolean => {
