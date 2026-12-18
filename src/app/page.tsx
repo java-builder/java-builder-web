@@ -204,10 +204,10 @@ export default function Home() {
             </div>
           </MotionWrapper>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {/* Loading State */}
             {isLoadingCourses && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full col-span-full">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full col-span-full">
                 {[1, 2, 3, 4].map((i) => (
                   <div key={i} className="bg-white dark:bg-surface border border-[#E8E8E8] dark:border-border rounded-2xl overflow-hidden p-4 space-y-3">
                     <div className="aspect-[16/10] bg-slate-100 dark:bg-slate-800 rounded-xl w-full animate-pulse" />
@@ -279,15 +279,15 @@ export default function Home() {
             </div>
           </MotionWrapper>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {isLoadingChallenges ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 w-full col-span-full">
-                {[1, 2, 3].map((i) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full col-span-full">
+                {[1, 2, 3, 4].map((i) => (
                   <div
                     key={i}
-                    className="h-80 bg-white dark:bg-surface border border-[#E8E8E8] dark:border-border rounded-2xl p-6 space-y-4"
+                    className="h-72 bg-white dark:bg-surface border border-[#E8E8E8] dark:border-border rounded-xl p-4 space-y-3"
                   >
-                    <div className="aspect-video bg-slate-100 dark:bg-slate-800 rounded-xl w-full animate-pulse" />
+                    <div className="aspect-video bg-slate-100 dark:bg-slate-800 rounded-lg w-full animate-pulse" />
                     <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded w-2/3 animate-pulse" />
                     <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded w-full animate-pulse" />
                   </div>
@@ -298,7 +298,7 @@ export default function Home() {
                 Chưa có thử thách nào đang mở.
               </div>
             ) : (
-              challenges.slice(0, 3).map((challenge, index) => (
+              challenges.slice(0, 4).map((challenge, index) => (
                 <MotionWrapper
                   key={challenge.id}
                   animation="fadeInUp"
@@ -335,11 +335,11 @@ export default function Home() {
             </div>
           </MotionWrapper>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {/* Loading State */}
             {isLoadingBlogs && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 w-full col-span-full">
-                {[1, 2, 3].map((i) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full col-span-full">
+                {[1, 2, 3, 4].map((i) => (
                   <div key={i} className="bg-white dark:bg-surface border border-[#E8E8E8] dark:border-border rounded-2xl overflow-hidden p-6 space-y-4">
                     <div className="aspect-video bg-slate-100 dark:bg-slate-800 rounded-xl w-full animate-pulse" />
                     <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded w-2/3 animate-pulse" />
@@ -362,12 +362,12 @@ export default function Home() {
             {/* Blog Cards */}
             {!isLoadingBlogs &&
               !blogsError &&
-              blogs.slice(0, 3).map((blog, index) => (
+              blogs.slice(0, 9).map((blog, index) => (
                 <MotionWrapper
                   key={blog.id}
                   animation="fadeInUp"
-                  delay={0.15 * (index + 1)}
-                  duration={0.6}
+                  delay={0.08 * (index % 3)}
+                  duration={0.5}
                 >
                   <PublicBlogCard blog={blog} />
                 </MotionWrapper>
@@ -408,11 +408,11 @@ export default function Home() {
             </div>
           </MotionWrapper>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {isLoadingDocuments && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 w-full col-span-full">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="bg-white dark:bg-surface border border-[#E8E8E8] dark:border-border rounded-2xl p-6 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full col-span-full">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="bg-white dark:bg-surface border border-[#E8E8E8] dark:border-border rounded-xl p-4 space-y-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 animate-pulse" />
                       <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded w-1/2 animate-pulse" />
@@ -428,12 +428,12 @@ export default function Home() {
               </div>
             )}
 
-            {!isLoadingDocuments && !documentsError && documents.slice(0, 6).map((doc, index) => (
+            {!isLoadingDocuments && !documentsError && documents.slice(0, 8).map((doc, index) => (
               <MotionWrapper
                 key={doc.id}
                 animation="fadeInUp"
-                delay={0.15 * (index + 1)}
-                duration={0.6}
+                delay={0.08 * (index % 4)}
+                duration={0.5}
               >
                 <DocumentCard document={doc} index={index} />
               </MotionWrapper>

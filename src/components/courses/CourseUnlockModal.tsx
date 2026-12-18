@@ -9,10 +9,10 @@ import {
   Sparkles, 
   Zap, 
   ArrowRight,
-  ShieldCheck,
   Infinity,
   ChevronLeft,
   CreditCard,
+  ExternalLink,
   Lock
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
@@ -157,23 +157,23 @@ export default function CourseUnlockModal({
       {/* Modal Container */}
       <div className="flex min-h-full items-center justify-center p-3 sm:p-4 text-center">
         <div 
-          className={`relative w-full ${view === "PAYMENT" ? "max-w-lg" : "max-w-2xl"} max-h-[94vh] flex flex-col transform overflow-hidden rounded-2xl bg-white dark:bg-surface text-left shadow-2xl transition-all border border-[#E8E8E8] dark:border-border animate-in zoom-in-95 duration-200`}
+          className={`relative w-full ${view === "PAYMENT" ? "max-w-[420px]" : "max-w-2xl"} max-h-[94vh] flex flex-col transform overflow-hidden rounded-2xl bg-white dark:bg-surface text-left shadow-2xl transition-all border border-[#E8E8E8] dark:border-border animate-in zoom-in-95 duration-200`}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header for PAYMENT View (Identical to original PaymentModal style) */}
           {view === "PAYMENT" ? (
-            <div className="px-6 py-4 sm:py-5 border-b border-[#E8E8E8] dark:border-border bg-white dark:bg-surface">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-[#FF5A1F]/10 text-[#FF5A1F] rounded-xl flex items-center justify-center">
-                    <CreditCard className="w-5 h-5" />
+            <div className="px-5 py-3.5 border-b border-border bg-white dark:bg-surface">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 bg-[#FF5A1F]/10 text-[#FF5A1F] rounded-lg flex items-center justify-center shrink-0">
+                    <CreditCard className="w-4 h-4" />
                   </div>
-                  <div>
-                    <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white leading-snug">
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-foreground truncate">
                       Thanh toán {selectedPlan?.name || "gói Premium"}
                     </h3>
-                    <p className="text-gray-500 dark:text-gray-400 text-xs sm:text-sm">
-                      Quét mã QR hoặc chuyển khoản PayOS
+                    <p className="text-[11px] text-muted-foreground">
+                      Quét mã QR hoặc chuyển khoản ngân hàng
                     </p>
                   </div>
                 </div>
@@ -181,9 +181,9 @@ export default function CourseUnlockModal({
                 <button
                   onClick={onClose}
                   aria-label="Close modal"
-                  className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-700/50 rounded-xl transition-colors cursor-pointer"
+                  className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-lg transition-colors cursor-pointer shrink-0"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -233,40 +233,43 @@ export default function CourseUnlockModal({
               {/* 2 Choice Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 items-stretch">
                 
-                {/* Option 1: Standalone Course (Lifetime) */}
-                <div className="relative rounded-2xl border border-border bg-background/60 p-4 flex flex-col justify-between transition-all shadow-xs">
+                {/* Option 1: Standalone Course (Lifetime - Primary) */}
+                <div className="relative rounded-2xl border-2 border-[#FF5A1F] bg-gradient-to-b from-[#FF5A1F]/[0.05] to-[#FF5A1F]/[0.1] dark:from-[#FF5A1F]/[0.12] dark:to-[#FF5A1F]/[0.05] p-4 flex flex-col justify-between shadow-md shadow-[#FF5A1F]/10">
+                  <div className="absolute -top-2.5 right-3">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FF5A1F] text-white shadow-xs">
+                      <Infinity className="w-2.5 h-2.5" />
+                      Khuyên Dùng • Trọn Đời
+                    </span>
+                  </div>
+
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <div className="w-7 h-7 rounded-lg bg-blue-500/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-7 h-7 rounded-lg bg-[#FF5A1F] text-white flex items-center justify-center shadow-xs">
                         <BookOpen className="w-3.5 h-3.5" />
                       </div>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60">
-                        <Infinity className="w-2.5 h-2.5" />
-                        Sở hữu trọn đời
-                      </span>
                     </div>
 
                     <h4 className="text-sm sm:text-base font-bold text-gray-900 dark:text-white">
                       Mua lẻ khóa học này
                     </h4>
-                    <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">
+                    <p className="text-[11px] text-gray-600 dark:text-gray-300 mt-0.5 leading-snug">
                       Thanh toán 1 lần, học không giới hạn thời gian.
                     </p>
 
-                    <div className="my-2.5 pt-2 border-t border-[#E8E8E8] dark:border-border flex items-baseline">
-                      <span className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white">
+                    <div className="my-2.5 pt-2 border-t border-[#FF5A1F]/20 dark:border-[#FF5A1F]/20 flex items-baseline">
+                      <span className="text-xl sm:text-2xl font-black text-[#FF5A1F]">
                         {formattedCoursePrice}
                       </span>
-                      <span className="text-[10px] text-gray-500 dark:text-gray-400 ml-1">
+                      <span className="text-[10px] text-gray-600 dark:text-gray-400 ml-1 font-medium">
                         / vĩnh viễn
                       </span>
                     </div>
 
                     {/* Highlights */}
-                    <ul className="space-y-1.5 text-[11px] sm:text-xs text-gray-600 dark:text-gray-300">
+                    <ul className="space-y-1.5 text-[11px] sm:text-xs text-gray-700 dark:text-gray-200">
                       <li className="flex items-start gap-1.5">
                         <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                        <span>Sở hữu trọn đời toàn bộ bài học</span>
+                        <span className="font-semibold text-gray-900 dark:text-white">Sở hữu trọn đời toàn bộ bài học</span>
                       </li>
                       <li className="flex items-start gap-1.5">
                         <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
@@ -284,7 +287,7 @@ export default function CourseUnlockModal({
                       type="button"
                       onClick={onBuySingleCourse}
                       disabled={isCreatingPayment}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full font-semibold text-xs bg-surface text-foreground border border-slate-300 dark:border-slate-600 hover:bg-muted dark:hover:bg-slate-700 transition-all cursor-pointer disabled:opacity-50 shadow-2xs"
+                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full font-bold text-xs bg-[#FF5A1F] hover:bg-[#e04b16] text-white shadow-sm shadow-[#FF5A1F]/25 hover:shadow-md transition-all cursor-pointer disabled:opacity-50"
                     >
                       <span>Mua lẻ khóa học</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -292,70 +295,57 @@ export default function CourseUnlockModal({
                   </div>
                 </div>
 
-                {/* Option 2: Premium Subscription (Best Value) */}
-                <div className="relative rounded-2xl border-2 border-[#FF5A1F] bg-gradient-to-b from-[#FF5A1F]/[0.05] to-[#FF5A1F]/[0.1] dark:from-[#FF5A1F]/[0.12] dark:to-[#FF5A1F]/[0.05] p-4 flex flex-col justify-between shadow-md shadow-[#FF5A1F]/10">
-                  {/* Best Value Badge */}
-                  <div className="absolute -top-2.5 right-3">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FF5A1F] text-white shadow-xs">
-                      <Crown className="w-2.5 h-2.5" />
-                      Khuyên Dùng • Tiết Kiệm
-                    </span>
-                  </div>
-
+                {/* Option 2: Premium Subscription (Secondary) */}
+                <div className="relative rounded-2xl border border-border bg-background/60 p-4 flex flex-col justify-between transition-all shadow-xs">
                   <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-7 h-7 rounded-lg bg-[#FF5A1F] text-white flex items-center justify-center font-bold shadow-xs">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <div className="w-7 h-7 rounded-lg bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                         <Crown className="w-3.5 h-3.5" />
                       </div>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">
+                        Hội viên VIP
+                      </span>
                     </div>
 
                     <h4 className="text-sm sm:text-base font-bold text-gray-900 dark:text-white">
                       Nâng cấp gói Premium
                     </h4>
-                    <p className="text-[11px] text-gray-600 dark:text-gray-300 mt-0.5 leading-snug">
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">
                       Hội viên VIP mở khóa toàn diện nền tảng.
                     </p>
 
-                    <div className="my-2.5 pt-2 border-t border-[#FF5A1F]/20 dark:border-[#FF5A1F]/20 flex items-baseline min-h-[36px]">
+                    <div className="my-2.5 pt-2 border-t border-[#E8E8E8] dark:border-border flex items-baseline min-h-[36px]">
                       {isLoadingPlans && !formattedMinPremiumPrice ? (
-                        <div className="h-6 w-28 bg-[#FF5A1F]/20 rounded-md" />
+                        <div className="h-6 w-28 bg-muted rounded-md" />
                       ) : formattedMinPremiumPrice ? (
                         <>
-                          <span className="text-xl sm:text-2xl font-black text-[#FF5A1F]">
+                          <span className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white">
                             {formattedMinPremiumPrice}
                           </span>
-                          <span className="text-[10px] text-gray-600 dark:text-gray-400 ml-1 font-medium">
+                          <span className="text-[10px] text-gray-500 dark:text-gray-400 ml-1 font-medium">
                             / tháng (từ)
                           </span>
                         </>
                       ) : (
-                        <span className="text-sm font-bold text-[#FF5A1F]">
+                        <span className="text-sm font-bold text-gray-900 dark:text-white">
                           Gói Hội Viên VIP
                         </span>
                       )}
                     </div>
 
                     {/* Highlights */}
-                    <ul className="space-y-1.5 text-[11px] sm:text-xs text-gray-700 dark:text-gray-200">
+                    <ul className="space-y-1.5 text-[11px] sm:text-xs text-gray-600 dark:text-gray-300">
                       <li className="flex items-start gap-1.5">
-                        <div className="p-0.5 rounded bg-[#FF5A1F]/20 text-[#FF5A1F] mt-0.5 shrink-0">
-                          <Zap className="w-2.5 h-2.5" />
-                        </div>
-                        <span className="font-semibold text-gray-900 dark:text-white">
-                          Mở khóa TẤT CẢ các khóa học
-                        </span>
+                        <Zap className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                        <span>Mở khóa TẤT CẢ các khóa học</span>
                       </li>
                       <li className="flex items-start gap-1.5">
-                        <div className="p-0.5 rounded bg-[#FF5A1F]/20 text-[#FF5A1F] mt-0.5 shrink-0">
-                          <Check className="w-2.5 h-2.5" />
-                        </div>
-                        <span>Toàn bộ <span className="font-semibold">ngân hàng câu hỏi phỏng vấn</span></span>
+                        <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>Toàn bộ ngân hàng câu hỏi phỏng vấn</span>
                       </li>
                       <li className="flex items-start gap-1.5">
-                        <div className="p-0.5 rounded bg-[#FF5A1F]/20 text-[#FF5A1F] mt-0.5 shrink-0">
-                          <Check className="w-2.5 h-2.5" />
-                        </div>
-                        <span>Tự do học mọi lộ trình, tiết kiệm 80% chi phí</span>
+                        <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                        <span>Tự do học mọi lộ trình, tiết kiệm chi phí</span>
                       </li>
                     </ul>
                   </div>
@@ -364,26 +354,14 @@ export default function CourseUnlockModal({
                     <button
                       type="button"
                       onClick={() => setView("PLANS")}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full font-bold text-xs bg-[#FF5A1F] hover:bg-[#e04b16] text-white shadow-sm shadow-[#FF5A1F]/25 hover:shadow-md transition-all cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full font-semibold text-xs bg-surface text-foreground border border-slate-300 dark:border-slate-600 hover:bg-muted dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs"
                     >
-                      <span>Nâng cấp Premium ngay</span>
+                      <span>Nâng cấp Premium</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
 
-              </div>
-
-              {/* Guarantee footer */}
-              <div className="mt-3 sm:mt-4 pt-2.5 border-t border-gray-100 dark:border-slate-800 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400">
-                <div className="flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>Thanh toán bảo mật PayOS</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5 text-accent" />
-                  <span>Kích hoạt tự động ngay tức thì</span>
-                </div>
               </div>
             </div>
           )}
@@ -523,74 +501,80 @@ export default function CourseUnlockModal({
             </div>
           )}
 
-          {/* VIEW 3: PREMIUM PAYMENT WITH QR (Original PaymentModal standard layout) */}
+          {/* VIEW 3: PREMIUM PAYMENT WITH QR */}
           {view === "PAYMENT" && (
-            <div className="p-6">
+            <div className="p-5">
               {isSubscribing || !paymentData ? (
-                <div className="text-center py-12">
-                  <div className="relative w-20 h-20 mx-auto mb-6">
-                    <div className="absolute inset-0 rounded-full border-4 border-accent/20"></div>
-                    <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-accent border-r-accent animate-spin"></div>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-3 h-3 bg-accent rounded-full "></div>
-                    </div>
+                <div className="py-10 text-center">
+                  <div className="relative w-12 h-12 mx-auto mb-4">
+                    <div className="absolute inset-0 rounded-full border-3 border-[#FF5A1F]/20" />
+                    <div className="absolute inset-0 rounded-full border-3 border-transparent border-t-[#FF5A1F] animate-spin" />
                   </div>
-                  <p className="text-gray-700 dark:text-gray-200 font-semibold text-lg mb-2">
-                    Đang tạo mã thanh toán
+                  <p className="text-sm font-semibold text-foreground">
+                    Đang tạo mã thanh toán...
                   </p>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm">
-                    Vui lòng chờ trong giây lát...
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Vui lòng chờ trong giây lát
                   </p>
                 </div>
               ) : (
-                <div>
-                  {/* Price info */}
-                  <div className="text-center mb-5">
-                    <h4 className="font-bold text-gray-900 dark:text-white line-clamp-2">
-                      {selectedPlan?.name || "Gói Premium"}
-                    </h4>
-                    <div className="flex items-center justify-center gap-2 mt-1.5">
-                      <span className="text-2xl font-bold text-accent">
-                        {formatPlanPrice(paymentData.totalPrice)}đ
-                      </span>
-                      <span className="px-2 py-0.5 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-750 dark:text-yellow-400 text-[10px] font-bold rounded-full border border-yellow-200 dark:border-yellow-900/40 uppercase tracking-wider">
+                <div className="space-y-4">
+                  {/* Order Summary */}
+                  <div className="rounded-xl border border-border bg-muted/30 px-3.5 py-3 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-xs font-semibold text-foreground line-clamp-2 leading-snug">
+                        {selectedPlan?.name || "Gói Premium"}
+                      </p>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
                         Chờ thanh toán
+                      </span>
+                    </div>
+
+                    <div className="flex items-baseline justify-between pt-1.5 border-t border-border/60">
+                      <span className="text-xs text-muted-foreground">Số tiền</span>
+                      <span className="text-lg font-bold tabular-nums text-[#FF5A1F]">
+                        {formatPlanPrice(paymentData.totalPrice)}đ
                       </span>
                     </div>
                   </div>
 
                   {/* QR Code */}
                   {paymentData.qrCode && (
-                    <div className="flex justify-center mb-6">
-                      <div className="p-4 bg-white rounded-xl border border-gray-100 dark:border-slate-800 shadow-xs">
-                        <QRCodeSVG value={paymentData.qrCode} size={200} level="M" />
+                    <div className="flex flex-col items-center">
+                      <div className="p-3 bg-white rounded-xl border border-border shadow-2xs">
+                        <QRCodeSVG value={paymentData.qrCode} size={184} level="M" />
                       </div>
+                      <p className="mt-2 text-[11px] text-muted-foreground">
+                        Mở ứng dụng ngân hàng để quét mã VietQR
+                      </p>
                     </div>
                   )}
 
                   {/* Order Info */}
-                  <div className="flex items-center justify-between py-3 px-4 bg-gray-50 dark:bg-slate-900/40 rounded-xl mb-4 border border-gray-100 dark:border-slate-800/80">
-                    <span className="text-sm text-gray-500 dark:text-slate-400">Mã đơn hàng</span>
-                    <span className="font-mono font-bold text-gray-900 dark:text-white">
-                      {paymentData.orderCode}
+                  <div className="flex items-center justify-between px-3.5 py-2.5 rounded-lg border border-border bg-background/60 text-xs">
+                    <span className="text-muted-foreground">Mã đơn hàng</span>
+                    <span className="font-mono font-semibold tabular-nums text-foreground">
+                      #{paymentData.orderCode}
                     </span>
                   </div>
 
                   {/* Checkout Button */}
                   {paymentData.checkoutUrl && (
-                    <a
-                      href={paymentData.checkoutUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 w-full py-3 bg-[#FF5A1F] hover:bg-[#e04b16] text-white font-bold rounded-full shadow-xs hover:shadow active:scale-98 transition-all cursor-pointer text-sm"
-                    >
-                      <span>Thanh toán qua PayOS</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
+                    <div className="flex justify-center pt-0.5">
+                      <a
+                        href={paymentData.checkoutUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#FF5A1F] hover:bg-[#e04b16] text-white shadow-xs transition-colors cursor-pointer"
+                      >
+                        <span>Mở trang thanh toán PayOS</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   )}
 
                   {/* Back to select other plans & Footer Note */}
-                  <div className="mt-4 flex items-center justify-between text-xs text-gray-400 dark:text-slate-500">
+                  <div className="pt-2 border-t border-border/60 flex items-center justify-between text-[11px] text-muted-foreground">
                     <button
                       type="button"
                       onClick={() => setView("PLANS")}
@@ -599,7 +583,7 @@ export default function CourseUnlockModal({
                       ← Đổi gói khác
                     </button>
                     <div className="flex items-center gap-1">
-                      <Lock className="w-3.5 h-3.5" />
+                      <Lock className="w-3 h-3" />
                       <span>Bảo mật qua PayOS</span>
                     </div>
                   </div>

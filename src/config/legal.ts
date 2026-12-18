@@ -17,6 +17,13 @@ export const OWNER_INFO = {
   businessRegistrationId: "không có (kinh doanh cá nhân)",
 } as const;
 
+export const MOIT_BADGE = {
+  href: "https://online.gov.vn/nen-tang/1b4b8d86-33dc-423b-94c7-bc8776cbae15",
+  imageSrc: "https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png",
+  title: "Đã xác nhận với Bộ Công Thương",
+  alt: "Đã xác nhận với Bộ Công Thương",
+} as const;
+
 export const POLICY_LINKS: PolicyNavItem[] = [
   {
     href: "/terms",

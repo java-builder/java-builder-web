@@ -71,12 +71,12 @@ export default function DocumentCard({ document, index = 0 }: DocumentCardProps)
   return (
     <div
       onClick={handleClick}
-      className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border border-[#E8E8E8] dark:border-border bg-white dark:bg-surface shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#FF5A1F]/5 ${
+      className={`group relative flex flex-col h-full overflow-hidden rounded-xl border border-[#E8E8E8] dark:border-border bg-white dark:bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
         document.url ? 'cursor-pointer' : 'cursor-default'
       }`}
     >
       {/* Header */}
-      <div className="relative aspect-[16/10] overflow-hidden flex-shrink-0 bg-slate-900">
+      <div className="relative aspect-[16/9] overflow-hidden flex-shrink-0 bg-slate-900">
         {document.thumbnailUrl && !imageError ? (
           <Image
             src={document.thumbnailUrl}
@@ -101,8 +101,8 @@ export default function DocumentCard({ document, index = 0 }: DocumentCardProps)
         )}
 
         {/* Type Badge */}
-        <div className="absolute top-2.5 left-2.5 z-10">
-          <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${typeInfo.color} shadow-xs`}>
+        <div className="absolute top-2 left-2 z-10">
+          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${typeInfo.color} shadow-xs`}>
             <span>{typeInfo.icon}</span>
             <span>{typeInfo.name}</span>
           </span>
@@ -112,34 +112,34 @@ export default function DocumentCard({ document, index = 0 }: DocumentCardProps)
       </div>
 
       {/* Body */}
-      <div className="p-4 sm:p-5 flex flex-col flex-grow">
-        <h4 className="text-base font-bold text-[#171717] dark:text-white mb-2 line-clamp-2 group-hover:text-[#FF5A1F] transition-colors leading-snug">
+      <div className="p-3.5 flex flex-col flex-grow">
+        <h4 className="text-[14.5px] font-bold text-[#171717] dark:text-white mb-1 line-clamp-2 group-hover:text-[#FF5A1F] transition-colors leading-snug">
           {document.title}
         </h4>
 
         {document.description && (
-          <p className="text-xs text-[#64748B] dark:text-slate-400 mb-4 leading-relaxed line-clamp-2">
+          <p className="text-xs text-[#64748B] dark:text-slate-400 mb-3 leading-relaxed line-clamp-2">
             {document.description}
           </p>
         )}
 
         {/* Footer */}
-        <div className="mt-auto pt-3.5 border-t border-[#E8E8E8] dark:border-border flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <div className="mt-auto pt-2.5 border-t border-[#E8E8E8] dark:border-border flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
             <Image
               src="/logos/java-logo.png"
               alt="JavaBuilder"
-              width={18}
-              height={18}
-              className="rounded-full"
+              width={16}
+              height={16}
+              className="rounded-full shrink-0"
             />
-            <span className="text-xs font-semibold text-[#171717] dark:text-white">
+            <span className="text-[11px] font-semibold text-[#171717] dark:text-white truncate">
               JavaBuilder
             </span>
           </div>
 
           <span
-            className={`inline-flex items-center gap-1 text-xs font-bold transition-transform duration-200 group-hover:translate-x-0.5 ${
+            className={`inline-flex items-center gap-1 text-[11px] font-semibold whitespace-nowrap shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 ${
               document.url
                 ? "text-[#FF5A1F] group-hover:text-[#e04b16]"
                 : "text-[#64748B] dark:text-slate-500"
@@ -147,9 +147,9 @@ export default function DocumentCard({ document, index = 0 }: DocumentCardProps)
           >
             <span>{document.url ? t("documentsPage.accessDoc") : t("documentsPage.noLink")}</span>
             {document.url ? (
-              <ExternalLink className="w-3.5 h-3.5" />
+              <ExternalLink className="w-3 h-3" />
             ) : (
-              <Lock className="w-3.5 h-3.5" />
+              <Lock className="w-3 h-3" />
             )}
           </span>
         </div>

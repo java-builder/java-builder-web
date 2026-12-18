@@ -451,6 +451,11 @@ export default function PaymentHistoryPage() {
                                 {formatReadableDate(payment.createdAt, dateLocale)}
                               </span>
                             </div>
+                            {payment.clientIp && (
+                              <div className="mt-0.5 text-[11px] font-mono text-muted-foreground truncate">
+                                IP: {payment.clientIp}
+                              </div>
+                            )}
                           </td>
 
                           {/* Content */}
@@ -558,11 +563,18 @@ export default function PaymentHistoryPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground tabular-nums">
-                        <CalendarDays className="h-3.5 w-3.5" />
-                        <span>
-                          {formatReadableDate(payment.createdAt, dateLocale)}
-                        </span>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground tabular-nums">
+                        <div className="flex items-center gap-1.5">
+                          <CalendarDays className="h-3.5 w-3.5" />
+                          <span>
+                            {formatReadableDate(payment.createdAt, dateLocale)}
+                          </span>
+                        </div>
+                        {payment.clientIp && (
+                          <span className="font-mono text-[11px]">
+                            IP: {payment.clientIp}
+                          </span>
+                        )}
                       </div>
                     </div>
                   );

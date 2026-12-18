@@ -646,7 +646,6 @@ export default function DocsDetailPage() {
         completedCount={completedCount}
         totalCount={totalCount}
         canAccessLesson={canAccessCurrentLesson}
-        onOpenAi={() => setDrawerState({ isOpen: true, tab: "ai" })}
         onOpenNotes={() => setDrawerState({ isOpen: true, tab: "notes" })}
       />
 
@@ -766,7 +765,6 @@ export default function DocsDetailPage() {
         <DocsTableOfContents
           items={tocItems}
           showTools={!showOverview && canAccessCurrentLesson}
-          onOpenAi={() => setDrawerState({ isOpen: true, tab: "ai" })}
           onOpenNotes={() => setDrawerState({ isOpen: true, tab: "notes" })}
         />
       </div>

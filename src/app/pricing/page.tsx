@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { Check, X, Crown, BookOpen, MessageSquare, Zap, HelpCircle, ShieldCheck } from "lucide-react";
+import { Check, X, Crown, BookOpen, MessageSquare, Zap, HelpCircle, ShieldCheck, CreditCard, ExternalLink, Lock } from "lucide-react";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { usePaymentWebSocket } from "@/hooks/usePaymentWebSocket";
 import AuthRequiredModal from "@/components/ui/auth-required-modal";
@@ -488,133 +488,121 @@ export default function PricingPage() {
 
       {/* Payment Modal */}
       {paymentModal.isOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="relative bg-white dark:bg-surface rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:max-w-md sm:w-full border border-[#E8E8E8] dark:border-border">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-black/55 backdrop-blur-xs"
+            onClick={() => !paymentModal.isLoading && setPaymentModal({ isOpen: false, isLoading: false, data: null, planName: "" })}
+          />
+          <div
+            className="relative w-full max-w-[420px] rounded-2xl border border-border bg-white dark:bg-surface shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Modal Header */}
-            <div className="px-6 py-5 border-b border-[#E8E8E8] dark:border-border bg-white dark:bg-surface">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-[#FF5A1F]/10 text-[#FF5A1F] rounded-xl flex items-center justify-center">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white leading-snug">
-                      {t("pricingPage.paymentModalTitle")}
-                    </h3>
-                    <p className="text-gray-500 dark:text-gray-400 text-xs sm:text-sm">
-                      {paymentModal.planName}
-                    </p>
-                  </div>
+            <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-border">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-[#FF5A1F]/10 text-[#FF5A1F] flex items-center justify-center shrink-0">
+                  <CreditCard className="w-4 h-4" />
                 </div>
-                {!paymentModal.isLoading && (
-                  <button
-                    data-modal-close
-                    onClick={() => setPaymentModal({ isOpen: false, isLoading: false, data: null, planName: "" })}
-                    className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#222938] rounded-xl transition-colors cursor-pointer"
-                  >
-                    <svg className="w-5.5 h-5.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                )}
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-foreground truncate">
+                    {t("pricingPage.paymentModalTitle")}
+                  </h3>
+                  <p className="text-[11px] text-muted-foreground truncate">
+                    {paymentModal.planName}
+                  </p>
+                </div>
               </div>
+              {!paymentModal.isLoading && (
+                <button
+                  type="button"
+                  data-modal-close
+                  onClick={() => setPaymentModal({ isOpen: false, isLoading: false, data: null, planName: "" })}
+                  aria-label="Đóng"
+                  className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
             </div>
 
             {/* Modal Body */}
-            <div className="px-6 py-6">
+            <div className="p-5">
               {paymentModal.isLoading ? (
-                <div className="text-center py-8">
-                  {/* Animated Payment Icon */}
-                  <div className="relative w-20 h-20 mx-auto mb-6">
-                    <div className="absolute inset-0 bg-[#FF5A1F]/10 rounded-full animate-ping" />
-                    <div className="relative w-20 h-20 bg-gradient-to-br from-[#FF5A1F] to-[#FF9900] rounded-full flex items-center justify-center shadow-lg shadow-[#FF5A1F]/30">
-                      <svg className="w-10 h-10 text-white " fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
+                <div className="py-10 text-center">
+                  <div className="relative w-12 h-12 mx-auto mb-4">
+                    <div className="absolute inset-0 rounded-full border-3 border-[#FF5A1F]/20" />
+                    <div className="absolute inset-0 rounded-full border-3 border-transparent border-t-[#FF5A1F] animate-spin" />
                   </div>
-
-                  {/* Loading Steps */}
-                  <div className="space-y-3 max-w-xs mx-auto">
-                    <div className="flex items-center gap-3 text-left">
-                      <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
-                        <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-                      <span className="text-sm text-gray-600 dark:text-gray-300">{t("pricingPage.confirmInfoStep")}</span>
-                    </div>
-                    <div className="flex items-center gap-3 text-left">
-                      <div className="w-6 h-6 bg-[#FF5A1F] rounded-full flex items-center justify-center flex-shrink-0 ">
-                        <div className="w-2 h-2 bg-white rounded-full" />
-                      </div>
-                      <span className="text-sm text-gray-900 dark:text-white font-medium">{t("pricingPage.creatingPaymentStep")}</span>
-                    </div>
-                    <div className="flex items-center gap-3 text-left opacity-40">
-                      <div className="w-6 h-6 bg-gray-200 dark:bg-slate-700 rounded-full flex items-center justify-center flex-shrink-0">
-                        <div className="w-2 h-2 bg-gray-400 dark:bg-slate-500 rounded-full" />
-                      </div>
-                      <span className="text-sm text-gray-500 dark:text-gray-400">{t("pricingPage.showQrStep")}</span>
-                    </div>
-                  </div>
-
-                  <p className="text-gray-400 dark:text-gray-500 text-xs mt-6">{t("pricingPage.doNotCloseNote")}</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    {t("pricingPage.creatingPaymentStep")}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {t("pricingPage.doNotCloseNote")}
+                  </p>
                 </div>
               ) : paymentModal.data ? (
-                <div>
-                  {/* Price Info */}
-                  <div className="text-center mb-5">
-                    <div className="flex items-center justify-center gap-2">
-                      <span className="text-2xl font-bold text-[#FF5A1F]">
-                        {formatPrice(paymentModal.data.totalPrice)}đ
-                      </span>
-                      <span className="px-2.5 py-0.5 bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 text-xs font-semibold rounded-full">
+                <div className="space-y-4">
+                  {/* Order Summary */}
+                  <div className="rounded-xl border border-border bg-muted/30 px-3.5 py-3 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-xs font-semibold text-foreground line-clamp-2 leading-snug">
+                        {paymentModal.planName}
+                      </p>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 shrink-0">
                         {t("pricingPage.pendingPayment")}
+                      </span>
+                    </div>
+
+                    <div className="flex items-baseline justify-between pt-1.5 border-t border-border/60">
+                      <span className="text-xs text-muted-foreground">Số tiền</span>
+                      <span className="text-lg font-bold tabular-nums text-[#FF5A1F]">
+                        {formatPrice(paymentModal.data.totalPrice)}đ
                       </span>
                     </div>
                   </div>
 
                   {/* QR Code */}
                   {paymentModal.data.qrCode && (
-                    <div className="flex justify-center mb-6">
-                      <div className="p-4 bg-white rounded-2xl border border-[#E8E8E8] dark:border-border shadow-sm">
+                    <div className="flex flex-col items-center">
+                      <div className="p-3 bg-white rounded-xl border border-border shadow-2xs">
                         <QRCodeSVG
                           value={paymentModal.data.qrCode}
-                          size={200}
+                          size={184}
                           level="M"
                         />
                       </div>
+                      <p className="mt-2 text-[11px] text-muted-foreground">
+                        Mở ứng dụng ngân hàng để quét mã VietQR
+                      </p>
                     </div>
                   )}
 
                   {/* Order Info */}
-                  <div className="flex items-center justify-between py-3 px-4 bg-gray-50 dark:bg-background border border-[#E8E8E8] dark:border-border rounded-xl mb-4">
-                    <span className="text-sm text-gray-500 dark:text-gray-400">{t("pricingPage.orderCode")}</span>
-                    <span className="font-mono font-semibold text-gray-900 dark:text-white">{paymentModal.data.orderCode}</span>
+                  <div className="flex items-center justify-between px-3.5 py-2.5 rounded-lg border border-border bg-background/60 text-xs">
+                    <span className="text-muted-foreground">{t("pricingPage.orderCode")}</span>
+                    <span className="font-mono font-semibold tabular-nums text-foreground">
+                      #{paymentModal.data.orderCode}
+                    </span>
                   </div>
 
                   {/* Checkout Button */}
                   {paymentModal.data.checkoutUrl && (
-                    <a
-                      href={paymentModal.data.checkoutUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 w-full py-3 bg-[#FF5A1F] hover:bg-[#e04b16] active:scale-95 text-white font-semibold rounded-full transition-all shadow-md shadow-[#FF5A1F]/25 cursor-pointer"
-                    >
-                      {t("pricingPage.payWithPayOS")}
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                    </a>
+                    <div className="flex justify-center pt-0.5">
+                      <a
+                        href={paymentModal.data.checkoutUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#FF5A1F] hover:bg-[#e04b16] text-white shadow-xs transition-colors cursor-pointer"
+                      >
+                        <span>{t("pricingPage.payWithPayOS")}</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   )}
 
                   {/* Footer Note */}
-                  <div className="mt-4 flex items-start gap-2 text-xs text-gray-400 dark:text-gray-500">
-                    <svg className="w-4 h-4 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
+                  <div className="pt-2 border-t border-border/60 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground text-center">
+                    <Lock className="w-3 h-3 shrink-0" />
                     <span>{t("pricingPage.securePaymentNote")}</span>
                   </div>
                 </div>

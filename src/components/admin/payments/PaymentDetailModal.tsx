@@ -4,6 +4,7 @@ import { ReactNode, useEffect } from "react";
 import {
   Calendar,
   CreditCard,
+  Globe,
   Hash,
   Mail,
   Package,
@@ -62,6 +63,7 @@ const TYPE_LABEL: Record<TransactionType, string> = {
   [TransactionType.PAYIN]: "Thanh toán",
   [TransactionType.PAYOUT]: "Rút tiền",
   [TransactionType.SUBSCRIPTION]: "Đăng ký",
+  [TransactionType.CHALLENGE]: "Thử thách",
 };
 
 const TYPE_TONE: Record<TransactionType, string> = {
@@ -71,6 +73,8 @@ const TYPE_TONE: Record<TransactionType, string> = {
     "bg-purple-50 text-purple-700 ring-purple-200 dark:bg-purple-900/30 dark:text-purple-400",
   [TransactionType.SUBSCRIPTION]:
     "bg-orange-50 text-orange-700 ring-orange-200 dark:bg-orange-900/30 dark:text-orange-400",
+  [TransactionType.CHALLENGE]:
+    "bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-400",
 };
 
 const getPaymentMethodText = (method: PaymentMethod) => {
@@ -210,7 +214,7 @@ export const PaymentDetailModal = ({
                 icon={<CreditCard className="h-3.5 w-3.5" />}
                 title="Thông tin giao dịch"
               >
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <Field
                     label="Phương thức"
                     value={getPaymentMethodText(payment.paymentMethod)}
@@ -223,6 +227,12 @@ export const PaymentDetailModal = ({
                   <Field
                     label="Loại giao dịch"
                     value={TYPE_LABEL[payment.transactionType] ?? payment.transactionType}
+                  />
+                  <Field
+                    label="Địa chỉ IP"
+                    value={payment.clientIp || "—"}
+                    icon={<Globe className="h-3.5 w-3.5 text-muted-foreground" />}
+                    mono
                   />
                 </div>
               </Section>

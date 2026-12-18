@@ -14,9 +14,16 @@ export interface PaymentDetailResponse {
   transactionType: TransactionType;
   userName: string;
   userEmail: string;
+  clientIp?: string | null;
   paymentItem?: PaymentItemResponse | null;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface CreatePaymentRequest {
+  transactionType: TransactionType;
+  paymentGateWay: PaymentGateWay;
+  targetId: string;
 }
 
 export interface CreatePaymentResponse {
@@ -48,4 +55,5 @@ export enum TransactionType {
   PAYIN = "PAYIN",
   PAYOUT = "PAYOUT",
   SUBSCRIPTION = "SUBSCRIPTION",
+  CHALLENGE = "CHALLENGE",
 }

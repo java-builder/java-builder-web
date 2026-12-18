@@ -1,6 +1,12 @@
 import { apiClient } from "@/api/axios";
 import { ApiResponse, PageResponse } from "@/types/api";
-import { CreatePaymentResponse, PaymentDetailResponse } from "@/types/payment";
+import {
+  CreatePaymentRequest,
+  CreatePaymentResponse,
+  PaymentDetailResponse,
+  PaymentGateWay,
+  TransactionType,
+} from "@/types/payment";
 import { API } from "@/api/api";
 import { downloadBlobFromResponse } from "@/utils/fileDownload";
 
@@ -14,18 +20,34 @@ export interface PaymentSearchParams {
 }
 
 export const paymentApi = {
-  createPaymentLink: async (courseId: string) => {
+  createPaymentLink: async (
+    courseId: string,
+    paymentGateWay: PaymentGateWay = PaymentGateWay.PAYOS
+  ) => {
+    const payload: CreatePaymentRequest = {
+      transactionType: TransactionType.PAYIN,
+      paymentGateWay,
+      targetId: courseId,
+    };
     const response = await apiClient.post<ApiResponse<CreatePaymentResponse>>(
       API.PAYMENT_CREATE_LINK,
-      { courseId }
+      payload
     );
     return response.data;
   },
 
-  createChallengePaymentLink: async (challengeId: string) => {
+  createChallengePaymentLink: async (
+    challengeId: string,
+    paymentGateWay: PaymentGateWay = PaymentGateWay.PAYOS
+  ) => {
+    const payload: CreatePaymentRequest = {
+      transactionType: TransactionType.CHALLENGE,
+      paymentGateWay,
+      targetId: challengeId,
+    };
     const response = await apiClient.post<ApiResponse<CreatePaymentResponse>>(
       API.PAYMENT_CREATE_LINK,
-      { challengeId }
+      payload
     );
     return response.data;
   },

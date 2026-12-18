@@ -1,6 +1,11 @@
 import { apiClient } from "@/api/axios";
 import { ApiResponse, PageResponse } from "@/types/api";
-import { CreatePaymentResponse } from "@/types/payment";
+import {
+  CreatePaymentRequest,
+  CreatePaymentResponse,
+  PaymentGateWay,
+  TransactionType,
+} from "@/types/payment";
 import { API } from "@/api/api";
 import { downloadBlobFromResponse } from "@/utils/fileDownload";
 import {
@@ -12,10 +17,18 @@ import {
 
 export const userSubscriptionService = {
   // Đăng ký Premium (gọi thẳng Payment create-link)
-  subscribe: async (planId: string) => {
+  subscribe: async (
+    planId: string,
+    paymentGateWay: PaymentGateWay = PaymentGateWay.PAYOS
+  ) => {
+    const payload: CreatePaymentRequest = {
+      transactionType: TransactionType.SUBSCRIPTION,
+      paymentGateWay,
+      targetId: planId,
+    };
     const response = await apiClient.post<ApiResponse<SubscribeResponse>>(
       API.PAYMENT_CREATE_LINK,
-      { subscriptionPlanId: planId }
+      payload
     );
     return response.data;
   },
@@ -49,10 +62,18 @@ export const userSubscriptionService = {
   },
 
   // Gia hạn subscription (gọi thẳng Payment create-link)
-  renew: async (subscriptionPlanId: string) => {
+  renew: async (
+    subscriptionPlanId: string,
+    paymentGateWay: PaymentGateWay = PaymentGateWay.PAYOS
+  ) => {
+    const payload: CreatePaymentRequest = {
+      transactionType: TransactionType.SUBSCRIPTION,
+      paymentGateWay,
+      targetId: subscriptionPlanId,
+    };
     const response = await apiClient.post<ApiResponse<CreatePaymentResponse>>(
       API.PAYMENT_CREATE_LINK,
-      { subscriptionPlanId }
+      payload
     );
     return response.data;
   },

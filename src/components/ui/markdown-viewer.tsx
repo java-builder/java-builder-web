@@ -104,7 +104,7 @@ export function MarkdownViewer({
       return (
         <h2
           id={id}
-          className="group flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-100 mt-5 mb-2.5 scroll-mt-20"
+          className="group flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mt-8 mb-3.5 pb-2 border-b border-slate-200/80 dark:border-slate-800 scroll-mt-24 first:mt-0"
           {...rest}
         >
           <span>{children}</span>
@@ -126,7 +126,7 @@ export function MarkdownViewer({
       return (
         <h3
           id={id}
-          className="group flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-slate-100 mt-4 mb-2 scroll-mt-20"
+          className="group flex items-center gap-2 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100 mt-6 mb-2.5 scroll-mt-24"
           {...rest}
         >
           <span>{children}</span>
@@ -209,9 +209,10 @@ export function MarkdownViewer({
                 wrapLongLines={true}
                 customStyle={{
                   margin: 0,
-                  padding: "1rem",
+                  padding: "1rem 1.25rem",
                   background: "transparent",
                   fontSize: "0.875rem",
+                  lineHeight: "1.65",
                   fontFamily:
                     'JetBrains Mono, Fira Code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
                 }}
@@ -223,7 +224,7 @@ export function MarkdownViewer({
 
       return (
         <code
-          className="px-1.5 py-0.5 text-[0.875em] font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/60 rounded-md text-slate-900 dark:text-slate-100 break-words"
+          className="px-[0.4em] py-[0.2em] text-[85%] font-mono font-normal bg-[#eff1f3] dark:bg-[#6e7681]/40 text-[#1f2328] dark:text-[#e6edf3] rounded-[6px] break-words"
           {...rest}
         >
           {children}
@@ -357,7 +358,7 @@ export function MarkdownViewer({
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { node: _node, children, className: pClassName = "", ...rest } = props;
       return (
-        <p className={cn("mb-3 leading-relaxed text-inherit", pClassName)} {...rest}>
+        <p className={cn("mb-4 leading-[1.75] text-inherit last:mb-0", pClassName)} {...rest}>
           {children}
         </p>
       );
@@ -366,7 +367,7 @@ export function MarkdownViewer({
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { node: _node, children, ...rest } = props;
       return (
-        <ul className="list-disc pl-6 my-3 space-y-1 text-inherit" {...rest}>
+        <ul className="list-disc pl-6 my-4 space-y-2 marker:text-slate-400 dark:marker:text-slate-500 text-inherit" {...rest}>
           {children}
         </ul>
       );
@@ -375,7 +376,7 @@ export function MarkdownViewer({
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { node: _node, children, ...rest } = props;
       return (
-        <ol className="list-decimal pl-6 my-3 space-y-1 text-inherit" {...rest}>
+        <ol className="list-decimal pl-6 my-4 space-y-2 marker:text-slate-500 dark:marker:text-slate-400 text-inherit" {...rest}>
           {children}
         </ol>
       );
@@ -384,7 +385,7 @@ export function MarkdownViewer({
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { node: _node, children, ...rest } = props;
       return (
-        <li className="leading-relaxed mb-0.5 text-inherit" {...rest}>
+        <li className="leading-[1.75] pl-1 text-inherit [&>ul]:my-1.5 [&>ol]:my-1.5" {...rest}>
           {children}
         </li>
       );

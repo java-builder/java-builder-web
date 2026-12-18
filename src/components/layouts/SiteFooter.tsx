@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { OWNER_INFO, POLICY_LINKS } from "@/config/legal";
+import { MOIT_BADGE, OWNER_INFO, POLICY_LINKS } from "@/config/legal";
 
 export default function SiteFooter() {
   const currentYear = new Date().getFullYear();
@@ -125,16 +125,32 @@ export default function SiteFooter() {
                 </li>
               ))}
             </ul>
+
+            <div className="pt-2">
+              <a
+                href={MOIT_BADGE.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={MOIT_BADGE.title}
+                className="inline-block rounded transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={MOIT_BADGE.imageSrc}
+                  alt={MOIT_BADGE.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-11 w-auto object-contain"
+                />
+              </a>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+        <div className="mt-8 pt-6 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
           <p>
             © {currentYear} {OWNER_INFO.brandName} ({OWNER_INFO.domain}).
-          </p>
-          <p>
-            Thanh toán bằng VNĐ qua <span className="font-semibold text-foreground">PayOS</span>
           </p>
         </div>
       </div>

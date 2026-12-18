@@ -7,12 +7,10 @@ import { useComments } from "@/hooks/useComments";
 import toast from "react-hot-toast";
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import LessonNotes from "@/components/learn/LessonNotes";
-import DocsAiAssistant from "@/components/docs/DocsAiAssistant";
 import {
   Check,
   X,
   FileText,
-  Bot,
   Lock,
   Crown,
   ShoppingCart,
@@ -74,7 +72,6 @@ export default function DocsArticle({
   onEnrollClick,
   isEnrollingFree = false,
   drawerState,
-  onOpenDrawer,
   onCloseDrawer,
 }: DocsArticleProps) {
   const {
@@ -90,19 +87,8 @@ export default function DocsArticle({
   } = useComments(lessonId || "", "DOCS");
 
   const [internalOpen, setInternalOpen] = useState(false);
-  const [internalTab, setInternalTab] = useState<"notes" | "ai">("notes");
 
   const isNotesOpen = drawerState ? drawerState.isOpen : internalOpen;
-  const activeTab = drawerState ? drawerState.tab : internalTab;
-
-  const openDrawer = (tab: "notes" | "ai") => {
-    if (onOpenDrawer) {
-      onOpenDrawer(tab);
-    } else {
-      setInternalTab(tab);
-      setInternalOpen(true);
-    }
-  };
 
   const closeDrawer = () => {
     if (onCloseDrawer) {
@@ -216,7 +202,7 @@ export default function DocsArticle({
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 py-8">
+    <div className="w-full max-w-5xl mx-auto px-6 sm:px-8 lg:px-10 py-8">
       {/* Breadcrumb bar */}
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-text-muted mb-5">
@@ -324,10 +310,7 @@ export default function DocsArticle({
       )}
 
       {/* Markdown Content */}
-      <PublicMarkdownRenderer
-        content={cleanedContent}
-        className="prose prose-slate dark:prose-invert max-w-none"
-      />
+      <PublicMarkdownRenderer content={cleanedContent} />
 
       {/* Lesson Completion Card */}
       {lessonId && canAccess !== false && (
@@ -473,7 +456,7 @@ export default function DocsArticle({
         </div>
       )}
 
-      {/* Slide-over Notes & AI Drawer */}
+      {/* Slide-over Notes Drawer */}
       {lessonId && canAccess !== false && (
         <>
           <div
@@ -491,31 +474,9 @@ export default function DocsArticle({
             }`}
           >
             <div className="flex items-center justify-between px-6 border-b border-border bg-background/60">
-              <div className="flex gap-5">
-                <button
-                  type="button"
-                  onClick={() => openDrawer("notes")}
-                  className={`py-3.5 text-sm font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
-                    activeTab === "notes"
-                      ? "border-primary text-primary"
-                      : "border-transparent text-text-muted hover:text-foreground"
-                  }`}
-                >
-                  <FileText className="w-4 h-4" />
-                  Ghi chú
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openDrawer("ai")}
-                  className={`py-3.5 text-sm font-bold border-b-2 transition-all flex items-center gap-1.5 cursor-pointer ${
-                    activeTab === "ai"
-                      ? "border-primary text-primary"
-                      : "border-transparent text-text-muted hover:text-foreground"
-                  }`}
-                >
-                  <Bot className="w-4 h-4" />
-                  Hỏi đáp AI
-                </button>
+              <div className="py-3.5 text-sm font-bold text-foreground flex items-center gap-2">
+                <FileText className="w-4 h-4 text-primary" />
+                <span>Ghi chú bài học</span>
               </div>
               <button
                 type="button"
@@ -526,24 +487,10 @@ export default function DocsArticle({
               </button>
             </div>
 
-            <div
-              className={`flex-1 flex flex-col min-h-0 ${
-                activeTab === "notes"
-                  ? "overflow-y-auto px-6 pb-6"
-                  : "px-0 pb-0"
-              }`}
-            >
-              {isNotesOpen &&
-                (activeTab === "notes" ? (
-                  <LessonNotes lessonId={lessonId} showTimestamp={false} />
-                ) : (
-                  <DocsAiAssistant
-                    lessonId={lessonId}
-                    lessonName={title}
-                    lessonDescription={description}
-                    isInline={true}
-                  />
-                ))}
+            <div className="flex-1 flex flex-col min-h-0 overflow-y-auto px-6 pb-6">
+              {isNotesOpen && (
+                <LessonNotes lessonId={lessonId} showTimestamp={false} />
+              )}
             </div>
           </div>
         </>
