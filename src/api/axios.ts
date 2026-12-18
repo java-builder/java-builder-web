@@ -116,7 +116,7 @@ apiClient.interceptors.response.use(
     const apiResponse = error.response?.data;
 
     if (error.response?.status === 401) {
-      if (isPublicEndpoint(originalRequest.url)) {
+      if (isPublicEndpoint(originalRequest.url, originalRequest.method)) {
         if (!originalRequest._retry) {
           originalRequest._retry = true;
           if (originalRequest.headers) {
@@ -173,7 +173,6 @@ apiClient.interceptors.response.use(
             "Authorization",
             `Bearer ${newAccessToken}`,
           );
-          apiClient.defaults.headers.common.Authorization = `Bearer ${newAccessToken}`;
 
           try {
             return await apiClient(originalRequest);

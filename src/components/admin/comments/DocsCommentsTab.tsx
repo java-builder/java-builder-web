@@ -105,7 +105,7 @@ export default function DocsCommentsTab() {
 
     await confirm(
       async () => {
-        console.log("Restore comment:", id);
+        // TODO: Implement restore API
         toast.success("Đã khôi phục bình luận");
       },
       {

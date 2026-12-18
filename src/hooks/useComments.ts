@@ -197,33 +197,23 @@ export const useComments = (targetId: string, targetType: "BLOG" | "LESSON" | "P
   // Delete comment (root or reply)
   const deleteComment = useCallback(
     async (commentId: string) => {
-      console.log("useComments deleteComment called with:", commentId);
-      console.log("Current comments before deletion:", comments);
-
       try {
-        console.log("Calling API to delete comment:", commentId);
         await commentApi.delete(commentId);
-        console.log("API delete successful, updating state...");
 
         setComments((prev) => {
-          console.log("Previous comments state:", prev);
-
           // Tìm và xóa comment gốc
           const filteredComments = prev.filter(
             (comment) => comment.id !== commentId,
           );
-          console.log("After filtering root comments:", filteredComments);
 
           // Nếu không tìm thấy comment gốc, tìm và xóa reply
           if (filteredComments.length === prev.length) {
-            console.log("Root comment not found, searching for reply...");
-            const updatedComments = prev.map((comment) => {
+            return prev.map((comment) => {
               if (comment.replies && comment.replies.length > 0) {
                 const updatedReplies = comment.replies.filter(
                   (reply) => reply.id !== commentId,
                 );
                 if (updatedReplies.length !== comment.replies.length) {
-                  console.log("Found reply to delete in comment:", comment.id);
                   return {
                     ...comment,
                     replies: updatedReplies,
@@ -233,17 +223,8 @@ export const useComments = (targetId: string, targetType: "BLOG" | "LESSON" | "P
               }
               return comment;
             });
-            console.log(
-              "Updated comments after reply deletion:",
-              updatedComments,
-            );
-            return updatedComments;
           }
 
-          console.log(
-            "Updated comments after root deletion:",
-            filteredComments,
-          );
           return filteredComments;
         });
       } catch (err) {
@@ -251,7 +232,7 @@ export const useComments = (targetId: string, targetType: "BLOG" | "LESSON" | "P
         throw err;
       }
     },
-    [comments],
+    [],
   );
 
   // Load more comments

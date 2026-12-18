@@ -1168,6 +1168,7 @@ export const en = {
       qna: "Q&A & Challenges",
       categories: "Categories",
       tags: "Tags",
+      skills: "Skills Management",
       comments: "Comments",
       notifications: "Notification management",
       messages: "Message management",

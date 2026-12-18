@@ -7,6 +7,8 @@ export { default as UserAvatar } from "./UserAvatar";
 export { default as AssignSubscriptionModal } from "./AssignSubscriptionModal";
 export { default as EditSubscriptionModal } from "./EditSubscriptionModal";
 export { default as DeleteSubscriptionModal } from "./DeleteSubscriptionModal";
+export { SubscriptionStatsSection } from "./SubscriptionStatsSection";
+export { SubscriptionPageSkeleton } from "./SubscriptionPageSkeleton";
 export {
   STATUS_CONFIG,
   TONE_BADGE,

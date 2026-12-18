@@ -1,21 +1,7 @@
-import { useState, useEffect, useCallback, memo } from "react";
-import {
-  X,
-  Loader2,
-  Calendar,
-  Plus,
-  Trash2,
-  Link2,
-  ChevronDown,
-  ChevronUp,
-  Save,
-  BookOpen,
-  Lightbulb,
-  Video,
-} from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
+import { X, Loader2, Calendar, Save, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CustomSelect, SelectOption } from "@/components/ui/select";
-import MarkdownEditor from "@/components/ui/markdown-editor";
 import {
   ChallengeDayResponse,
   ChallengePhaseResponse,
@@ -24,20 +10,10 @@ import {
   TaskResourceLink,
   TaskLinkType,
   ChallengeDayTaskRequest,
-  TASK_LINK_TYPE_CONFIG,
-  TASK_LINK_TITLE_PRESETS,
-  TASK_LINK_TITLE_PRESET_KEYS,
 } from "@/types/challenge";
 import { challengeService } from "@/services/challenge.service";
-import { useI18n, TranslationKey } from "@/contexts/I18nContext";
-
-const MemoizedMarkdownEditor = memo(MarkdownEditor);
-
-interface TaskDraft {
-  title: string;
-  resourceLinks: TaskResourceLink[];
-  isExpanded?: boolean;
-}
+import DayTasksEditor, { TaskDraft } from "./day-modal/DayTasksEditor";
+import DayMarkdownTabs from "./day-modal/DayMarkdownTabs";
 
 interface DayModalProps {
   isOpen: boolean;
@@ -60,7 +36,6 @@ export default function DayModal({
   nextDayNumber,
   defaultPhaseId,
 }: DayModalProps) {
-  const { t } = useI18n();
   const isEdit = Boolean(initialData);
 
   const [dayNumber, setDayNumber] = useState(1);
@@ -116,8 +91,6 @@ export default function DayModal({
 
       let isSubscribed = true;
 
-      // API list trả về content=null để bảo vệ bài học có phí.
-      // Khi mở modal edit, gọi getDayDetailById để lấy full content Markdown:
       if (!initialData.content && initialData.id) {
         setIsLoadingDetail(true);
         challengeService
@@ -144,7 +117,6 @@ export default function DayModal({
           });
       }
 
-      // Nếu ngày học có lời giải (hasSolution = true), tải contentSolution lên để Admin chỉnh sửa
       if (initialData.hasSolution && initialData.id) {
         setIsLoadingSolution(true);
         challengeService
@@ -192,52 +164,12 @@ export default function DayModal({
     })),
   ];
 
-  const linkTypeOptions: SelectOption[] = (
-    Object.keys(TASK_LINK_TYPE_CONFIG) as TaskLinkType[]
-  ).map((typeKey) => {
-    const m = TASK_LINK_TYPE_CONFIG[typeKey];
-    return {
-      value: typeKey,
-      label: t(`taskResourceLinks.types.${typeKey}` as TranslationKey) || m.label,
-      badge: (
-        <span
-          className={`px-1.5 py-0.5 rounded text-[10px] font-bold tracking-tight uppercase leading-none shadow-xs shrink-0 ${m.badgeClass}`}
-        >
-          {m.badgeLabel}
-        </span>
-      ),
-    };
-  });
-
-  const getTitleOptions = (meta: { badgeLabel: string }): SelectOption[] => [
-    {
-      value: "",
-      label: t("taskResourceLinks.ui.defaultOption" as TranslationKey).replace(
-        "{type}",
-        meta.badgeLabel
-      ),
-    },
-    ...TASK_LINK_TITLE_PRESET_KEYS.map((k) => {
-      const presetVal = t(`taskResourceLinks.presets.${k}` as TranslationKey);
-      return {
-        value: presetVal,
-        label: presetVal,
-      };
-    }),
-    {
-      value: "__custom__",
-      label: t("taskResourceLinks.ui.customOption" as TranslationKey),
-    },
-  ];
-
   const handleAddTask = () => {
     setTasks((prev) => [...prev, { title: "", resourceLinks: [], isExpanded: false }]);
   };
 
   const handleTaskTitleChange = (index: number, val: string) => {
-    setTasks((prev) =>
-      prev.map((t, i) => (i === index ? { ...t, title: val } : t))
-    );
+    setTasks((prev) => prev.map((t, i) => (i === index ? { ...t, title: val } : t)));
   };
 
   const handleRemoveTask = (index: number) => {
@@ -257,10 +189,7 @@ export default function DayModal({
           ? {
               ...t,
               isExpanded: true,
-              resourceLinks: [
-                ...t.resourceLinks,
-                { type: "OFFICIAL", title: "", url: "" },
-              ],
+              resourceLinks: [...t.resourceLinks, { type: "OFFICIAL", title: "", url: "" }],
             }
           : t
       )
@@ -359,12 +288,9 @@ export default function DayModal({
     }
   };
 
-  const hasSolutionDraft = Boolean(contentSolution.trim());
-
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="bg-surface border border-border w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[90vh]">
-        {/* Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-border bg-muted/30 shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-primary-soft text-primary border border-primary/20">
@@ -388,9 +314,7 @@ export default function DayModal({
           </button>
         </div>
 
-        {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
-          {/* Day number & Phase */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-foreground">
@@ -419,7 +343,6 @@ export default function DayModal({
             </div>
           </div>
 
-          {/* Title */}
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-foreground">
               Tiêu đề bài học <span className="text-destructive">*</span>
@@ -434,7 +357,6 @@ export default function DayModal({
             />
           </div>
 
-          {/* Video URL (Optional) */}
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
               <Video className="w-3.5 h-3.5 text-primary" />
@@ -464,7 +386,6 @@ export default function DayModal({
             </p>
           </div>
 
-          {/* Core Mission */}
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-foreground">
               Nhiệm vụ cốt lõi (Core Mission)
@@ -478,7 +399,6 @@ export default function DayModal({
             />
           </div>
 
-          {/* Why Learn */}
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-foreground">
               Tại sao cần học bài này? (Why Learn)
@@ -492,7 +412,6 @@ export default function DayModal({
             />
           </div>
 
-          {/* Key Concepts */}
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-foreground">
               Từ khóa trọng tâm (Key Concepts - phân cách bằng dấu phẩy)
@@ -506,304 +425,28 @@ export default function DayModal({
             />
           </div>
 
-          {/* Checklist nhiệm vụ trong ngày */}
-          <div className="space-y-3 pt-3 border-t border-border">
-            <div className="flex items-center justify-between">
-              <div>
-                <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-accent" />
-                  <span>Checklist nhiệm vụ trong ngày ({tasks.length})</span>
-                </label>
-                <p className="text-[11px] text-muted-foreground">
-                  Mỗi nhiệm vụ có thể đính kèm tài liệu docs hoặc video YouTube để học viên tham khảo.
-                </p>
-              </div>
+          <DayTasksEditor
+            tasks={tasks}
+            onAddTask={handleAddTask}
+            onTaskTitleChange={handleTaskTitleChange}
+            onRemoveTask={handleRemoveTask}
+            onToggleTaskExpand={handleToggleTaskExpand}
+            onAddLinkToTask={handleAddLinkToTask}
+            onUpdateTaskLink={handleUpdateTaskLink}
+            onRemoveTaskLink={handleRemoveTaskLink}
+          />
 
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={handleAddTask}
-                className="h-7 text-xs gap-1 cursor-pointer shrink-0 rounded-full"
-              >
-                <Plus className="h-3 w-3" />
-                <span>Thêm nhiệm vụ</span>
-              </Button>
-            </div>
+          <DayMarkdownTabs
+            activeTab={activeEditorTab}
+            onTabChange={setActiveEditorTab}
+            content={content}
+            onContentChange={handleContentChange}
+            contentSolution={contentSolution}
+            onSolutionChange={handleSolutionChange}
+            isLoadingDetail={isLoadingDetail}
+            isLoadingSolution={isLoadingSolution}
+          />
 
-            <div className="space-y-3">
-              {tasks.map((task, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-xl border border-border bg-muted/20 p-3.5 space-y-3 transition-colors"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-bold text-muted-foreground w-6 text-center shrink-0">
-                      #{idx + 1}
-                    </span>
-                    <input
-                      type="text"
-                      value={task.title}
-                      onChange={(e) => handleTaskTitleChange(idx, e.target.value)}
-                      placeholder={`Nhiệm vụ ${idx + 1}: VD: Cài đặt JDK 25 và kết nối PostgreSQL`}
-                      className="flex-1 flex h-10 rounded-lg border border-input bg-card px-3 py-2 text-xs shadow-xs placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring text-foreground"
-                    />
-
-                    {/* Button to toggle links / add link */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (task.resourceLinks.length === 0) {
-                          handleAddLinkToTask(idx);
-                        } else {
-                          handleToggleTaskExpand(idx);
-                        }
-                      }}
-                      className={`h-10 px-3 rounded-full text-xs font-semibold border flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
-                        task.resourceLinks.length > 0
-                          ? "bg-accent/10 border-accent/30 text-accent hover:bg-accent/20"
-                          : "bg-card border-input text-muted-foreground hover:text-foreground hover:bg-muted"
-                      }`}
-                      title={
-                        task.resourceLinks.length > 0
-                          ? "Đóng/mở danh sách link tham khảo"
-                          : "Thêm link tài liệu / video cho nhiệm vụ này"
-                      }
-                    >
-                      <Link2 className="w-3.5 h-3.5" />
-                      <span>{task.resourceLinks.length > 0 ? `Link (${task.resourceLinks.length})` : "+ Link"}</span>
-                      {task.resourceLinks.length > 0 && (
-                        task.isExpanded ? <ChevronUp className="w-3.5 h-3.5 ml-0.5" /> : <ChevronDown className="w-3.5 h-3.5 ml-0.5" />
-                      )}
-                    </button>
-
-                    {tasks.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveTask(idx)}
-                        className="h-10 w-10 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 flex items-center justify-center transition cursor-pointer shrink-0"
-                        title="Xóa nhiệm vụ này"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Resource Links Drawer / Expanded List */}
-                  {(task.isExpanded || task.resourceLinks.length > 0) && (
-                    <div className="ml-8 pl-3.5 border-l-2 border-accent/40 pt-2 pb-1 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
-                          {t("taskResourceLinks.ui.sectionTitle" as TranslationKey)} ({task.resourceLinks.length})
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => handleAddLinkToTask(idx)}
-                          className="text-xs font-semibold text-accent hover:underline flex items-center gap-1 cursor-pointer py-0.5"
-                        >
-                          <Plus className="w-3 h-3" />
-                          <span>{t("taskResourceLinks.ui.addLink" as TranslationKey)}</span>
-                        </button>
-                      </div>
-
-                      {task.resourceLinks.map((link, lIdx) => {
-                        const meta =
-                          TASK_LINK_TYPE_CONFIG[link.type] ||
-                          TASK_LINK_TYPE_CONFIG.OFFICIAL;
-                        const isPreset =
-                          TASK_LINK_TITLE_PRESETS.some((p) => p === link.title) ||
-                          TASK_LINK_TITLE_PRESET_KEYS.some(
-                            (k) => t(`taskResourceLinks.presets.${k}` as TranslationKey) === link.title
-                          );
-                        const isDefault = !link.title;
-                        const isCustom = !isDefault && !isPreset;
-
-                        return (
-                          <div
-                            key={lIdx}
-                            className="space-y-1.5"
-                          >
-                            <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2">
-                              {/* Type CustomSelect */}
-                              <div className="w-full md:w-44 shrink-0">
-                                <CustomSelect
-                                  size="sm"
-                                  triggerClassName="h-8 text-xs font-semibold"
-                                  value={link.type}
-                                  onChange={(val) =>
-                                    handleUpdateTaskLink(
-                                      idx,
-                                      lIdx,
-                                      "type",
-                                      val as TaskLinkType
-                                    )
-                                  }
-                                  options={linkTypeOptions}
-                                  className="w-full"
-                                />
-                              </div>
-
-                              {/* Title CustomSelect */}
-                              <div className="w-full md:w-52 shrink-0">
-                                <CustomSelect
-                                  size="sm"
-                                  triggerClassName="h-8 text-xs"
-                                  value={isCustom ? "__custom__" : (link.title || "")}
-                                  onChange={(val) => {
-                                    if (val === "__custom__") {
-                                      handleUpdateTaskLink(
-                                        idx,
-                                        lIdx,
-                                        "title",
-                                        link.title && !isPreset
-                                          ? link.title
-                                          : t("taskResourceLinks.ui.customPlaceholder" as TranslationKey)
-                                      );
-                                    } else {
-                                      handleUpdateTaskLink(idx, lIdx, "title", String(val));
-                                    }
-                                  }}
-                                  options={getTitleOptions(meta)}
-                                  className="w-full"
-                                />
-                              </div>
-
-                              {/* URL Input & Delete */}
-                              <div className="flex items-center gap-2 flex-1 min-w-0">
-                                <input
-                                  type="url"
-                                  value={link.url}
-                                  onChange={(e) =>
-                                    handleUpdateTaskLink(idx, lIdx, "url", e.target.value)
-                                  }
-                                  placeholder="https://..."
-                                  className="w-full min-w-0 h-8 rounded-md border border-input bg-background/50 px-2.5 text-xs text-foreground placeholder:text-muted-foreground/60 font-mono shadow-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                                />
-                                <button
-                                  type="button"
-                                  onClick={() => handleRemoveTaskLink(idx, lIdx)}
-                                  className="h-8 w-8 shrink-0 flex items-center justify-center rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition cursor-pointer"
-                                  title={t("taskResourceLinks.ui.deleteTitle" as TranslationKey)}
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
-                              </div>
-                            </div>
-
-                            {/* Show custom title input if __custom__ selected */}
-                            {isCustom && (
-                              <div className="flex items-center gap-2 pl-0.5">
-                                <span className="text-[11px] text-muted-foreground shrink-0 font-medium">
-                                  {t("taskResourceLinks.ui.customLabel" as TranslationKey)}:
-                                </span>
-                                <input
-                                  type="text"
-                                  value={link.title || ""}
-                                  onChange={(e) =>
-                                    handleUpdateTaskLink(idx, lIdx, "title", e.target.value)
-                                  }
-                                  placeholder={t("taskResourceLinks.ui.customPlaceholder" as TranslationKey)}
-                                  className="flex-1 h-8 rounded-md border border-input bg-background/50 px-2.5 text-xs text-foreground placeholder:text-muted-foreground/60"
-                                />
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Content & Solution (Tabbed Markdown Editors) */}
-          <div className="space-y-2.5 pt-3 border-t border-border">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              {/* Segmented Tabs */}
-              <div className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 p-1">
-                <button
-                  type="button"
-                  onClick={() => setActiveEditorTab("content")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                    activeEditorTab === "content"
-                      ? "bg-surface text-foreground shadow-xs ring-1 ring-primary/30"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  <BookOpen
-                    className={`w-3.5 h-3.5 ${
-                      activeEditorTab === "content" ? "text-primary" : "text-muted-foreground"
-                    }`}
-                  />
-                  <span>Nội dung bài học (Bắt buộc)</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveEditorTab("solution")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                    activeEditorTab === "solution"
-                      ? "bg-surface text-foreground shadow-xs ring-1 ring-primary/30"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  <Lightbulb
-                    className={`w-3.5 h-3.5 ${
-                      activeEditorTab === "solution" ? "text-amber-500" : "text-muted-foreground"
-                    }`}
-                  />
-                  <span>Lời giải / Hướng dẫn giải (Tuỳ chọn)</span>
-                  {hasSolutionDraft && (
-                    <span className="ml-0.5 rounded-full bg-amber-500/15 px-1.5 py-0.2 text-[10px] font-bold text-amber-600 dark:text-amber-400">
-                      Đã có
-                    </span>
-                  )}
-                </button>
-              </div>
-
-              {(isLoadingDetail || isLoadingSolution) && (
-                <span className="flex items-center gap-1 text-[11px] text-primary">
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                  <span>
-                    {activeEditorTab === "content"
-                      ? "Đang tải nội dung..."
-                      : "Đang tải lời giải..."}
-                  </span>
-                </span>
-              )}
-            </div>
-
-            {activeEditorTab === "content" ? (
-              <div className="space-y-1">
-                <p className="text-[11px] text-muted-foreground">
-                  Lý thuyết trọng tâm, yêu cầu bài toán và hướng dẫn bước đầu cho học viên (hiển thị mặc định).
-                </p>
-                <MemoizedMarkdownEditor
-                  value={content}
-                  onChange={handleContentChange}
-                  placeholder="Nhập nội dung lý thuyết, hướng dẫn từng bước, đề bài bằng cú pháp Markdown..."
-                  height={320}
-                  readOnly={isLoadingDetail}
-                />
-              </div>
-            ) : (
-              <div className="space-y-1">
-                <p className="text-[11px] text-muted-foreground">
-                  Lời giải chi tiết hoặc code mẫu tham khảo. Học viên chỉ thấy nút &quot;Xem lời giải&quot; khi trường này có nội dung.
-                </p>
-                <MemoizedMarkdownEditor
-                  value={contentSolution}
-                  onChange={handleSolutionChange}
-                  placeholder="Nhập lời giải chi tiết, giải thích từng bước hoặc code mẫu bằng cú pháp Markdown (để trống nếu bài này không có lời giải)..."
-                  height={320}
-                  readOnly={isLoadingSolution}
-                />
-              </div>
-            )}
-          </div>
-
-          {/* Học thử miễn phí */}
           <div className="pt-2 border-t border-border flex items-center justify-between">
             <div>
               <p className="text-xs font-semibold text-foreground">
@@ -824,7 +467,6 @@ export default function DayModal({
             </label>
           </div>
 
-          {/* Footer Actions */}
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-border shrink-0">
             <Button
               type="button"

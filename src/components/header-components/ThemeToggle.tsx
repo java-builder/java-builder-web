@@ -1,6 +1,6 @@
 "use client";
 
-import { HiOutlineSun, HiOutlineMoon } from "react-icons/hi";
+import { Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/contexts/I18nContext";
@@ -45,9 +45,9 @@ export default function ThemeToggle({
         title={isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
       >
         {isDark ? (
-          <HiOutlineSun className={`w-5 h-5 text-amber-400 hover:text-amber-300 transition-colors drop-shadow-sm ${iconClassName}`} />
+          <Sun className={`w-5 h-5 text-amber-400 hover:text-amber-300 transition-colors drop-shadow-sm ${iconClassName}`} />
         ) : (
-          <HiOutlineMoon className={`w-5 h-5 text-white hover:text-amber-300 transition-colors drop-shadow-sm ${iconClassName}`} />
+          <Moon className={`w-5 h-5 text-white hover:text-amber-300 transition-colors drop-shadow-sm ${iconClassName}`} />
         )}
       </button>
     );
@@ -62,9 +62,9 @@ export default function ThemeToggle({
       title={isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
     >
       {isDark ? (
-        <HiOutlineSun className={`w-5 h-5 text-amber-400 hover:text-amber-300 transition-colors ${iconClassName}`} />
+        <Sun className={`w-5 h-5 text-amber-400 hover:text-amber-300 transition-colors ${iconClassName}`} />
       ) : (
-        <HiOutlineMoon className={`w-5 h-5 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white transition-colors ${iconClassName}`} />
+        <Moon className={`w-5 h-5 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white transition-colors ${iconClassName}`} />
       )}
     </button>
   );

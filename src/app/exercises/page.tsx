@@ -25,39 +25,39 @@ export default function ExercisesPage() {
   ) || [];
 
   return (
-    <div className="min-h-screen bg-[#F8F8F8] dark:bg-background transition-colors pb-16">
+    <div className="min-h-screen bg-background transition-colors pb-16">
       {/* Header */}
       <ExerciseListHeader totalExercises={isLoading ? 0 : (exercisesData?.totalElements || 0)} quote={quote} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {/* Danh sách bài tập */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="bg-white dark:bg-surface rounded-2xl shadow-xs border border-[#E8E8E8] dark:border-border overflow-hidden p-6 space-y-4 animate-pulse">
-                <div className="flex items-start justify-between">
-                  <div className="h-6 bg-slate-100 dark:bg-slate-800 rounded w-3/4" />
-                  <div className="h-6 bg-slate-100 dark:bg-slate-800 rounded-full w-16" />
+              <div key={i} className="bg-surface rounded-xl border border-border p-5 space-y-3.5 animate-pulse">
+                <div className="flex items-center justify-between">
+                  <div className="h-5 bg-muted rounded-md w-20" />
+                  <div className="h-5 bg-muted rounded-md w-14" />
                 </div>
-                <div className="space-y-2">
-                  <div className="h-3.5 bg-slate-100 dark:bg-slate-800 rounded w-full" />
-                  <div className="h-3.5 bg-slate-100 dark:bg-slate-800 rounded w-5/6" />
+                <div className="h-5 bg-muted rounded w-4/5" />
+                <div className="space-y-1.5">
+                  <div className="h-3.5 bg-muted rounded w-full" />
+                  <div className="h-3.5 bg-muted rounded w-3/4" />
                 </div>
-                <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded-full w-24" />
-                <div className="grid grid-cols-2 gap-4 text-sm pt-2">
-                  <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded w-2/3" />
-                  <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded w-2/3" />
+                <div className="flex items-center gap-4 pt-1">
+                  <div className="h-3.5 bg-muted rounded w-16" />
+                  <div className="h-3.5 bg-muted rounded w-16" />
                 </div>
-                <div className="flex items-center justify-between pt-4 border-t border-[#E8E8E8] dark:border-border">
-                  <div className="h-3.5 bg-slate-100 dark:bg-slate-800 rounded w-24" />
-                  <div className="h-3.5 bg-slate-100 dark:bg-slate-800 rounded w-16" />
+                <div className="flex items-center justify-between pt-3 border-t border-border/70">
+                  <div className="h-3 bg-muted rounded w-20" />
+                  <div className="h-3.5 bg-muted rounded w-16" />
                 </div>
               </div>
             ))}
           </div>
         ) : publishedExercises.length > 0 ? (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
               {publishedExercises.map((exercise) => (
                 <ExerciseCard
                   key={exercise.id}

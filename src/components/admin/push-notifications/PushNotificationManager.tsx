@@ -69,7 +69,6 @@ export default function PushNotificationManager() {
     setIsLoadingSubscribers(true);
     try {
       const response = await fcmService.getSubscribedUsers(keyword, 1, 20);
-      console.log("FCM Subscribed Users API Response:", response);
       if (response && response.data) {
         const pageData = response.data;
         const list = (pageData.data || []) as unknown as SubscribedUser[];

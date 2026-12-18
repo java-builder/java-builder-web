@@ -59,7 +59,6 @@ function ResetPasswordContent() {
 
     try {
       setIsLoading(true);
-      console.log("Calling reset password API...", { secretCode, newPassword: data.newPassword });
       await userApi.resetPassword(secretCode, data.newPassword);
       toast.success(t("auth.resetPasswordSuccess"));
       setTimeout(() => {

@@ -11,7 +11,7 @@ import {
   Plus,
   Check,
 } from "lucide-react";
-import { FaGithub as Github, FaLinkedin as Linkedin } from "react-icons/fa";
+import { GithubIcon as Github, LinkedinIcon as Linkedin } from "@/components/icons/BrandIcons";
 import { ProfileDetailResponse, ExperienceLevel } from "@/types/user";
 import { userApi } from "@/services/user.service";
 import { useI18n } from "@/contexts/I18nContext";

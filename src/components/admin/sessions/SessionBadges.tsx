@@ -1,5 +1,5 @@
 import { KeyRound, User } from "lucide-react";
-import { FaGoogle, FaGithub, FaLinkedin } from "react-icons/fa";
+import { GoogleIcon, GithubIcon, LinkedinIcon } from "@/components/icons/BrandIcons";
 
 export const getProviderBadge = (provider: string) => {
   const p = (provider || "").toUpperCase();
@@ -7,21 +7,21 @@ export const getProviderBadge = (provider: string) => {
     case 'GOOGLE':
       return (
         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
-          <FaGoogle className="w-3 h-3 text-[#EA4335]" />
+          <GoogleIcon className="w-3 h-3 text-[#EA4335]" />
           Google
         </span>
       );
     case 'GITHUB':
       return (
         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-500/10 text-slate-700 dark:text-slate-300 border border-slate-500/20">
-          <FaGithub className="w-3 h-3" />
+          <GithubIcon className="w-3 h-3" />
           GitHub
         </span>
       );
     case 'LINKEDIN':
       return (
         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-          <FaLinkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
+          <LinkedinIcon className="w-3.5 h-3.5 text-[#0A66C2]" />
           LinkedIn
         </span>
       );

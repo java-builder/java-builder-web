@@ -18,23 +18,51 @@ export interface ConfirmModalProps {
   isLoading?: boolean;
 }
 
+const ALLOWED_CONFIRM_TAGS = new Set([
+  "strong",
+  "b",
+  "em",
+  "i",
+  "u",
+  "br",
+  "p",
+  "div",
+  "span",
+  "code",
+  "ul",
+  "ol",
+  "li",
+]);
+
+function sanitizeConfirmHtml(html: string): string {
+  // Strip dangerous container elements along with their inner content
+  const withoutDangerous = html
+    .replace(/<(script|style|iframe|object|embed|svg|math)[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/<(script|style|iframe|object|embed|svg|math)[^>]*\/?>/gi, "");
+
+  // Keep only whitelisted formatting tags without attributes (blocks on* handlers & javascript: URLs)
+  return withoutDangerous.replace(/<\/?([a-z][a-z0-9]*)\b[^>]*>/gi, (match, tagName: string) => {
+    const lower = tagName.toLowerCase();
+    if (!ALLOWED_CONFIRM_TAGS.has(lower)) {
+      return "";
+    }
+    const isClosing = match.startsWith("</");
+    if (lower === "br") return "<br />";
+    return isClosing ? `</${lower}>` : `<${lower}>`;
+  });
+}
+
 function formatConfirmMessage(rawMessage: string): string {
-  // 1. Strip legacy SweetAlert2 inline text-align: center & margin overrides
-  let cleaned = rawMessage
-    .replace(/text-align\s*:\s*center\s*;?/gi, "")
-    .replace(/display\s*:\s*inline-block\s*;?/gi, "")
-    .replace(/max-width\s*:\s*\d+px\s*;?/gi, "");
+  // 1. Escape plain text if it doesn't contain HTML tags; otherwise sanitize to safe inline tags
+  const hasHtml = /<[a-z][\s\S]*>/i.test(rawMessage);
+  let cleaned = hasHtml
+    ? sanitizeConfirmHtml(rawMessage)
+    : rawMessage
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
 
-  // 2. Escape plain text if it doesn't contain HTML tags, then bold quoted target names ("...")
-  const hasHtml = /<[a-z][\s\S]*>/i.test(cleaned);
-  if (!hasHtml) {
-    cleaned = cleaned
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }
-
-  // 3. Automatically wrap quoted target names ("..." or “...”) in <strong> if not already inside a tag attribute
+  // 2. Automatically wrap quoted target names ("...") in <strong> if not already inside a tag attribute
   cleaned = cleaned.replace(
     /(^|[^=])"([^"<>]+)"/g,
     '$1<strong class="font-semibold text-foreground">"$2"</strong>'

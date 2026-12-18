@@ -4,8 +4,6 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: [
       "lucide-react",
-      "react-icons",
-      "@heroicons/react",
       "recharts",
       "date-fns",
       "@xyflow/react",

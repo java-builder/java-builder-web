@@ -243,8 +243,7 @@ export default function CreateBlogModal({
       }
 
       // Tạo blog với dữ liệu đã có URL ảnh
-      const result = await blogService.createBlog(finalFormData);
-      console.log("✅ Create Blog Success:", result);
+      await blogService.createBlog(finalFormData);
       onSuccess();
       handleClose();
     } catch (error: unknown) {

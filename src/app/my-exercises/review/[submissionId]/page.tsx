@@ -144,7 +144,11 @@ export default function SubmissionReviewPage() {
   return (
     <div className="min-h-screen bg-background text-foreground py-5 sm:py-8">
       <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-        <ReviewHeader onRetry={handleRetry} />
+        <ReviewHeader
+          submittedAt={result.submittedAt}
+          totalQuestions={result.totalQuestions}
+          onRetry={handleRetry}
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Filter Toolbar + Question Cards */}
@@ -158,28 +162,30 @@ export default function SubmissionReviewPage() {
             />
           </div>
 
-          {/* Right Sticky Sidebar: Score Summary + AI Coach + Question Map */}
-          <div className="lg:col-span-4 order-1 lg:order-2 lg:sticky lg:top-22 space-y-5">
-            <SubmissionScoreCard
-              scorePercentage={scorePercentage}
-              accuracyPercentage={accuracyPercentage}
-              totalScore={result.totalScore}
-              maxScore={result.maxScore}
-              submittedAt={result.submittedAt}
-              counts={counts}
-              tone={tone}
-            />
+          {/* Right Sticky Sidebar: Unified Summary + Navigator */}
+          <aside className="lg:col-span-4 order-1 lg:order-2 lg:sticky lg:top-22">
+            <div className="rounded-xl border border-border bg-surface p-5 space-y-4">
+              <SubmissionScoreCard
+                scorePercentage={scorePercentage}
+                accuracyPercentage={accuracyPercentage}
+                totalScore={result.totalScore}
+                maxScore={result.maxScore}
+                submittedAt={result.submittedAt}
+                counts={counts}
+                tone={tone}
+              />
 
-            <AiCoachPanel
-              status={aiAnalysisStatus}
-              onOpen={handleOpenAnalysisModal}
-            />
+              <QuestionNavigator
+                questions={result.results}
+                onSelectQuestion={handleSelectQuestion}
+              />
 
-            <QuestionNavigator
-              questions={result.results}
-              onSelectQuestion={handleSelectQuestion}
-            />
-          </div>
+              <AiCoachPanel
+                status={aiAnalysisStatus}
+                onOpen={handleOpenAnalysisModal}
+              />
+            </div>
+          </aside>
         </div>
 
         <QuizAnalysisModal

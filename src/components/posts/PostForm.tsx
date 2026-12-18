@@ -92,8 +92,6 @@ export default function PostForm({ onSubmit, categories = null, initialData }: P
     if (onSubmit) {
       onSubmit(data);
     } else {
-      // Mock submission - redirect to main Q&A page
-      console.log("Post submitted:", data);
       router.push("/qna");
     }
   };

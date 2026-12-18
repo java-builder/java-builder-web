@@ -16,7 +16,7 @@ import {
   Lightbulb,
   Video,
 } from "lucide-react";
-import { FaYoutube } from "react-icons/fa";
+import { YoutubeIcon as FaYoutube } from "@/components/icons/BrandIcons";
 import { Button } from "@/components/ui/button";
 import {
   ChallengePhaseResponse,

@@ -32,7 +32,7 @@ export const connectWebSocket = () => {
     },
 
     onConnect: () => {
-      console.log('WebSocket connected successfully');
+      // Connected
     },
 
     onStompError: (frame) => {

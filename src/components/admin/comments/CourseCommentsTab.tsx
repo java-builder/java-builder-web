@@ -107,7 +107,6 @@ export default function CourseCommentsTab() {
     await confirm(
       async () => {
         // TODO: Implement restore API
-        console.log("Restore comment:", id);
         toast.success("Đã khôi phục bình luận");
       },
       {

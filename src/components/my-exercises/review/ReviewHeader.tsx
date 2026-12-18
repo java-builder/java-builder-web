@@ -2,49 +2,53 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, BookOpen, RotateCcw } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { formatReadableDateTime } from "@/utils/dateUtils";
 
 interface ReviewHeaderProps {
+  submittedAt?: string | null;
+  totalQuestions?: number;
   onRetry?: () => void;
 }
 
-export default function ReviewHeader({ onRetry }: ReviewHeaderProps) {
+export default function ReviewHeader({
+  submittedAt,
+  totalQuestions,
+  onRetry,
+}: ReviewHeaderProps) {
   const router = useRouter();
 
   return (
-    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-      <div>
+    <div className="flex flex-col gap-3 pb-5 border-b border-border sm:flex-row sm:items-end sm:justify-between">
+      <div className="space-y-1.5">
         <button
+          type="button"
           onClick={() => router.back()}
-          className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-foreground transition hover:border-primary/40 hover:text-primary cursor-pointer shadow-xs"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Quay lại danh sách
+          <span>Quay lại</span>
         </button>
-        <h1 className="text-xl sm:text-2xl font-extrabold text-foreground">
-          Xem lại bài làm
+
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+          Chi tiết bài làm
         </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Phân tích kết quả chi tiết và đề xuất hướng ôn tập phù hợp
+
+        <p className="text-xs text-muted-foreground tabular-nums">
+          {submittedAt ? `Nộp lúc ${formatReadableDateTime(submittedAt)}` : ""}
+          {submittedAt && typeof totalQuestions === "number" ? "  ·  " : ""}
+          {typeof totalQuestions === "number" ? `${totalQuestions} câu hỏi` : ""}
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center">
-        <button
-          type="button"
-          onClick={onRetry}
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-xs sm:text-sm font-semibold text-foreground transition hover:border-primary/40 hover:text-primary cursor-pointer shadow-xs"
-        >
-          <RotateCcw className="h-4 w-4" />
-          Làm lại bài
-        </button>
-        <Link
-          href="/exercises"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-xs sm:text-sm font-semibold text-primary-foreground shadow-xs transition hover:bg-primary-hover"
-        >
-          <BookOpen className="h-4 w-4" />
-          Bài tập khác
-        </Link>
+      <div className="flex items-center gap-2 shrink-0">
+        <Button type="button" variant="secondary" size="sm" onClick={onRetry}>
+          Làm lại
+        </Button>
+        <Button asChild variant="primary" size="sm">
+          <Link href="/exercises">Bài tập khác</Link>
+        </Button>
       </div>
     </div>
   );
