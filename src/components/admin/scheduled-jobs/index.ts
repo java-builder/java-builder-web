@@ -4,6 +4,8 @@ export { default as JobTable } from "./JobTable";
 export { default as JobRow } from "./JobRow";
 export { default as JobMobileCard } from "./JobMobileCard";
 export { default as JobDetailModal } from "./JobDetailModal";
+export { default as EditJobModal } from "./EditJobModal";
+export { default as DeleteJobModal } from "./DeleteJobModal";
 export { default as JobStatusPill } from "./JobStatusPill";
 export {
   STATUS_LABELS,

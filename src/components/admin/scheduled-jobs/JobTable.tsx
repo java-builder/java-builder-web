@@ -12,6 +12,8 @@ interface JobTableProps {
   isLoading: boolean;
   totalElements: number;
   onSelectJob?: (job: ScheduledJobResponse) => void;
+  onEditJob?: (job: ScheduledJobResponse) => void;
+  onDeleteJob?: (job: ScheduledJobResponse) => void;
 }
 
 const COLUMN_HEADERS: {
@@ -26,6 +28,7 @@ const COLUMN_HEADERS: {
   { label: "Lên lịch", className: "hidden lg:table-cell" },
   { label: "Thực thi", className: "hidden lg:table-cell" },
   { label: "Tạo lúc" },
+  { label: "Hành động", align: "right" },
 ];
 
 export default function JobTable({
@@ -33,6 +36,8 @@ export default function JobTable({
   isLoading,
   totalElements,
   onSelectJob,
+  onEditJob,
+  onDeleteJob,
 }: JobTableProps) {
   const [internalSelectedJob, setInternalSelectedJob] =
     useState<ScheduledJobResponse | null>(null);
@@ -98,6 +103,8 @@ export default function JobTable({
               key={job.id}
               job={job}
               onClick={handleSelectJob}
+              onEdit={onEditJob}
+              onDelete={onDeleteJob}
             />
           ))}
         </div>
@@ -142,6 +149,8 @@ export default function JobTable({
                     key={job.id}
                     job={job}
                     onClick={() => handleSelectJob(job)}
+                    onEdit={onEditJob}
+                    onDelete={onDeleteJob}
                   />
                 ))}
               </tbody>

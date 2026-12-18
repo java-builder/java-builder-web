@@ -31,3 +31,11 @@ export interface ScheduledJobSearchParams {
   status?: JobStatus;
   jobType?: JobType;
 }
+
+export interface UpdateScheduledJobRequest {
+  title?: string;
+  subject?: string;
+  scheduledTime?: string; // ISO-8601 Instant
+  jobStatus?: JobStatus;
+  isActive?: boolean;
+}

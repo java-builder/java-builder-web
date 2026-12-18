@@ -6,6 +6,8 @@ import {
   CheckCircle2,
   ChevronRight,
   Mail,
+  Pencil,
+  Trash2,
   User,
   Users,
 } from "lucide-react";
@@ -16,9 +18,17 @@ import { formatJobDate } from "./helpers";
 interface JobMobileCardProps {
   job: ScheduledJobResponse;
   onClick: (job: ScheduledJobResponse) => void;
+  onEdit?: (job: ScheduledJobResponse) => void;
+  onDelete?: (job: ScheduledJobResponse) => void;
 }
 
-export default function JobMobileCard({ job, onClick }: JobMobileCardProps) {
+export default function JobMobileCard({
+  job,
+  onClick,
+  onEdit,
+  onDelete,
+}: JobMobileCardProps) {
+  const isRunning = job.jobStatus === "RUNNING";
   const percentSent =
     job.totalRecipients && job.totalRecipients > 0 && job.sentCount != null
       ? Math.min(100, Math.round((job.sentCount / job.totalRecipients) * 100))
@@ -159,6 +169,36 @@ export default function JobMobileCard({ job, onClick }: JobMobileCardProps) {
             <span>Xem chi tiết</span>
             <ChevronRight className="h-3 w-3" />
           </div>
+        </div>
+      )}
+
+      {/* Actions */}
+      {(onEdit || onDelete) && (
+        <div
+          className="mt-2.5 flex items-center justify-end gap-2 border-t border-border/60 pt-2.5"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {onEdit && (
+            <button
+              type="button"
+              disabled={isRunning}
+              onClick={() => onEdit(job)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-foreground transition hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            >
+              <Pencil className="h-3.5 w-3.5" />
+              Chỉnh sửa
+            </button>
+          )}
+          {onDelete && (
+            <button
+              type="button"
+              onClick={() => onDelete(job)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs font-medium text-rose-600 transition hover:bg-rose-50 dark:border-rose-800 dark:text-rose-400 dark:hover:bg-rose-900/20 cursor-pointer"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              Xóa
+            </button>
+          )}
         </div>
       )}
     </div>

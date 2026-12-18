@@ -1,3 +1,4 @@
+import { Pencil, Trash2 } from "lucide-react";
 import type { ScheduledJobResponse } from "@/types/scheduled-job";
 import JobStatusPill from "./JobStatusPill";
 import { formatJobDate } from "./helpers";
@@ -5,9 +6,13 @@ import { formatJobDate } from "./helpers";
 interface JobRowProps {
   job: ScheduledJobResponse;
   onClick?: () => void;
+  onEdit?: (job: ScheduledJobResponse) => void;
+  onDelete?: (job: ScheduledJobResponse) => void;
 }
 
-export default function JobRow({ job, onClick }: JobRowProps) {
+export default function JobRow({ job, onClick, onEdit, onDelete }: JobRowProps) {
+  const isRunning = job.jobStatus === "RUNNING";
+
   return (
     <tr
       onClick={onClick}
@@ -61,6 +66,38 @@ export default function JobRow({ job, onClick }: JobRowProps) {
       {/* Created */}
       <td className="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-muted-foreground">
         {formatJobDate(job.createdAt)}
+      </td>
+
+      {/* Actions */}
+      <td
+        className="whitespace-nowrap px-4 py-3 text-right"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="inline-flex items-center justify-end gap-1">
+          {onEdit && (
+            <button
+              type="button"
+              disabled={isRunning}
+              onClick={() => onEdit(job)}
+              title={isRunning ? "Không thể sửa job đang chạy" : "Chỉnh sửa job"}
+              aria-label="Chỉnh sửa job"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            >
+              <Pencil className="h-3.5 w-3.5" />
+            </button>
+          )}
+          {onDelete && (
+            <button
+              type="button"
+              onClick={() => onDelete(job)}
+              title="Xóa job"
+              aria-label="Xóa job"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-900/20 dark:hover:text-rose-400 cursor-pointer"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
       </td>
     </tr>
   );
