@@ -30,7 +30,7 @@ export function ChallengeDaysGrid({
           {Array.from({ length: 14 }).map((_, idx) => (
             <div
               key={idx}
-              className="w-14 sm:w-16 h-12 sm:h-13 shrink-0 rounded-lg border border-gray-200/80 bg-gray-100/70 dark:border-slate-800 dark:bg-slate-800/50 flex flex-col items-center justify-center gap-1.5"
+              className="w-14 sm:w-16 h-12 sm:h-13 shrink-0 rounded-lg border border-gray-200/80 bg-gray-100/70 dark:border-border dark:bg-muted/50 flex flex-col items-center justify-center gap-1.5"
             >
               <div className="h-2.5 w-6 rounded bg-gray-200 dark:bg-slate-700" />
               <div className="h-3 w-3 rounded-full bg-gray-200 dark:bg-slate-700" />

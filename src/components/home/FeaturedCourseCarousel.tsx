@@ -187,13 +187,13 @@ export default function FeaturedCourseCarousel({
 
   if (isLoading) {
     return (
-      <div className="relative flex flex-col h-full bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200 dark:border-slate-800/80 dark:border-slate-700/60 shadow-sm overflow-hidden ">
+      <div className="relative flex flex-col h-full bg-white dark:bg-muted/90 rounded-2xl border border-slate-200 dark:border-border/80 dark:border-border/60 shadow-sm overflow-hidden ">
         <div className="aspect-[16/9] w-full bg-gray-200 dark:bg-slate-700" />
         <div className="p-4 sm:p-5 space-y-3">
           <div className="h-3 w-1/3 bg-gray-200 dark:bg-slate-700 rounded-sm" />
           <div className="h-5 w-3/4 bg-gray-200 dark:bg-slate-700 rounded-sm" />
           <div className="h-4 w-full bg-gray-200 dark:bg-slate-700 rounded-sm" />
-          <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-slate-700/60">
+          <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-border/60">
             <div className="h-4 w-20 bg-gray-200 dark:bg-slate-700 rounded-sm" />
             <div className="h-4 w-16 bg-gray-200 dark:bg-slate-700 rounded-sm" />
           </div>
@@ -242,7 +242,7 @@ export default function FeaturedCourseCarousel({
               prevSlide();
             }}
             aria-label="Previous slide"
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/85 dark:bg-slate-900/85 hover:bg-white dark:hover:bg-slate-900 text-gray-800 dark:text-gray-100 shadow-md flex items-center justify-center transition-all opacity-80 hover:opacity-100 hover:scale-110 z-10 cursor-pointer"
+            className="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/85 dark:bg-surface/85 hover:bg-white dark:hover:bg-slate-900 text-gray-800 dark:text-gray-100 shadow-md flex items-center justify-center transition-all opacity-80 hover:opacity-100 hover:scale-110 z-10 cursor-pointer"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
@@ -258,7 +258,7 @@ export default function FeaturedCourseCarousel({
               nextSlide();
             }}
             aria-label="Next slide"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/85 dark:bg-slate-900/85 hover:bg-white dark:hover:bg-slate-900 text-gray-800 dark:text-gray-100 shadow-md flex items-center justify-center transition-all opacity-80 hover:opacity-100 hover:scale-110 z-10 cursor-pointer"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/85 dark:bg-surface/85 hover:bg-white dark:hover:bg-slate-900 text-gray-800 dark:text-gray-100 shadow-md flex items-center justify-center transition-all opacity-80 hover:opacity-100 hover:scale-110 z-10 cursor-pointer"
           >
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
@@ -284,9 +284,9 @@ export default function FeaturedCourseCarousel({
         </div>
 
         {/* Footer row with author and CTA */}
-        <div className="flex items-center justify-between pt-2 mt-1.5 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between pt-2 mt-1.5 border-t border-slate-100 dark:border-border">
           <div className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-slate-700">
+            <div className="w-5 h-5 rounded-full overflow-hidden bg-slate-100 dark:bg-muted flex items-center justify-center border border-slate-200 dark:border-border">
               <Image
                 src={current.authorAvatar}
                 alt="JavaBuilder Logo"

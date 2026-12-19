@@ -25,9 +25,9 @@ export default function ProtectedRoute({
   }, [requireAdmin, isAuthenticated, isLoading, checkAdmin]);
 
   const renderDashboardSkeleton = () => (
-    <div className="min-h-screen flex bg-gray-50 dark:bg-slate-900">
+    <div className="min-h-screen flex bg-gray-50 dark:bg-surface">
       {/* Sidebar skeleton */}
-      <div className="w-64 border-r border-gray-200 dark:border-slate-800 p-5 space-y-6 hidden md:block ">
+      <div className="w-64 border-r border-gray-200 dark:border-border p-5 space-y-6 hidden md:block ">
         <div className="h-8 bg-muted rounded w-2/3 mb-10" />
         <div className="space-y-4">
           {[1, 2, 3, 4, 5, 6].map((i) => (

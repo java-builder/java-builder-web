@@ -158,7 +158,7 @@ export default function TwoFactorModal({
             Nhập mã OTP từ ứng dụng authenticator
           </p>
           {email && (
-            <span className="mt-2 inline-flex items-center rounded-lg bg-gray-50 dark:bg-slate-800 px-2.5 py-1 text-xs font-mono text-gray-700 dark:text-slate-300 border border-gray-100 dark:border-slate-700">
+            <span className="mt-2 inline-flex items-center rounded-lg bg-gray-50 dark:bg-muted px-2.5 py-1 text-xs font-mono text-gray-700 dark:text-slate-300 border border-gray-100 dark:border-border">
               {email}
             </span>
           )}
@@ -185,7 +185,7 @@ export default function TwoFactorModal({
                 onKeyDown={(e) => handleKeyDown(index, e)}
                 onPaste={handlePaste}
                 disabled={isLoading}
-                className="w-12 h-12 text-center text-xl font-bold border border-gray-200 bg-white dark:border-slate-700 dark:bg-slate-800 rounded-xl focus:border-accent focus:ring-1 focus:ring-slate-950 dark:focus:ring-slate-300/15 focus:outline-none transition-all disabled:opacity-50 text-gray-950 dark:text-white"
+                className="w-12 h-12 text-center text-xl font-bold border border-gray-200 bg-white dark:border-border dark:bg-muted rounded-xl focus:border-accent focus:ring-1 focus:ring-slate-950 dark:focus:ring-slate-300/15 focus:outline-none transition-all disabled:opacity-50 text-gray-950 dark:text-white"
               />
             ))}
           </div>

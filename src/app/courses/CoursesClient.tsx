@@ -87,7 +87,7 @@ export default function CoursesPage() {
         titleStart={t("coursesPage.heroTitleStart")}
         titleAccent={t("coursesPage.heroTitleAccent")}
         description={t("coursesPage.heroDesc")}
-        exploreLabel={t("coursesPage.exploreBtn")}
+        totalCourses={totalElements}
       />
 
       <section

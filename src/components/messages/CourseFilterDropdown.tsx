@@ -77,7 +77,7 @@ export default function CourseFilterDropdown({
               <GraduationCap className="w-4 h-4 text-accent shrink-0" />
               Khóa học đã đăng ký
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 font-mono font-extrabold shrink-0">
+            <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 dark:bg-muted dark:text-slate-200 dark:border-border font-mono font-extrabold shrink-0">
               {myCourses.length} khóa
             </span>
           </div>

@@ -6,7 +6,7 @@ export default function ExerciseEmptyState() {
   const { t } = useI18n();
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-200 dark:border-slate-700 p-12">
+    <div className="bg-white dark:bg-muted rounded-xl shadow-sm border border-gray-200 dark:border-border p-12">
       <div className="text-center">
         <div className="mx-auto h-24 w-24 text-gray-400 dark:text-gray-500 mb-4">
           <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-full h-full">

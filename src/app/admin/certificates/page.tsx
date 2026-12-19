@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, X, Award, CheckCircle2, Clock, ShieldOff } from "lucide-react";
 import { CertificateDetailResponse, CertificateStatusFilter } from "@/types/certificate";
 import CertificateDetailModal from "@/components/my-certificates/CertificateDetailModal";
 import GrantCertificateModal from "@/components/admin/certificates/GrantCertificateModal";
 import { CertificatesHeader } from "@/components/admin/certificates/CertificatesHeader";
 import { CertificatesTable } from "@/components/admin/certificates/CertificatesTable";
+import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
 import { Pagination } from "@/components/ui/pagination";
 import { FilterSelect, FilterOption } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,10 @@ export default function AdminCertificatesPage() {
     statusFilter,
     debouncedSearchCode
   );
+  const { totalElements: allCertCount } = useAdminCertificates(1, 1, "ALL", "");
+  const { totalElements: issuedCertCount } = useAdminCertificates(1, 1, "ISSUED", "");
+  const { totalElements: expiredCertCount } = useAdminCertificates(1, 1, "EXPIRED", "");
+  const { totalElements: revokedCertCount } = useAdminCertificates(1, 1, "REVOKED", "");
 
   const [selectedCert, setSelectedCert] = useState<CertificateDetailResponse | null>(null);
   const [isGrantModalOpen, setIsGrantModalOpen] = useState(false);
@@ -58,71 +63,113 @@ export default function AdminCertificatesPage() {
         onCreate={() => setIsGrantModalOpen(true)}
       />
 
-      {/* Standard System FilterSelect & Search */}
-      <div className="relative z-20 rounded-xl border border-border bg-card p-3 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[280px]">
-            <div className="flex items-center gap-2 pr-2 border-r border-border">
-              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/10">
-                <SlidersHorizontal className="h-3.5 w-3.5 text-accent" />
-              </div>
-              <span className="text-sm font-semibold text-foreground whitespace-nowrap">
-                Bộ lọc
-              </span>
-            </div>
+      {/* Unified KPI Stats */}
+      <AdminStatsGrid
+        isLoading={isLoading && allCertCount === 0 && totalElements === 0}
+        items={[
+          {
+            label: "Tổng chứng chỉ",
+            value: allCertCount || totalElements,
+            icon: Award,
+            accent: "neutral",
+            active: statusFilter === "ALL",
+            onClick: () => {
+              setStatusFilter("ALL");
+              setPage(1);
+            },
+          },
+          {
+            label: "Đã cấp",
+            value: issuedCertCount,
+            icon: CheckCircle2,
+            accent: "emerald",
+            active: statusFilter === "ISSUED",
+            onClick: () => {
+              setStatusFilter(statusFilter === "ISSUED" ? "ALL" : "ISSUED");
+              setPage(1);
+            },
+          },
+          {
+            label: "Hết hạn",
+            value: expiredCertCount,
+            icon: Clock,
+            accent: "amber",
+            active: statusFilter === "EXPIRED",
+            onClick: () => {
+              setStatusFilter(statusFilter === "EXPIRED" ? "ALL" : "EXPIRED");
+              setPage(1);
+            },
+          },
+          {
+            label: "Đã thu hồi",
+            value: revokedCertCount,
+            icon: ShieldOff,
+            accent: "rose",
+            active: statusFilter === "REVOKED",
+            onClick: () => {
+              setStatusFilter(statusFilter === "REVOKED" ? "ALL" : "REVOKED");
+              setPage(1);
+            },
+          },
+        ]}
+      />
 
-            {/* FilterSelect from UI components */}
-            <div className="w-48 sm:w-56">
-              <FilterSelect
-                value={statusFilter}
-                onChange={(val) => {
-                  setStatusFilter(val as CertificateStatusFilter);
-                  setPage(1);
-                }}
-                options={statusOptions}
-                placeholder="Tất cả trạng thái"
-              />
-            </div>
+      {/* Unified Admin Filter Toolbar */}
+      <div className="relative z-20 flex flex-wrap items-center gap-2">
+        {/* Search Input */}
+        <div className="relative flex-1 sm:max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="text"
+            placeholder="Tìm kiếm theo mã chứng chỉ hoặc tên..."
+            value={searchCode}
+            onChange={(e) => {
+              setSearchCode(e.target.value);
+              setPage(1);
+            }}
+            className="h-9 w-full rounded-xl border border-border bg-surface pl-8.5 pr-8 text-xs text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+          />
+          {searchCode && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchCode("");
+                setPage(1);
+              }}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
 
-            {/* Search Input */}
-            <div className="relative flex-1 min-w-[220px] max-w-md">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
-              <input
-                type="text"
-                placeholder="Tìm kiếm theo mã chứng chỉ hoặc tên..."
-                value={searchCode}
-                onChange={(e) => {
-                  setSearchCode(e.target.value);
-                  setPage(1);
-                }}
-                className="flex h-10 w-full rounded-xl border border-input bg-background py-2 pl-10 pr-9 text-sm shadow-xs transition-colors placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring text-foreground"
-              />
-              {searchCode && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchCode("");
-                    setPage(1);
-                  }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-            </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="w-full sm:w-52">
+            <FilterSelect
+              value={statusFilter}
+              onChange={(val) => {
+                setStatusFilter(val as CertificateStatusFilter);
+                setPage(1);
+              }}
+              options={statusOptions}
+              placeholder="Tất cả trạng thái"
+              size="sm"
+              className="!block"
+              triggerClassName="!h-9 rounded-xl text-xs bg-surface border-border"
+            />
           </div>
 
           {hasActiveFilters && (
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={() => {
                 setStatusFilter("ALL");
                 setSearchCode("");
                 setPage(1);
               }}
-              className="h-8 gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
+              className="h-9 gap-1.5 rounded-xl border-border bg-surface text-xs text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
               <span>Xóa bộ lọc</span>

@@ -99,7 +99,7 @@ export function ChallengeJoinSection({
       {/* 2. Locked Content Teaser */}
       {previewDay && (
         <div className="p-4 sm:p-5">
-          <div className="rounded-2xl border border-dashed border-gray-200 dark:border-slate-800 bg-gray-50/60 dark:bg-slate-900/60 p-3.5 space-y-2">
+          <div className="rounded-2xl border border-dashed border-gray-200 dark:border-border bg-gray-50/60 dark:bg-surface/60 p-3.5 space-y-2">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-0.5 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -136,9 +136,9 @@ export function ChallengeJoinSection({
             </div>
 
             {/* Blurred Teaser preview */}
-            <div className="pt-2 border-t border-gray-200/60 dark:border-slate-800/60 opacity-40 filter blur-[1px] select-none pointer-events-none space-y-1.5">
+            <div className="pt-2 border-t border-gray-200/60 dark:border-border/60 opacity-40 filter blur-[1px] select-none pointer-events-none space-y-1.5">
               <div className="h-3 bg-gray-300 dark:bg-slate-700 rounded w-2/3" />
-              <div className="h-2.5 bg-gray-200 dark:bg-slate-800 rounded w-full" />
+              <div className="h-2.5 bg-gray-200 dark:bg-muted rounded w-full" />
             </div>
           </div>
         </div>

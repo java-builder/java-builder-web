@@ -26,7 +26,7 @@ export default function InterviewClient() {
   }, [topics, searchText, locale]);
 
   return (
-    <main className="min-h-screen bg-[#F8F8F8] dark:bg-background transition-colors pb-16">
+    <main className="min-h-screen bg-background transition-colors pb-16">
       <InterviewHeroNew
         badgeLabel={t("interviewPage.heroBadge")}
         titleStart={t("interviewPage.heroTitleStart")}
@@ -42,7 +42,7 @@ export default function InterviewClient() {
         statLevelsLabel={t("interviewPage.statLevels")}
       />
 
-      <section className="mx-auto max-w-7xl space-y-4 p-4 sm:space-y-6 sm:p-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <InterviewTopicsGrid
           topics={filteredTopics}
           isLoading={isLoading}

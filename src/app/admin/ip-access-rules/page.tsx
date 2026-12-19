@@ -8,7 +8,8 @@ import ConfirmModal from "@/components/ui/confirm-modal";
 import { Button } from "@/components/ui/button";
 import { RefreshButton } from "@/components/ui/refresh-button";
 import { CloudflareAccessRule } from "@/types/cloudflare";
-import { ChevronDown, Pencil, Trash2, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronDown, Pencil, Trash2, ChevronLeft, ChevronRight, Shield, ShieldAlert, ShieldCheck, ShieldQuestion } from "lucide-react";
+import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
 import { useI18n } from "@/contexts/I18nContext";
 
 export default function AdminIpAccessRulesPage() {
@@ -72,6 +73,46 @@ export default function AdminIpAccessRulesPage() {
             {t("admin.ipAccessRules.addRuleBtn")}
           </button>
         </div>
+      </div>
+
+      <div className="mb-6">
+        <AdminStatsGrid
+          isLoading={isLoading && rules.length === 0}
+          items={[
+            {
+              label: "Tổng IP Rules",
+              value: totalCount,
+              icon: Shield,
+              accent: "neutral",
+              active: filterMode === "",
+              onClick: () => handleFilterChange(setFilterMode, ""),
+            },
+            {
+              label: "Đang chặn (Block)",
+              value: blockedCount,
+              icon: ShieldAlert,
+              accent: "rose",
+              active: filterMode === "block",
+              onClick: () => handleFilterChange(setFilterMode, filterMode === "block" ? "" : "block"),
+            },
+            {
+              label: "Challenge",
+              value: rules.filter((r) => r.mode.includes("challenge")).length,
+              icon: ShieldQuestion,
+              accent: "amber",
+              active: filterMode === "challenge",
+              onClick: () => handleFilterChange(setFilterMode, filterMode === "challenge" ? "" : "challenge"),
+            },
+            {
+              label: "Whitelist",
+              value: rules.filter((r) => r.mode === "whitelist").length,
+              icon: ShieldCheck,
+              accent: "emerald",
+              active: filterMode === "whitelist",
+              onClick: () => handleFilterChange(setFilterMode, filterMode === "whitelist" ? "" : "whitelist"),
+            },
+          ]}
+        />
       </div>
 
       <div className="bg-surface border border-border rounded-2xl p-5 mb-6 shadow-xs">

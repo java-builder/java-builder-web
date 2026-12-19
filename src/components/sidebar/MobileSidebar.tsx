@@ -228,7 +228,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
           </Link>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-text-muted hover:text-primary hover:bg-primary-soft dark:hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-xl text-text-muted hover:text-primary hover:bg-primary-soft dark:hover:bg-muted transition-colors"
             aria-label={t("common.close") || "Đóng"}
           >
             <X className="w-5 h-5 text-foreground" />
@@ -265,7 +265,7 @@ export default function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
                           className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors ${
                             item.highlight || active
                               ? "bg-primary-soft dark:bg-primary/15 text-primary font-semibold before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-1 before:h-5 before:rounded-r-full before:bg-primary"
-                              : "text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium"
+                              : "text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-muted/60 font-medium"
                           }`}
                           onClick={onClose}
                         >

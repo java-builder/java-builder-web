@@ -35,7 +35,7 @@ const ROADMAP_DIAGRAMS: RoadmapDiagram[] = [
     alt: "Sơ đồ lộ trình học Java Core gồm 12 bước từ Java Platform đến Virtual Thread",
     stepsCount: "12 bước",
     highlights: ["JVM & OOP", "Collections & Generic", "Lambda & Stream API", "Virtual Thread"],
-    bgClass: "bg-slate-50 dark:bg-slate-900/60",
+    bgClass: "bg-slate-50 dark:bg-surface/60",
   },
   {
     id: "springboot",

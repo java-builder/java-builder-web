@@ -7,20 +7,20 @@ import toast from "react-hot-toast";
 import { formatNumber, formatPriceInput, parsePriceInput } from "@/utils/formatters";
 import { Button } from "@/components/ui/button";
 import {
-  Crown,
-  Sparkles,
-  Plus,
-  Pencil,
-  Trash2,
   Check,
-  Zap,
-  X,
+  Clock,
+  CreditCard,
+  Pencil,
+  Plus,
+  Trash2,
   Users,
-  Layers,
+  X,
 } from "lucide-react";
 import Link from "next/link";
+import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
 import { useI18n } from "@/contexts/I18nContext";
 import { RefreshButton } from "@/components/ui/refresh-button";
+import { Input } from "@/components/ui/input";
 
 const freePlan = {
   id: "free",
@@ -141,26 +141,17 @@ export default function AdminSubscriptionsPage() {
 
   if (isLoading) {
     return (
-      <div className="space-y-4 p-4 sm:space-y-6 sm:p-6">
-        <div className="flex justify-between items-center ">
+      <div className="space-y-6 p-4 sm:p-6 animate-pulse">
+        <div className="flex justify-between items-center">
           <div className="space-y-2">
             <div className="h-7 bg-muted rounded w-48" />
             <div className="h-4 bg-muted rounded w-72" />
           </div>
-          <div className="h-9 bg-muted rounded w-32 shrink-0" />
+          <div className="h-9 bg-muted rounded-lg w-32 shrink-0" />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="bg-card border border-border rounded-xl p-6 space-y-4 ">
-              <div className="h-6 bg-muted rounded w-2/3 mx-auto" />
-              <div className="h-10 bg-muted rounded w-1/2 mx-auto my-4" />
-              <div className="space-y-2">
-                <div className="h-4 bg-muted rounded w-full" />
-                <div className="h-4 bg-muted rounded w-5/6" />
-                <div className="h-4 bg-muted rounded w-4/5" />
-              </div>
-              <div className="h-10 bg-muted rounded w-full mt-6" />
-            </div>
+            <div key={i} className="bg-surface border border-border rounded-xl p-6 space-y-4 h-72" />
           ))}
         </div>
       </div>
@@ -168,10 +159,11 @@ export default function AdminSubscriptionsPage() {
   }
 
   return (
-    <div className="space-y-4 p-4 sm:space-y-6 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <div className="space-y-6 p-4 sm:p-6">
+      {/* Admin Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-foreground sm:text-2xl">
+          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             {t("admin.subscriptions.pageTitle")}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -179,131 +171,145 @@ export default function AdminSubscriptionsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <RefreshButton onClick={fetchPlans} isLoading={isLoading} />
-          <Link href="/admin/user-subscriptions">
-            <Button variant="outline" size="sm" className="gap-1.5 h-9 rounded-full cursor-pointer">
-              <Users className="h-4 w-4 text-primary" />
+          <Button asChild variant="outline" size="sm" className="h-9 gap-1.5">
+            <Link href="/admin/user-subscriptions">
+              <Users className="h-3.5 w-3.5" />
               <span>Người dùng đăng ký</span>
-            </Button>
-          </Link>
+            </Link>
+          </Button>
           <Button
-            variant="accent"
+            type="button"
             size="sm"
             onClick={() => handleOpenModal()}
-            className="gap-1.5 h-9 rounded-full cursor-pointer"
+            className="h-9 gap-1.5"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-3.5 w-3.5" />
             <span>Thêm gói</span>
           </Button>
         </div>
       </div>
 
+      {/* Unified KPI Stats */}
+      <AdminStatsGrid
+        columns={3}
+        items={[
+          {
+            label: "Tổng gói dịch vụ",
+            value: allPlans.length,
+            icon: CreditCard,
+            accent: "neutral",
+          },
+          {
+            label: "Gói trả phí (Premium)",
+            value: filteredApiPlans.length,
+            icon: Check,
+            accent: "primary",
+          },
+          {
+            label: "Gói miễn phí mặc định",
+            value: 1,
+            icon: Users,
+            accent: "emerald",
+          },
+        ]}
+      />
+
       {/* Plans Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-2">
-        {allPlans.map((plan, index) => {
-          const isFree = plan.id === "free" || plan.price === 0 || plan.name.toLowerCase().includes("miễn phí");
-          const isPopular = index === 1; // Middle plan (Monthly Premium)
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+        {allPlans.map((plan) => {
+          const isFree =
+            plan.id === "free" ||
+            plan.price === 0 ||
+            plan.name.toLowerCase().includes("miễn phí");
+          const featuresList = plan.features
+            ? plan.features
+                .split("|")
+                .map((f) => f.trim())
+                .filter(Boolean)
+            : [];
 
           return (
             <div
               key={plan.id}
-              className={`relative flex flex-col justify-between rounded-2xl bg-surface p-6 transition-all duration-200 ${
-                isPopular
-                  ? "border-2 border-primary shadow-md"
-                  : "border border-border shadow-sm"
-              }`}
+              className="flex flex-col justify-between rounded-xl border border-border bg-surface p-5 sm:p-6 transition-colors hover:border-primary/40"
             >
-              {/* Popular Badge */}
-              {isPopular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full bg-primary px-3 py-0.5 text-xs font-semibold text-white shadow-sm">
-                  <Sparkles className="h-3 w-3" />
-                  <span>Phổ biến nhất</span>
-                </div>
-              )}
-
               <div>
                 {/* Header Row */}
-                <div className="flex items-start justify-between gap-2 mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <div
-                      className={`flex h-9 w-9 items-center justify-center rounded-lg font-bold ${
-                        isFree
-                          ? "bg-muted text-muted-foreground"
-                          : isPopular
-                          ? "bg-accent/15 text-accent"
-                          : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-                      }`}
-                    >
-                      {isFree ? (
-                        <Layers className="h-4 w-4" />
-                      ) : isPopular ? (
-                        <Zap className="h-4 w-4" />
-                      ) : (
-                        <Crown className="h-4 w-4" />
-                      )}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-base font-bold text-foreground truncate">
+                        {plan.name}
+                      </h3>
+                      <span className="inline-flex shrink-0 items-center rounded-md border border-border bg-background px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                        {isFree ? "Mặc định" : "Trả phí"}
+                      </span>
                     </div>
-                    <div>
-                      <h3 className="text-base font-bold text-foreground">{plan.name}</h3>
-                      <p className="text-xs text-muted-foreground line-clamp-1">
-                        {plan.description || "Gói dịch vụ hệ thống"}
-                      </p>
-                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
+                      {plan.description || "Gói dịch vụ hệ thống"}
+                    </p>
                   </div>
 
-                  {/* Action Icons for non-free plans */}
                   {!isFree && (
-                    <div className="flex items-center gap-1">
-                      <Button
-                        variant="outline"
-                        size="xs"
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
                         onClick={() => handleOpenModal(plan as SubscriptionPlan)}
-                        className="h-8 w-8 p-0 text-muted-foreground hover:text-primary rounded-full cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary cursor-pointer"
                         title="Chỉnh sửa"
                       >
                         <Pencil className="h-3.5 w-3.5" />
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="xs"
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => handleDelete(plan.id, plan.name)}
-                        className="h-8 w-8 p-0 text-muted-foreground hover:text-destructive hover:border-destructive/40 rounded-full cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:border-error/40 hover:bg-error-soft hover:text-error cursor-pointer"
                         title="Xóa gói"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
+                      </button>
                     </div>
                   )}
                 </div>
 
-                {/* Price Display */}
-                <div className="my-4 border-y border-border/60 py-4 text-center">
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-3xl font-extrabold text-foreground tracking-tight">
+                {/* Price & Duration */}
+                <div className="my-4 border-y border-border py-4">
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-2xl sm:text-3xl font-extrabold tabular-nums tracking-tight text-foreground">
                       {plan.price === 0 ? "0" : formatNumber(plan.price)}
                     </span>
-                    <span className="text-sm font-semibold text-muted-foreground">đ</span>
-                    {plan.durationDays > 0 && (
-                      <span className="text-xs font-medium text-muted-foreground/70 ml-1">
-                        / {plan.durationDays} ngày
-                      </span>
-                    )}
+                    <span className="text-xs font-semibold text-muted-foreground">
+                      VNĐ
+                    </span>
+                  </div>
+                  <div className="mt-1 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <Clock className="h-3.5 w-3.5" />
+                    <span>
+                      {plan.durationDays > 0
+                        ? `Thời hạn ${plan.durationDays} ngày`
+                        : "Không giới hạn thời gian"}
+                    </span>
                   </div>
                 </div>
 
                 {/* Feature List */}
-                <div className="space-y-2.5">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block mb-2">
-                    Quyền lợi gói:
-                  </span>
-                  {plan.features?.split("|").map((f, i) => (
-                    <div key={i} className="flex items-start gap-2 text-xs text-foreground/90">
-                      <div className="mt-0.5 flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-                        <Check className="h-2.5 w-2.5 stroke-[3]" />
-                      </div>
-                      <span className="leading-relaxed">{f.trim()}</span>
-                    </div>
-                  ))}
+                <div className="space-y-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    Quyền lợi ({featuresList.length})
+                  </p>
+                  <ul className="space-y-2">
+                    {featuresList.map((feature, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-2 text-xs text-muted-foreground leading-relaxed"
+                      >
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                        <span className="text-foreground/90">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>
@@ -315,130 +321,125 @@ export default function AdminSubscriptionsPage() {
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
             onClick={() => setShowModal(false)}
           />
-          <div className="relative bg-surface rounded-2xl w-full max-w-lg shadow-2xl border border-border text-foreground overflow-hidden animate-in fade-in-50 zoom-in-95">
+          <div className="relative bg-surface rounded-xl w-full max-w-lg shadow-xl border border-border text-foreground overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-4 border-b border-border bg-muted/20 dark:bg-surface">
-              <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-soft text-primary">
-                  <Crown className="h-4 w-4" />
-                </div>
-                <h3 className="font-semibold text-foreground text-sm">
-                  {editingPlan ? `Sửa gói "${editingPlan.name}"` : "Thêm gói Premium mới"}
-                </h3>
-              </div>
+            <div className="flex items-center justify-between px-5 py-4 border-b border-border">
+              <h3 className="font-semibold text-foreground text-sm">
+                {editingPlan
+                  ? `Chỉnh sửa gói "${editingPlan.name}"`
+                  : "Thêm gói Premium mới"}
+              </h3>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="flex h-7 w-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted dark:hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
+                className="flex h-7 w-7 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Modal Form */}
-            <form onSubmit={handleSubmit} className="p-4 space-y-4">
+            <form onSubmit={handleSubmit} className="p-5 space-y-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
-                  Tên gói <span className="text-destructive">*</span>
+                <label className="block text-xs font-semibold text-foreground mb-1.5">
+                  Tên gói <span className="text-error">*</span>
                 </label>
-                <input
+                <Input
                   type="text"
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                  }
                   placeholder="Ví dụ: Premium Tháng, Premium Năm..."
-                  className="w-full px-3 py-2 border border-input bg-background text-foreground rounded-lg focus:ring-1 focus:ring-accent focus:border-accent text-sm transition-colors"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
-                    Giá (VNĐ) <span className="text-destructive">*</span>
+                  <label className="block text-xs font-semibold text-foreground mb-1.5">
+                    Giá (VNĐ) <span className="text-error">*</span>
                   </label>
-                  <input
+                  <Input
                     type="text"
                     value={formData.price}
                     onChange={(e) =>
-                      setFormData({ ...formData, price: formatPriceInput(e.target.value) })
+                      setFormData({
+                        ...formData,
+                        price: formatPriceInput(e.target.value),
+                      })
                     }
                     placeholder="499.000"
-                    className="w-full px-3 py-2 border border-input bg-background text-foreground rounded-lg focus:ring-1 focus:ring-accent focus:border-accent text-sm transition-colors"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
-                    Số ngày sử dụng <span className="text-destructive">*</span>
+                  <label className="block text-xs font-semibold text-foreground mb-1.5">
+                    Số ngày sử dụng <span className="text-error">*</span>
                   </label>
-                  <input
+                  <Input
                     type="number"
                     value={formData.durationDays}
                     onChange={(e) =>
                       setFormData({ ...formData, durationDays: e.target.value })
                     }
                     placeholder="30"
-                    className="w-full px-3 py-2 border border-input bg-background text-foreground rounded-lg focus:ring-1 focus:ring-accent focus:border-accent text-sm transition-colors"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                <label className="block text-xs font-semibold text-foreground mb-1.5">
                   Mô tả ngắn
                 </label>
-                <input
+                <Input
                   type="text"
                   value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Ví dụ: Phù hợp để trải nghiệm full khóa học..."
-                  className="w-full px-3 py-2 border border-input bg-background text-foreground rounded-lg focus:ring-1 focus:ring-accent focus:border-accent text-sm transition-colors"
+                  onChange={(e) =>
+                    setFormData({ ...formData, description: e.target.value })
+                  }
+                  placeholder="Ví dụ: Phù hợp để trải nghiệm toàn bộ khóa học..."
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                <label className="block text-xs font-semibold text-foreground mb-1.5">
                   Quyền lợi gói{" "}
-                  <span className="text-muted-foreground/60 font-normal">
-                    (Mỗi quyền lợi cách nhau bằng dấu |)
+                  <span className="text-muted-foreground font-normal">
+                    (phân cách bằng dấu |)
                   </span>
                 </label>
                 <textarea
                   value={formData.features}
-                  onChange={(e) => setFormData({ ...formData, features: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, features: e.target.value })
+                  }
                   placeholder="Xem tất cả khóa học|Đọc tất cả bài viết|Tài liệu Premium (Ebooks)..."
-                  className="w-full px-3 py-2 border border-input bg-background text-foreground rounded-lg focus:ring-1 focus:ring-accent focus:border-accent text-sm resize-none transition-colors"
+                  className="w-full px-3 py-2 border border-border bg-background text-foreground rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 text-sm resize-y transition-colors"
                   rows={4}
                 />
               </div>
 
               {/* Action Footer */}
-              <div className="flex gap-3 pt-3 border-t border-border">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-border">
                 <Button
                   type="button"
                   variant="outline"
-                  size="default"
+                  size="sm"
                   onClick={() => setShowModal(false)}
-                  className="flex-1 rounded-full cursor-pointer"
                 >
                   Hủy
                 </Button>
-                <Button
-                  type="submit"
-                  variant="accent"
-                  size="default"
-                  disabled={isSubmitting}
-                  className="flex-1 font-semibold rounded-full cursor-pointer"
-                >
+                <Button type="submit" size="sm" disabled={isSubmitting}>
                   {isSubmitting
                     ? "Đang lưu..."
                     : editingPlan
-                    ? "Cập nhật gói"
-                    : "Tạo gói mới"}
+                      ? "Cập nhật gói"
+                      : "Tạo gói mới"}
                 </Button>
               </div>
             </form>

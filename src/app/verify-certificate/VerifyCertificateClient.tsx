@@ -18,12 +18,12 @@ import {
   Lock,
   QrCode,
   FileCheck2,
-  SlidersHorizontal,
   X,
 } from "lucide-react";
 import { certificateApi } from "@/services/certificate.service";
 import { CertificateDetailResponse } from "@/types/certificate";
 import { Button } from "@/components/ui/button";
+import { CountUp } from "@/components/ui/count-up";
 import toast from "react-hot-toast";
 
 const SAMPLE_CODES = ["JB-SEC-2026-892", "CERT-2026-SPRING88", "JB-DEV-2026-102"];
@@ -159,7 +159,7 @@ export default function VerifyCertificateClient() {
   };
 
   return (
-    <div className="min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8 space-y-6 max-w-6xl mx-auto animate-in fade-in duration-300">
+    <main className="min-h-screen bg-background pb-16">
       <style dangerouslySetInnerHTML={{
         __html: `
         @media print {
@@ -176,152 +176,194 @@ export default function VerifyCertificateClient() {
         }
       `}} />
 
-      <div className="space-y-2 text-left no-print-area">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent border border-accent/20">
-          <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Hệ Thống Tra Cứu &amp; Bảo Chứng Chứng Chỉ Official</span>
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-          Xác Thực Chứng Chỉ JavaBuilder
-        </h1>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-3xl">
-          Nhập mã tra cứu bảo chứng để kiểm tra tính hợp lệ và thông tin bằng cấp được phát hành chính thức bởi JavaBuilder Authority.
-        </p>
-      </div>
+      {/* System Hero Banner */}
+      <section className="relative overflow-hidden border-b border-border bg-surface no-print-area">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#d0d7de_1px,transparent_1px)] dark:bg-[radial-gradient(#30363d_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,#000_20%,transparent_100%)] opacity-55"
+        />
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs no-print-area">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border px-5 py-3.5">
-          <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/10">
-              <SlidersHorizontal className="h-3.5 w-3.5 text-accent" />
-            </div>
-            <h3 className="text-sm font-semibold text-foreground">
-              Tra Cứu Mã Bảo Chứng
-            </h3>
-          </div>
+        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+            {/* Left: Heading & Verification Search */}
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                Hệ Thống Xác Thực Chứng Chỉ
+              </p>
 
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
-            <span className="text-muted-foreground text-xs font-medium">Mã mẫu:</span>
-            {SAMPLE_CODES.map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => handleSampleClick(code)}
-                className="px-2 py-0.5 rounded-md border border-border bg-muted/60 hover:bg-muted font-mono text-[11px] font-semibold text-accent transition-colors cursor-pointer"
+              <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+                Xác Thực Chứng Chỉ{" "}
+                <span className="text-primary">JavaBuilder</span>
+              </h1>
+
+              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                Nhập mã tra cứu bảo chứng để kiểm tra tính hợp lệ và thông tin chứng chỉ được phát hành chính thức bởi JavaBuilder Authority.
+              </p>
+
+              <form
+                onSubmit={handleSearch}
+                className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-xl"
               >
-                {code}
-              </button>
-            ))}
-          </div>
-        </div>
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <input
+                    type="text"
+                    value={inputCode}
+                    onChange={(e) => setInputCode(e.target.value)}
+                    placeholder="Nhập mã chứng chỉ (VD: JB-SEC-2026-892)..."
+                    className="h-10 w-full rounded-xl border border-border bg-background pl-10 pr-9 text-sm text-foreground placeholder:text-muted-foreground shadow-2xs focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all"
+                  />
+                  {inputCode && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInputCode("");
+                        setCert(null);
+                        setError("");
+                        setHasSearched(false);
+                      }}
+                      aria-label="Xóa mã tra cứu"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
 
-        <div className="p-4 sm:p-5">
-          <form onSubmit={handleSearch} className="flex flex-col sm:flex-row items-center gap-3">
-            <div className="relative flex-1 w-full">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/70 pointer-events-none" />
-              <input
-                type="text"
-                value={inputCode}
-                onChange={(e) => setInputCode(e.target.value)}
-                placeholder="Nhập mã chứng chỉ (VD: JB-SEC-2026-892 hoặc CERT-2026-XXXXXXXXXX)..."
-                className="h-10 w-full rounded-xl border border-input bg-background pl-10 pr-9 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none transition-colors shadow-xs"
-              />
-              {inputCode && (
-                <button
-                  type="button"
-                  onClick={() => { setInputCode(""); setCert(null); setError(""); setHasSearched(false); }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                <Button
+                  type="submit"
+                  size="md"
+                  className="h-10 px-5 shrink-0"
+                  disabled={isLoading}
                 >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Đang tra cứu...</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShieldCheck className="h-4 w-4" />
+                      <span>Tra cứu</span>
+                    </>
+                  )}
+                </Button>
+              </form>
+
+              <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs">
+                <span className="text-muted-foreground font-medium mr-0.5">Mã mẫu:</span>
+                {SAMPLE_CODES.map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => handleSampleClick(code)}
+                    className="rounded-md border border-border bg-background px-2 py-0.5 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary cursor-pointer"
+                  >
+                    {code}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <Button
-              type="submit"
-              variant="accent"
-              size="sm"
-              className="h-10 px-6 font-semibold gap-2 cursor-pointer shrink-0 w-full sm:w-auto"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Đang tra cứu...</span>
-                </>
-              ) : (
-                <>
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Tra Cứu Bằng</span>
-                </>
-              )}
-            </Button>
-          </form>
-        </div>
-      </div>
+            {/* Right: Metrics Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-border bg-background/80 backdrop-blur-xs p-5 shadow-2xs">
+                <div className="grid grid-cols-3 divide-x divide-border text-center">
+                  <div className="px-2">
+                    <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                      <CountUp value={100} suffix="%" />
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
+                      Chính thức
+                    </div>
+                  </div>
 
-      {error && !isLoading && (
-        <div className="rounded-2xl border border-border bg-card p-8 sm:p-12 text-center shadow-xs no-print-area max-w-xl mx-auto my-6">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent/10 text-accent">
-            <Search className="h-7 w-7" />
+                  <div className="px-2">
+                    <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                      QR
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
+                      Quét tức thì
+                    </div>
+                  </div>
+
+                  <div className="px-2">
+                    <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                      24/7
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
+                      Đối soát mở
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-
-          <h3 className="mt-4 text-lg font-bold text-foreground">
-            Không Tìm Thấy Chứng Chỉ
-          </h3>
-
-          <p className="mt-1.5 text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-md mx-auto">
-            Hệ thống không tìm thấy chứng chỉ chính thức nào khớp với mã{" "}
-            {inputCode ? (
-              <code className="font-mono text-accent font-bold px-1.5 py-0.5 rounded bg-accent/10 border border-accent/20">
-                {inputCode}
-              </code>
-            ) : (
-              "đã nhập"
-            )}
-            . Vui lòng kiểm tra lại mã tra cứu.
-          </p>
         </div>
-      )}
+      </section>
 
-      {!hasSearched && !isLoading && (
-        <div className="space-y-6 no-print-area">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-card border border-border rounded-2xl p-5 space-y-2 shadow-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                <Lock className="h-5 w-5" />
+      {/* Main Content */}
+      <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8 space-y-6">
+        {error && !isLoading && (
+          <div className="mx-auto max-w-xl rounded-2xl border border-border bg-surface p-8 sm:p-12 text-center no-print-area">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-muted/50 text-muted-foreground">
+              <Search className="h-5 w-5" />
+            </div>
+
+            <h3 className="mt-4 text-base font-bold text-foreground">
+              Không Tìm Thấy Chứng Chỉ
+            </h3>
+
+            <p className="mx-auto mt-1.5 max-w-md text-xs sm:text-sm leading-relaxed text-muted-foreground">
+              Hệ thống không tìm thấy chứng chỉ chính thức nào khớp với mã{" "}
+              {inputCode ? (
+                <code className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold text-foreground">
+                  {inputCode}
+                </code>
+              ) : (
+                "đã nhập"
+              )}
+              . Vui lòng kiểm tra lại mã tra cứu.
+            </p>
+          </div>
+        )}
+
+        {!hasSearched && !isLoading && (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 no-print-area">
+            <div className="rounded-2xl border border-border bg-surface p-5 space-y-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-primary">
+                <Lock className="h-4 w-4" />
               </div>
               <h3 className="text-sm font-bold text-foreground">Bảo Chứng Định Danh</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 Mỗi chứng chỉ được cấp duy nhất một mã tra cứu định danh để chống giả mạo bằng cấp.
               </p>
             </div>
 
-            <div className="bg-card border border-border rounded-2xl p-5 space-y-2 shadow-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600">
-                <QrCode className="h-5 w-5" />
+            <div className="rounded-2xl border border-border bg-surface p-5 space-y-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-primary">
+                <QrCode className="h-4 w-4" />
               </div>
               <h3 className="text-sm font-bold text-foreground">Quét Mã QR Tức Thì</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 Quét mã QR trực tiếp trên bằng cấp để xem bản chính thức được xác nhận từ máy chủ.
               </p>
             </div>
 
-            <div className="bg-card border border-border rounded-2xl p-5 space-y-2 shadow-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600">
-                <FileCheck2 className="h-5 w-5" />
+            <div className="rounded-2xl border border-border bg-surface p-5 space-y-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-primary">
+                <FileCheck2 className="h-4 w-4" />
               </div>
               <h3 className="text-sm font-bold text-foreground">Chia Sẻ Nhà Tuyển Dụng</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 Nhúng liên kết xác thực vào Hồ sơ xin việc, LinkedIn giúp nhà tuyển dụng dễ dàng đối soát.
               </p>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {cert && !isLoading && (
-        <div className="space-y-4">
+        {cert && !isLoading && (
+          <div className="mx-auto max-w-5xl space-y-4">
           <div className="no-print-area">
             {cert.status === "ISSUED" ? (
               <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-medium">
@@ -356,7 +398,7 @@ export default function VerifyCertificateClient() {
             )}
           </div>
 
-          <div className="print-certificate-box bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-10 md:p-12 shadow-xl relative overflow-hidden text-center space-y-6 sm:space-y-8 select-none">
+          <div className="print-certificate-box bg-white dark:bg-surface border border-slate-200/80 dark:border-border rounded-2xl p-6 sm:p-10 md:p-12 shadow-xl relative overflow-hidden text-center space-y-6 sm:space-y-8 select-none">
             <div className="absolute inset-0 bg-radial from-amber-500/5 via-transparent to-transparent opacity-80 pointer-events-none" />
 
             <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 w-3.5 h-3.5 sm:w-5 sm:h-5 border-t-2 border-l-2 border-amber-500/35 rounded-tl-md pointer-events-none" />
@@ -364,7 +406,7 @@ export default function VerifyCertificateClient() {
             <div className="absolute bottom-2.5 left-2.5 sm:bottom-3.5 sm:left-3.5 w-3.5 h-3.5 sm:w-5 sm:h-5 border-b-2 border-l-2 border-amber-500/35 rounded-bl-md pointer-events-none" />
             <div className="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-3.5 w-3.5 h-3.5 sm:w-5 sm:h-5 border-b-2 border-r-2 border-amber-500/35 rounded-br-md pointer-events-none" />
 
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-4 relative z-10">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-border/80 pb-4 relative z-10">
               <div className="flex items-center gap-2.5 sm:gap-3">
                 <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0">
                   <Image
@@ -424,7 +466,7 @@ export default function VerifyCertificateClient() {
               </div>
             </div>
 
-            <div className="pt-6 sm:pt-8 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-1 sm:grid-cols-3 gap-6 items-center relative z-10">
+            <div className="pt-6 sm:pt-8 border-t border-slate-100 dark:border-border/80 grid grid-cols-1 sm:grid-cols-3 gap-6 items-center relative z-10">
               <div className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-2 pl-1 sm:pl-2">
                 <div className="flex justify-center sm:justify-start gap-6">
                   <div>
@@ -541,17 +583,17 @@ export default function VerifyCertificateClient() {
 
             <Button
               type="button"
-              variant="accent"
               size="sm"
               onClick={handlePrint}
-              className="gap-1.5 cursor-pointer font-medium h-9"
+              className="gap-1.5 h-9"
             >
               <Download className="w-3.5 h-3.5" />
               <span>In / Tải PDF</span>
             </Button>
           </div>
         </div>
-      )}
-    </div>
+        )}
+      </div>
+    </main>
   );
 }

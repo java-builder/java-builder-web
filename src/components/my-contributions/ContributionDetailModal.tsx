@@ -66,7 +66,7 @@ export default function ContributionDetailModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-gray-200 px-6 py-4 dark:border-slate-700">
+        <div className="flex items-start justify-between gap-3 border-b border-gray-200 px-6 py-4 dark:border-border">
           <div className="min-w-0">
             <h3 className="text-base font-semibold text-gray-900 dark:text-white">
               {labels.title}
@@ -79,7 +79,7 @@ export default function ContributionDetailModal({
             type="button"
             onClick={onClose}
             aria-label={labels.close}
-            className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-slate-700 dark:hover:text-gray-200"
+            className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-muted dark:hover:text-gray-200"
           >
             <X className="h-4 w-4" />
           </button>
@@ -118,7 +118,7 @@ export default function ContributionDetailModal({
                 <BookOpen className="h-3 w-3" />
                 {labels.questionSet}
               </label>
-              <div className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 dark:border-slate-700 dark:bg-slate-900/40 dark:text-white">
+              <div className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 dark:border-border dark:bg-surface/40 dark:text-white">
                 {contribution.questionSetTitle}
               </div>
             </div>
@@ -130,7 +130,7 @@ export default function ContributionDetailModal({
               <FileText className="h-3 w-3" />
               {labels.question}
             </label>
-            <div className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm leading-relaxed text-gray-900 dark:border-slate-700 dark:bg-slate-900/40 dark:text-white">
+            <div className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm leading-relaxed text-gray-900 dark:border-border dark:bg-surface/40 dark:text-white">
               {contribution.question}
             </div>
           </div>
@@ -167,7 +167,7 @@ export default function ContributionDetailModal({
           )}
 
           {reviewedByText && (
-            <p className="border-t border-gray-200 pt-4 text-xs text-gray-500 dark:border-slate-700 dark:text-gray-400">
+            <p className="border-t border-gray-200 pt-4 text-xs text-gray-500 dark:border-border dark:text-gray-400">
               {reviewedByText}
             </p>
           )}

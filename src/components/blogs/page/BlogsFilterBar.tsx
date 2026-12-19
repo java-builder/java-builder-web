@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { Search, SlidersHorizontal, X, Tag } from "lucide-react";
+import { Search, X, Tag } from "lucide-react";
 import { CategoryDetailResponse } from "@/types/category";
 import { FilterSelect } from "@/components/ui/select";
 
@@ -27,7 +27,6 @@ export default function BlogsFilterBar({
   onCategoryChange,
   categories,
   totalElements,
-  filterLabel,
   searchPlaceholder,
   totalLabel,
   allLabel,
@@ -51,79 +50,74 @@ export default function BlogsFilterBar({
   }, [categories, allLabel]);
 
   return (
-    <div className="relative z-20 rounded-2xl border border-border bg-surface shadow-xs">
-      {/* Top Header */}
-      <div className="flex items-center justify-between border-b border-border px-5 py-3.5 rounded-t-2xl">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-soft border border-primary/15 text-primary">
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-          </div>
-          <h3 className="text-sm font-bold text-foreground">
-            {filterLabel}
-          </h3>
-        </div>
+    <div className="relative z-20 flex flex-col gap-3 pb-4 border-b border-border sm:flex-row sm:items-center sm:justify-between">
+      {/* Left: Search + Category */}
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center flex-1">
+        <form
+          className="w-full sm:max-w-sm"
+          onSubmit={(e) => {
+            e.preventDefault();
+            onSearchSubmit();
+          }}
+        >
+          <label className="relative block">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="text"
+              value={searchText}
+              onChange={(e) => onSearchTextChange(e.target.value)}
+              placeholder={searchPlaceholder}
+              className="block h-10 w-full rounded-xl border border-border bg-surface pl-9 pr-8 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all"
+            />
+            {searchText && (
+              <button
+                type="button"
+                onClick={() => onSearchTextChange("")}
+                aria-label="Xóa tìm kiếm"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-muted-foreground hover:text-foreground cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </label>
+        </form>
 
-        <div className="flex items-center gap-2">
-          <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-primary-soft border border-primary/15 px-2.5 py-0.5 text-xs font-semibold text-primary">
-            <span className="tabular-nums">
-              {totalElements.toLocaleString("vi-VN")}
-            </span>
-            <span>{totalLabel}</span>
-          </span>
-          {hasFilter && (
-            <button
-              type="button"
-              onClick={handleClear}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-muted-foreground hover:text-primary hover:bg-primary-soft transition-colors cursor-pointer"
-              title="Clear"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
+        <div className="w-full sm:w-56 shrink-0">
+          <FilterSelect
+            value={categorySlug === "ALL" ? "" : categorySlug}
+            onChange={(val) => onCategoryChange(val ? String(val) : "ALL")}
+            options={categoryOptions}
+            placeholder={allLabel || "Tất cả danh mục"}
+            icon={<Tag className="h-3.5 w-3.5 text-muted-foreground shrink-0" />}
+            searchable={true}
+            searchPlaceholder="Tìm kiếm danh mục..."
+            clearable={categorySlug !== "ALL"}
+            size="md"
+            triggerClassName="h-10 rounded-xl border-border bg-surface"
+            align="left"
+          />
         </div>
       </div>
 
-      {/* Filter Row: Search Input + Category Dropdown with Search */}
-      <div className="p-4 sm:p-5">
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-          {/* Search Bar */}
-          <div className="sm:col-span-7 lg:col-span-8">
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                onSearchSubmit();
-              }}
-            >
-              <label className="relative block">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  type="search"
-                  value={searchText}
-                  onChange={(e) => onSearchTextChange(e.target.value)}
-                  placeholder={searchPlaceholder}
-                  className="block w-full rounded-xl border border-border bg-background py-2.5 pl-10 pr-4 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all shadow-2xs"
-                />
-              </label>
-            </form>
-          </div>
+      {/* Right: Count + Reset */}
+      <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 text-xs text-muted-foreground">
+        <span className="tabular-nums font-medium">
+          <strong className="font-semibold text-foreground">
+            {totalElements.toLocaleString("vi-VN")}
+          </strong>{" "}
+          {totalLabel}
+        </span>
 
-          {/* Category Dropdown with Live Search Input inside */}
-          <div className="sm:col-span-5 lg:col-span-4">
-            <FilterSelect
-              value={categorySlug === "ALL" ? "" : categorySlug}
-              onChange={(val) => onCategoryChange(val ? String(val) : "ALL")}
-              options={categoryOptions}
-              placeholder={allLabel || "Tất cả danh mục"}
-              icon={<Tag className="h-4 w-4 text-primary shrink-0" />}
-              searchable={true}
-              searchPlaceholder="Tìm kiếm danh mục..."
-              clearable={categorySlug !== "ALL"}
-              size="md"
-              triggerClassName="h-10.5 rounded-xl border-border bg-background"
-              align="right"
-            />
-          </div>
-        </div>
+        {hasFilter && (
+          <button
+            type="button"
+            onClick={handleClear}
+            className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            <X className="h-3.5 w-3.5" />
+            <span>Đặt lại</span>
+          </button>
+        )}
       </div>
     </div>
   );

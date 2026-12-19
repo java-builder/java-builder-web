@@ -76,7 +76,7 @@ function ResetPasswordContent() {
   // Check if code exists
   if (!secretCode) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-900 flex items-center justify-center px-3 sm:px-4 transition-colors duration-300">
+      <div className="min-h-screen bg-gray-50 dark:bg-surface flex items-center justify-center px-3 sm:px-4 transition-colors duration-300">
         <div className="w-full max-w-md">
           <div className="bg-card text-card-foreground rounded-2xl border border-border shadow-xs p-5 sm:p-8 text-center transition-colors duration-300">
             <div className="w-16 h-16 bg-red-100 dark:bg-red-950/40 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -113,7 +113,7 @@ function ResetPasswordContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-900 flex items-center justify-center px-3 sm:px-4 transition-colors duration-300">
+    <div className="min-h-screen bg-gray-50 dark:bg-surface flex items-center justify-center px-3 sm:px-4 transition-colors duration-300">
       <div className="w-full max-w-md">
         <div className="bg-card text-card-foreground rounded-2xl border border-border shadow-xs p-5 sm:p-8 transition-colors duration-300">
           {/* Header */}
@@ -193,7 +193,7 @@ function ResetPasswordContent() {
                   autoComplete="new-password"
                   disabled={isLoading}
                   placeholder={t("auth.newPasswordPlaceholder")}
-                  className="flex h-11 w-full rounded-full border border-slate-200 dark:border-slate-800 bg-transparent px-3 sm:px-4 py-2 pr-10 text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-950 dark:focus:ring-slate-300 focus:border-slate-950 dark:focus:border-slate-300 dark:focus:ring-accent-on-dark text-foreground transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex h-11 w-full rounded-full border border-slate-200 dark:border-border bg-transparent px-3 sm:px-4 py-2 pr-10 text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-950 dark:focus:ring-slate-300 focus:border-slate-950 dark:focus:border-slate-300 dark:focus:ring-accent-on-dark text-foreground transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   {...register("newPassword", {
                     required: t("auth.passwordRequired"),
                     minLength: {
@@ -224,7 +224,7 @@ function ResetPasswordContent() {
                   {errors.newPassword.message}
                 </p>
               )}
-              <div className="mt-2 bg-gray-50 dark:bg-slate-900/50 rounded-lg p-3 border border-border transition-colors duration-300">
+              <div className="mt-2 bg-gray-50 dark:bg-surface/50 rounded-lg p-3 border border-border transition-colors duration-300">
                 <p className="text-xs font-semibold text-gray-900 dark:text-white mb-1.5">{t("auth.passwordRequirementsTitle")}</p>
                 <ul className="space-y-1.5 text-xs">
                   <li className="flex items-center gap-1.5">
@@ -260,7 +260,7 @@ function ResetPasswordContent() {
                   autoComplete="new-password"
                   disabled={isLoading}
                   placeholder={t("auth.confirmPasswordPlaceholder")}
-                  className="flex h-11 w-full rounded-full border border-slate-200 dark:border-slate-800 bg-transparent px-3 sm:px-4 py-2 pr-10 text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-950 dark:focus:ring-slate-300 focus:border-slate-950 dark:focus:border-slate-300 dark:focus:ring-accent-on-dark text-foreground transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex h-11 w-full rounded-full border border-slate-200 dark:border-border bg-transparent px-3 sm:px-4 py-2 pr-10 text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-950 dark:focus:ring-slate-300 focus:border-slate-950 dark:focus:border-slate-300 dark:focus:ring-accent-on-dark text-foreground transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   {...register("confirmPassword", {
                     required: t("auth.confirmPasswordRequired"),
                     validate: (value) =>
@@ -319,7 +319,7 @@ function ResetPasswordContent() {
 export default function ResetPasswordPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-900 flex items-center justify-center transition-colors duration-300">
+      <div className="min-h-screen bg-gray-50 dark:bg-surface flex items-center justify-center transition-colors duration-300">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-accent dark:border-accent-on-dark border-t-transparent"></div>
       </div>
     }>

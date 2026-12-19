@@ -197,7 +197,7 @@ export function useIpAccessRules() {
       case "managed_challenge":
         return "bg-purple-100 text-purple-800 dark:bg-purple-950/40 dark:text-purple-400 border border-purple-200 dark:border-purple-900/50";
       default:
-        return "bg-gray-100 text-gray-800 dark:bg-slate-800 dark:text-slate-400 border border-slate-200 dark:border-slate-700/50";
+        return "bg-gray-100 text-gray-800 dark:bg-muted dark:text-slate-400 border border-slate-200 dark:border-border/50";
     }
   };
 

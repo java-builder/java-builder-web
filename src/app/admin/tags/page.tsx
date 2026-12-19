@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { tagService } from "@/services/tag.service";
 import { TagDetailResponse } from "@/types/tag";
 import { useConfirm } from "@/hooks/useConfirm";
+import { Tag, Filter } from "lucide-react";
+import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
 import {
   CreateTagModal,
   TagsHeader,
@@ -77,6 +79,25 @@ export default function TagsPage() {
         onCreate={() => setIsCreateOpen(true)}
         onRefresh={() => fetchTags(searchQuery)}
         isLoading={isLoading}
+      />
+
+      <AdminStatsGrid
+        columns={2}
+        isLoading={isLoading && tags.length === 0}
+        items={[
+          {
+            label: "Tổng thẻ (Tags)",
+            value: tags.length,
+            icon: Tag,
+            accent: "primary",
+          },
+          {
+            label: "Trạng thái tìm kiếm",
+            value: searchQuery.trim() ? `Lọc: "${searchQuery.trim()}"` : "Tất cả thẻ",
+            icon: Filter,
+            accent: "neutral",
+          },
+        ]}
       />
 
       <TagsSearchBar

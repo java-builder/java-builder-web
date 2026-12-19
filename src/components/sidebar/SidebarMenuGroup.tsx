@@ -83,7 +83,7 @@ export default function SidebarMenuGroup({
           <button
             type="button"
             onClick={onToggle}
-            className="group w-full flex items-center justify-between px-2.5 py-1.5 text-[11px] font-extrabold tracking-wider text-slate-900 dark:text-slate-100 uppercase select-none rounded-xl hover:text-primary hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition-colors cursor-pointer"
+            className="group w-full flex items-center justify-between px-2.5 py-1.5 text-[11px] font-extrabold tracking-wider text-slate-900 dark:text-slate-100 uppercase select-none rounded-xl hover:text-primary hover:bg-slate-200/60 dark:hover:bg-muted/70 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-2 min-w-0">
               {group.icon && (
@@ -121,7 +121,7 @@ export default function SidebarMenuGroup({
                   } ${
                     item.highlight || active
                       ? "bg-primary-soft dark:bg-primary/15 text-primary font-semibold before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-1 before:h-5 before:rounded-r-full before:bg-primary"
-                      : "text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 font-medium"
+                      : "text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-muted/60 font-medium"
                   } ${isCollapsed && (item.highlight || active) ? "before:hidden" : ""}`}
                   title={isCollapsed ? displayedLabel : undefined}
                 >
@@ -154,7 +154,7 @@ export default function SidebarMenuGroup({
                     </>
                   )}
                   {isCollapsed && (
-                    <div className="absolute left-full ml-6 px-3 py-2 bg-slate-900 dark:bg-slate-800 text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap z-50 shadow-lg flex items-center gap-2">
+                    <div className="absolute left-full ml-6 px-3 py-2 bg-slate-900 dark:bg-muted text-white text-xs rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap z-50 shadow-lg flex items-center gap-2">
                       <span>{displayedLabel}</span>
                       {item.tag && (
                         <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold rounded bg-slate-800 text-slate-300 border border-slate-700 uppercase">

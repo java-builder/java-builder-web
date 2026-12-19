@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { UserSession } from "@/types/session";
+import { UserSession, UserSessionStatistics } from "@/types/session";
 import { userSessionApi } from "@/services/user-session.service";
 import { PageResponse } from "@/types/api";
 import toast from "react-hot-toast";
+import { Activity, CheckCircle2, ShieldOff, TrendingUp } from "lucide-react";
+import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
+import { formatPercent } from "@/utils/formatters";
 import { SessionsHeader } from "@/components/admin/sessions/SessionsHeader";
 import { SessionsSearchBar } from "@/components/admin/sessions/SessionsSearchBar";
 import { SessionsTable } from "@/components/admin/sessions/SessionsTable";
@@ -20,6 +23,7 @@ import { useI18n } from "@/contexts/I18nContext";
 export default function AdminSessionsPage() {
   const { t } = useI18n();
   const [sessions, setSessions] = useState<UserSession[]>([]);
+  const [sessionStats, setSessionStats] = useState<UserSessionStatistics | null>(null);
   const [pagination, setPagination] = useState<PageResponse<UserSession> | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize] = useState(20);
@@ -63,17 +67,23 @@ export default function AdminSessionsPage() {
   const fetchSessions = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await userSessionApi.getUserSessions({
-        page: currentPage,
-        size: pageSize,
-        filters: filters.trim() || undefined,
-      });
+      const [response, statsRes] = await Promise.all([
+        userSessionApi.getUserSessions({
+          page: currentPage,
+          size: pageSize,
+          filters: filters.trim() || undefined,
+        }),
+        userSessionApi.getStatistics().catch(() => null),
+      ]);
       if (response && response.data) {
         setSessions(response.data.data || []);
         setPagination(response.data);
       } else {
         setSessions([]);
         setPagination(null);
+      }
+      if (statsRes?.data) {
+        setSessionStats(statsRes.data);
       }
     } catch {
       toast.error("Không thể tải danh sách phiên đăng nhập");
@@ -153,6 +163,44 @@ export default function AdminSessionsPage() {
         totalCount={pagination?.totalElements ?? 0}
         onRefresh={fetchSessions}
         isLoading={isLoading}
+      />
+
+      <AdminStatsGrid
+        isLoading={isLoading && !sessionStats}
+        items={[
+          {
+            label: t("admin.sessionsAnalytics.totalSessions"),
+            value: sessionStats?.totalSessions ?? pagination?.totalElements ?? 0,
+            subtext: "Toàn bộ phiên ghi nhận",
+            icon: Activity,
+            accent: "neutral",
+          },
+          {
+            label: t("admin.sessionsAnalytics.activeSessions"),
+            value: sessionStats?.activeSessions ?? 0,
+            subtext: "Đang còn hiệu lực",
+            icon: CheckCircle2,
+            accent: "emerald",
+          },
+          {
+            label: t("admin.sessionsAnalytics.revokedSessions"),
+            value: sessionStats?.revokedSessions ?? 0,
+            subtext: "Đã đăng xuất / thu hồi",
+            icon: ShieldOff,
+            accent: "rose",
+          },
+          {
+            label: "Tỷ lệ hoạt động",
+            value: `${formatPercent(
+              sessionStats && sessionStats.totalSessions > 0
+                ? (sessionStats.activeSessions / sessionStats.totalSessions) * 100
+                : 0
+            )}%`,
+            subtext: "Phiên đang hoạt động / tổng",
+            icon: TrendingUp,
+            accent: "primary",
+          },
+        ]}
       />
 
       <SessionsSearchBar

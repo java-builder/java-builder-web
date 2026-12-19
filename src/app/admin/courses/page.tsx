@@ -216,51 +216,56 @@ export default function CoursesPage() {
   return (
     <div className="space-y-4 p-4 sm:space-y-6 sm:p-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-surface border border-border p-6 rounded-2xl shadow-xs">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             {t("admin.courses.pageTitle")}
           </h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-muted-foreground">
             {t("admin.courses.pageSubtitle")}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
             variant="outline"
-            onClick={() => setIsImportModalOpen(true)}
-            className="gap-2 font-medium cursor-pointer rounded-full border border-border"
+            size="sm"
+            onClick={() => refetch()}
+            disabled={isLoading}
+            className="h-9 gap-1.5"
           >
-            <Upload className="w-4 h-4" />
+            <RotateCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
+            {t("admin.questionContributions.refreshBtn")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setIsImportModalOpen(true)}
+            className="h-9 gap-1.5"
+          >
+            <Upload className="w-3.5 h-3.5" />
             {t("admin.courses.importJsonBtn")}
           </Button>
           <Button
             type="button"
             variant="outline"
+            size="sm"
             onClick={handleExportCourses}
             loading={isExporting}
-            className="gap-2 font-medium cursor-pointer rounded-full border border-border"
+            className="h-9 gap-1.5"
           >
-            {!isExporting && <Download className="w-4 h-4" />}
+            {!isExporting && <Download className="w-3.5 h-3.5" />}
             {t("admin.courses.exportJsonBtn")}
           </Button>
           <Button
-            variant="accent"
+            type="button"
+            size="sm"
             onClick={() => setIsCreateModalOpen(true)}
-            className="gap-2 font-medium cursor-pointer rounded-full bg-primary hover:bg-primary-hover text-white shadow-xs"
+            className="h-9 gap-1.5"
           >
-            <Plus className="w-4.5 h-4.5" />
+            <Plus className="w-3.5 h-3.5" />
             {t("admin.courses.createCourseBtn")}
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => refetch()}
-            disabled={isLoading}
-            className="gap-2 text-muted-foreground hover:text-foreground font-medium cursor-pointer rounded-full border border-border"
-          >
-            <RotateCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
-            {t("admin.questionContributions.refreshBtn")}
           </Button>
         </div>
       </div>

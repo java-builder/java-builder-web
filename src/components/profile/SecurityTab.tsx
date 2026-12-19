@@ -155,15 +155,15 @@ export default function SecurityTab({
       >
         <div className="space-y-4">
           {/* 2FA Card */}
-          <div className="rounded-2xl border border-[#E8E8E8] dark:border-border bg-[#F8F8F8]/60 dark:bg-muted/15 p-5">
+          <div className="rounded-xl border border-border bg-background/60 p-4 sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3.5 min-w-0">
-                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#FF5A1F]/10 text-[#FF5A1F]">
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <ShieldCheck className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="text-sm font-bold text-[#171717] dark:text-foreground">
+                    <h4 className="text-sm font-semibold text-foreground">
                       {t("profilePage.securityTab.twoFactor")}
                     </h4>
                     {!isInitialLoading && twoFactorEnabled && (
@@ -185,7 +185,7 @@ export default function SecurityTab({
 
               <div className="flex flex-shrink-0 items-center gap-3 self-end sm:self-center">
                 {isInitialLoading ? (
-                  <div className="h-6 w-11 animate-pulse rounded-full bg-[#E8E8E8] dark:bg-muted" />
+                  <div className="h-6 w-11 animate-pulse rounded-full bg-muted" />
                 ) : (
                   <>
                     <button
@@ -194,14 +194,14 @@ export default function SecurityTab({
                       disabled={isLoading}
                       role="switch"
                       aria-checked={twoFactorEnabled}
-                      className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer items-center rounded-full transition focus:outline-none focus:ring-2 focus:ring-[#FF5A1F]/25 disabled:opacity-50 ${
+                      className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer items-center rounded-full transition focus:outline-none focus:ring-2 focus:ring-primary/25 disabled:opacity-50 ${
                         twoFactorEnabled
-                          ? "bg-[#FF5A1F]"
-                          : "bg-gray-300 dark:bg-muted"
+                          ? "bg-primary"
+                          : "bg-gray-300 dark:bg-muted border border-border"
                       }`}
                     >
                       <span
-                        className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition ${
+                        className={`switch-thumb inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition ${
                           twoFactorEnabled ? "translate-x-6" : "translate-x-1"
                         }`}
                       />
@@ -209,7 +209,7 @@ export default function SecurityTab({
                     <span
                       className={`text-xs font-semibold ${
                         twoFactorEnabled
-                          ? "text-[#FF5A1F]"
+                          ? "text-primary"
                           : "text-muted-foreground"
                       }`}
                     >
@@ -224,14 +224,14 @@ export default function SecurityTab({
           </div>
 
           {/* Passkeys Card */}
-          <div className="rounded-2xl border border-[#E8E8E8] dark:border-border bg-[#F8F8F8]/60 dark:bg-muted/15 p-5">
+          <div className="rounded-xl border border-border bg-background/60 p-4 sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3.5 min-w-0">
-                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#FF5A1F]/10 text-[#FF5A1F]">
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <Key className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h4 className="text-sm font-bold text-[#171717] dark:text-foreground">
+                  <h4 className="text-sm font-semibold text-foreground">
                     {t("profilePage.securityTab.passkeys")}
                   </h4>
                   <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
@@ -245,7 +245,7 @@ export default function SecurityTab({
                   type="button"
                   onClick={handleRegisterPasskey}
                   disabled={isPasskeyLoading}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5A1F] hover:bg-[#e04b16] active:scale-95 px-4 py-2 text-xs font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50 shadow-xs"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary hover:bg-primary/90 active:scale-[0.98] px-3.5 py-2 text-xs font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                 >
                   {isPasskeyLoading ? (
                     <>
@@ -279,14 +279,14 @@ export default function SecurityTab({
           )}
 
           {!isInitialLoading && !twoFactorEnabled && (
-            <div className="rounded-2xl border border-[#E8E8E8] dark:border-border bg-white dark:bg-surface p-5">
+            <div className="rounded-xl border border-border bg-background/60 p-4 sm:p-5">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-start gap-3.5">
                   <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
                     <Info className="h-5 w-5" />
                   </span>
                   <div className="space-y-1">
-                    <h5 className="text-sm font-bold text-[#171717] dark:text-foreground">
+                    <h5 className="text-sm font-semibold text-foreground">
                       {t("profilePage.securityTab.twoFactorGuide")}
                     </h5>
                     <p className="text-xs text-muted-foreground leading-relaxed max-w-xl">
@@ -300,7 +300,7 @@ export default function SecurityTab({
                     href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 px-3.5 py-2 bg-[#F8F8F8] hover:bg-[#E8E8E8]/60 dark:bg-muted/30 dark:hover:bg-muted text-[#171717] dark:text-foreground rounded-xl border border-[#E8E8E8] dark:border-border text-xs font-semibold transition"
+                    className="inline-flex items-center gap-2.5 px-3.5 py-2 bg-surface hover:bg-muted text-foreground rounded-lg border border-border text-xs font-semibold transition"
                   >
                     <Image
                       src="/logos/google-play-store-logo.png"
@@ -316,7 +316,7 @@ export default function SecurityTab({
                     href="https://apps.apple.com/us/app/google-authenticator/id388497605"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 px-3.5 py-2 bg-[#F8F8F8] hover:bg-[#E8E8E8]/60 dark:bg-muted/30 dark:hover:bg-muted text-[#171717] dark:text-foreground rounded-xl border border-[#E8E8E8] dark:border-border text-xs font-semibold transition"
+                    className="inline-flex items-center gap-2.5 px-3.5 py-2 bg-surface hover:bg-muted text-foreground rounded-lg border border-border text-xs font-semibold transition"
                   >
                     <svg
                       width="18"

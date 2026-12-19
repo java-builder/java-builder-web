@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import Link from "next/link";
 import AuthRequiredModal from "@/components/ui/auth-required-modal";
 import { useAuth } from "@/contexts/AuthContext";
 import PostList from "@/components/posts/PostList";
@@ -9,6 +8,7 @@ import { categoryService } from "@/services/category.service";
 import { CategoryDetailResponse, CategoryType } from "@/types/category";
 import { FilterSelect } from "@/components/ui/select";
 import { useI18n } from "@/contexts/I18nContext";
+import { Button } from "@/components/ui/button";
 import {
   Search,
   Plus,
@@ -19,8 +19,6 @@ import {
   ChevronDown,
   Check,
   Tag,
-  Compass,
-  ArrowRight,
 } from "lucide-react";
 
 export default function QNAClient() {
@@ -83,75 +81,68 @@ export default function QNAClient() {
       {/* System Hero Banner */}
       <section className="relative overflow-hidden border-b border-border bg-surface">
         <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,90,31,0.08),transparent_60%)]"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#d0d7de_1px,transparent_1px)] dark:bg-[radial-gradient(#30363d_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,#000_20%,transparent_100%)] opacity-55"
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-          <div className="max-w-3xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary-soft text-primary border border-primary/20 shadow-2xs">
-              <svg className="w-2.5 h-2.5 fill-current shrink-0" viewBox="0 0 24 24">
-                <polygon points="6,3 20,12 6,21" />
-              </svg>
-              <span>{t("qnaPage.title")}</span>
-            </span>
+        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                {t("qnaPage.title")}
+              </p>
 
-            <h1 className="text-2xl font-black tracking-tight text-foreground sm:text-4xl md:text-5xl leading-tight">
-              Cộng đồng{" "}
-              <span className="text-primary">Hỏi Đáp Lập Trình</span>
-            </h1>
+              <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+                Cộng đồng{" "}
+                <span className="text-primary">Hỏi Đáp Lập Trình</span>
+              </h1>
 
-            <div className="space-y-2 text-sm sm:text-base leading-relaxed text-text-muted">
-              <p>
+              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
                 {t("qnaPage.subtitle")}. Đặt câu hỏi chi tiết kèm đoạn code hoặc log lỗi để nhận phân tích trực tiếp từ cộng đồng và đội ngũ kỹ thuật.
               </p>
-              <p>
-                Tập trung thảo luận chuyên sâu về tối ưu truy vấn, xử lý bug thực tế, thiết kế kiến trúc hệ thống, bảo mật API và kinh nghiệm triển khai dự án Java Backend.
-              </p>
-            </div>
 
-            <div className="pt-1 flex flex-wrap gap-2">
-              {[
-                "Java Core & OOP",
-                "Spring Boot & Security",
-                "JPA & Database",
-                "Microservices & Redis",
-                "Docker & Deployment",
-              ].map((topic) => (
-                <span
-                  key={topic}
-                  className="inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground"
+              <div className="pt-2">
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="md"
+                  onClick={() => {
+                    if (isLoading) return;
+                    if (isAuthenticated) {
+                      window.location.href = "/qna/new";
+                    } else {
+                      setShowAuthModal(true);
+                    }
+                  }}
                 >
-                  {topic}
-                </span>
-              ))}
+                  <Plus className="w-4 h-4 stroke-[2.5]" />
+                  <span>{t("qnaPage.askQuestion")}</span>
+                </Button>
+              </div>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  if (isLoading) return;
-                  if (isAuthenticated) {
-                    window.location.href = "/qna/new";
-                  } else {
-                    setShowAuthModal(true);
-                  }
-                }}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-hover px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md shadow-primary/25 transition active:scale-95 cursor-pointer whitespace-nowrap"
-              >
-                <Plus className="w-4 h-4 stroke-[2.5]" />
-                <span>{t("qnaPage.askQuestion")}</span>
-              </button>
-
-              <Link
-                href="#qna-list"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background hover:bg-muted px-5 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition active:scale-95 cursor-pointer whitespace-nowrap"
-              >
-                <Compass className="h-4 w-4 text-primary" />
-                <span>Khám phá thảo luận</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-border bg-background/80 backdrop-blur-xs p-5 shadow-2xs space-y-3">
+                <p className="text-xs font-semibold text-foreground">
+                  Chủ đề thảo luận trọng tâm
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    "Java Core & OOP",
+                    "Spring Boot & Security",
+                    "JPA & Database",
+                    "Microservices & Redis",
+                    "Docker & Deployment",
+                  ].map((topic) => (
+                    <span
+                      key={topic}
+                      className="inline-flex items-center rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                    >
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

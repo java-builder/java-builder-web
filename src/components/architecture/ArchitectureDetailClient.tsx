@@ -110,7 +110,7 @@ export const ArchitectureDetailClient: React.FC<ArchitectureDetailClientProps> =
                 return (
                   <div
                     key={idx}
-                    className="group relative flex flex-col justify-between p-3 rounded-xl bg-slate-50/70 dark:bg-[#161B22]/80 border border-slate-200/80 dark:border-slate-800 hover:border-[#FF5A1F]/50 hover:bg-white dark:hover:bg-[#1C222C] transition-all shadow-2xs"
+                    className="group relative flex flex-col justify-between p-3 rounded-xl bg-slate-50/70 dark:bg-[#161B22]/80 border border-slate-200/80 dark:border-border hover:border-[#FF5A1F]/50 hover:bg-white dark:hover:bg-[#1C222C] transition-all shadow-2xs"
                   >
                     <div>
                       {/* Step Header: Number Tag + Action Title + Flow Arrow */}

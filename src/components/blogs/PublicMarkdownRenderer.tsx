@@ -199,7 +199,7 @@ export default function PublicMarkdownRenderer({
                   e.stopPropagation();
                   copyToClipboard(codeString, codeId);
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors cursor-pointer select-none"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-muted transition-colors cursor-pointer select-none"
                 title="Copy code"
               >
                 {copiedCode === codeId ? (

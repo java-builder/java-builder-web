@@ -97,11 +97,11 @@ export default function TwoFactorModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md bg-black/50">
-      <div className="bg-white dark:bg-surface rounded-2xl shadow-2xl max-w-md w-full mx-4 border border-[#E8E8E8] dark:border-border animate-in fade-in-0 zoom-in-95 duration-200 overflow-hidden">
+      <div className="bg-surface rounded-2xl shadow-2xl max-w-md w-full mx-4 border border-border animate-in fade-in-0 zoom-in-95 duration-200 overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#E8E8E8] dark:border-border">
+        <div className="px-6 py-4 border-b border-border">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-semibold text-gray-900 dark:text-white">
+            <h3 className="text-base font-semibold text-foreground">
               {t("profilePage.twoFactorModal.modalTitle")}
             </h3>
             <button
@@ -141,13 +141,13 @@ export default function TwoFactorModal({
                   <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-1.5">
                     {t("profilePage.twoFactorModal.scanQr")}
                   </h4>
-                  <p className="text-xs text-gray-500 dark:text-slate-455 mb-4 max-w-sm mx-auto">
+                  <p className="text-xs text-muted-foreground mb-4 max-w-sm mx-auto">
                     {t("profilePage.twoFactorModal.scanQrDesc")}
                   </p>
 
                   {/* QR Code Container */}
-                  <div className="bg-slate-50 dark:bg-slate-950/40 border border-gray-100 dark:border-slate-800/80 p-4 rounded-xl inline-block shadow-inner">
-                    <div className="bg-white p-3 rounded-lg shadow-sm">
+                  <div className="bg-background border border-border p-4 rounded-xl inline-block shadow-inner">
+                    <div className="qr-white bg-white p-3 rounded-lg shadow-sm">
                       {!qrCodeError ? (
                         <Image
                           src={setupData.qrCodeData}
@@ -202,8 +202,8 @@ export default function TwoFactorModal({
                           <p className="text-[10px] font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wider text-center">
                             {t("profilePage.twoFactorModal.manualKey")}
                           </p>
-                          <div className="flex items-center space-x-1.5 bg-slate-50 dark:bg-slate-950/40 border border-gray-150 dark:border-slate-800 p-2 rounded-lg">
-                            <code className="flex-1 font-mono text-[11px] text-gray-700 dark:text-slate-200 select-all break-all font-semibold tracking-wider text-center">
+                          <div className="flex items-center space-x-1.5 bg-background border border-border p-2 rounded-lg">
+                            <code className="flex-1 font-mono text-[11px] text-foreground select-all break-all font-semibold tracking-wider text-center">
                               {setupData.secret}
                             </code>
                             <button
@@ -212,7 +212,7 @@ export default function TwoFactorModal({
                                 navigator.clipboard.writeText(setupData.secret!);
                                 toast.success(t("profilePage.twoFactorModal.copied"));
                               }}
-                              className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                              className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded hover:bg-gray-100 dark:hover:bg-muted transition-colors cursor-pointer"
                               title="Copy Key"
                             >
                               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -251,7 +251,7 @@ export default function TwoFactorModal({
                       }
                     }}
                     placeholder="000000"
-                    className="w-full px-4 py-3 text-center text-xl font-mono tracking-[0.2em] border border-[#E8E8E8] dark:border-border rounded-xl focus:outline-none focus:ring-1 focus:ring-[#FF5A1F]/30 focus:border-[#FF5A1F] transition-all duration-200 bg-gray-50 dark:bg-background text-[#171717] dark:text-white placeholder-gray-400 dark:placeholder-gray-600 shadow-xs"
+                    className="w-full px-4 py-3 text-center text-xl font-mono tracking-[0.2em] border border-border rounded-xl focus:outline-none focus:ring-1 focus:ring-primary/30 focus:border-primary transition-all duration-200 bg-background text-foreground placeholder:text-muted-foreground shadow-xs"
                     maxLength={6}
                     autoFocus
                   />
@@ -263,17 +263,17 @@ export default function TwoFactorModal({
                   </div>
                 )}
 
-                <div className="flex items-center justify-end space-x-2 pt-2 border-t border-[#E8E8E8] dark:border-border">
+                <div className="flex items-center justify-end space-x-2 pt-2 border-t border-border">
                   <button
                     onClick={handleClose}
-                    className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 bg-white hover:bg-gray-50 dark:bg-surface dark:hover:bg-[#222938] border border-[#E8E8E8] dark:border-border rounded-full transition-colors cursor-pointer shadow-xs active:scale-95"
+                    className="px-4 py-2 text-sm font-medium text-foreground bg-surface hover:bg-muted border border-border rounded-lg transition-colors cursor-pointer shadow-xs active:scale-95"
                   >
                     {t("profilePage.securityTab.cancelBtn")}
                   </button>
                   <button
                     onClick={handleVerify}
                     disabled={isLoading || verificationCode.length !== 6}
-                    className="px-4 py-2 text-sm font-medium text-white bg-[#FF5A1F] hover:bg-[#e04b16] rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md shadow-[#FF5A1F]/25 active:scale-95 cursor-pointer"
+                    className="px-4 py-2 text-sm font-medium text-white bg-primary hover:bg-primary/90 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed active:scale-95 cursor-pointer"
                   >
                     {isLoading ? t("profilePage.twoFactorModal.verifying") : t("profilePage.twoFactorModal.verifyBtn")}
                   </button>

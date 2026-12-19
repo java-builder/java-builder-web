@@ -149,7 +149,7 @@ export default function FavoritesPage() {
       default:
         return {
           label: level,
-          className: "bg-gray-50 dark:bg-slate-800 text-gray-700 dark:text-gray-300 border border-gray-100 dark:border-slate-700",
+          className: "bg-gray-50 dark:bg-muted text-gray-700 dark:text-gray-300 border border-gray-100 dark:border-border",
         };
     }
   };
@@ -189,7 +189,7 @@ export default function FavoritesPage() {
         </div>
 
         {/* Tabs */}
-        <div className="border-b border-gray-200 dark:border-slate-700">
+        <div className="border-b border-gray-200 dark:border-border">
           <nav className="flex gap-8">
             <button
               onClick={() => handleTabChange(FavoriteTargetType.COURSE)}
@@ -226,14 +226,14 @@ export default function FavoritesPage() {
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 ">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl overflow-hidden p-6 space-y-4">
+              <div key={i} className="bg-white dark:bg-muted border border-gray-200 dark:border-border rounded-xl overflow-hidden p-6 space-y-4">
                 <div className="aspect-video bg-muted rounded-lg w-full" />
                 <div className="h-5 bg-muted rounded w-2/3" />
                 <div className="space-y-2">
                   <div className="h-4 bg-muted rounded w-full" />
                   <div className="h-4 bg-muted rounded w-5/6" />
                 </div>
-                <div className="flex justify-between items-center pt-4 border-t border-gray-200 dark:border-slate-700">
+                <div className="flex justify-between items-center pt-4 border-t border-gray-200 dark:border-border">
                   <div className="h-4 bg-muted rounded w-16" />
                   <div className="h-4 bg-muted rounded w-20" />
                 </div>
@@ -241,7 +241,7 @@ export default function FavoritesPage() {
             ))}
           </div>
         ) : favorites.length === 0 ? (
-          <div className="text-center py-20 bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700">
+          <div className="text-center py-20 bg-white dark:bg-muted rounded-xl border border-gray-200 dark:border-border">
             <svg className="w-16 h-16 mx-auto text-gray-300 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
@@ -266,7 +266,7 @@ export default function FavoritesPage() {
               {favorites.map((item) => (
                 <div key={item.id} className="bg-white dark:bg-surface rounded-2xl shadow-sm border border-[#E8E8E8] dark:border-border hover:shadow-lg hover:border-gray-300 dark:hover:border-slate-600 transition-all duration-300 overflow-hidden group flex flex-col h-full">
                   <Link href={getItemUrl(item)}>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-50 dark:bg-slate-900/50">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-50 dark:bg-surface/50">
                       {item.thumbnailUrl ? (
                         <Image
                           src={item.thumbnailUrl}
@@ -295,7 +295,7 @@ export default function FavoritesPage() {
                             e.preventDefault();
                             handleRemoveFavorite(item.targetId, item.targetType);
                           }}
-                          className="flex h-8 w-8 p-0 items-center justify-center bg-white/95 hover:bg-white text-rose-500 hover:text-rose-600 rounded-full shadow-md transition-colors dark:bg-slate-900/90 dark:text-rose-450 dark:hover:text-rose-400"
+                          className="flex h-8 w-8 p-0 items-center justify-center bg-white/95 hover:bg-white text-rose-500 hover:text-rose-600 rounded-full shadow-md transition-colors dark:bg-surface/90 dark:text-rose-450 dark:hover:text-rose-400"
                           title={t("favoritesPage.removedSuccess") || "Xóa khỏi yêu thích"}
                         >
                           <svg
@@ -334,7 +334,7 @@ export default function FavoritesPage() {
                     <p className="text-sm text-gray-600 dark:text-slate-300 mb-4 line-clamp-2 leading-relaxed flex-grow">
                       {item.targetDescription}
                     </p>
-                    <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-slate-700/60 mt-auto">
+                    <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-border/60 mt-auto">
                       {item.targetType === FavoriteTargetType.COURSE ? (
                         <>
                           <span className="text-base font-bold text-accent">

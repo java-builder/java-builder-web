@@ -53,7 +53,7 @@ export default function BlogContent({ blog }: BlogContentProps) {
       {/* Premium Content Blocker */}
       {blog.isPremium && blog.canAccess === false && (
         <div className="mt-8 relative">
-          <div className="relative text-center py-12 bg-gradient-to-b from-gray-50 to-white dark:from-slate-800/50 dark:to-slate-800 rounded-2xl border-2 border-dashed border-gray-300 dark:border-slate-600">
+          <div className="relative text-center py-12 bg-gradient-to-b from-gray-50 to-white dark:from-slate-800/50 dark:to-slate-800 rounded-2xl border-2 border-dashed border-gray-300 dark:border-border">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full mb-4 shadow-lg">
               <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -77,7 +77,7 @@ export default function BlogContent({ blog }: BlogContentProps) {
               </Link>
               <Link
                 href="/pricing"
-                className="inline-flex items-center px-6 py-3 bg-white dark:bg-slate-700 text-gray-700 dark:text-gray-300 font-medium rounded-full hover:bg-gray-50 dark:hover:bg-slate-600 transition-colors border border-gray-300 dark:border-slate-600"
+                className="inline-flex items-center px-6 py-3 bg-white dark:bg-slate-700 text-gray-700 dark:text-gray-300 font-medium rounded-full hover:bg-gray-50 dark:hover:bg-slate-600 transition-colors border border-gray-300 dark:border-border"
               >
                 Xem các gói
               </Link>

@@ -13,7 +13,8 @@ export default function AppearanceTab() {
 
   useEffect(() => {
     const saved = localStorage.getItem("accent-theme");
-    const savedAccentTheme = (!saved || saved === "purple" || saved === "blue") ? "orange" : saved;
+    const savedAccentTheme =
+      !saved || saved === "purple" || saved === "blue" ? "orange" : saved;
     document.documentElement.dataset.accentTheme = savedAccentTheme;
     setAccentTheme(savedAccentTheme);
     setMounted(true);
@@ -21,8 +22,8 @@ export default function AppearanceTab() {
 
   if (!mounted) {
     return (
-      <div className="bg-surface rounded-2xl shadow-xs border border-border p-12 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
+      <div className="rounded-xl border border-border bg-surface p-12 flex items-center justify-center">
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
       </div>
     );
   }
@@ -40,159 +41,161 @@ export default function AppearanceTab() {
       id: "light",
       name: t("themePage.lightName"),
       description: t("themePage.lightDesc"),
-      icon: <Sun className="w-8 h-8" />,
+      icon: <Sun className="w-4 h-4" />,
       preview: "bg-white border-gray-200",
     },
     {
       id: "dark",
       name: t("themePage.darkName"),
       description: t("themePage.darkDesc"),
-      icon: <Moon className="w-8 h-8" />,
-      preview: "bg-slate-800 border-slate-700",
+      icon: <Moon className="w-4 h-4" />,
+      preview: "bg-slate-900 border-slate-700",
     },
     {
       id: "system",
       name: t("themePage.systemName"),
       description: t("themePage.systemDesc"),
-      icon: <Monitor className="w-8 h-8" />,
-      preview: "bg-gradient-to-br from-white to-slate-800 border-gray-400",
+      icon: <Monitor className="w-4 h-4" />,
+      preview: "bg-gradient-to-r from-white via-white to-slate-900 border-gray-300",
     },
   ];
 
   const accentThemes = [
-    { id: "orange", name: "AWS Orange (Brand)", description: "Màu cam AWS Cloud Tech chuẩn JavaBuilder", preview: "from-orange-500 to-orange-600" },
-    { id: "blue", name: t("themePage.blueName"), description: t("themePage.blueDesc"), preview: "from-blue-600 to-blue-800" },
-    { id: "emerald", name: t("themePage.emeraldName"), description: t("themePage.emeraldDesc"), preview: "from-emerald-600 to-emerald-800" },
-    { id: "purple", name: t("themePage.purpleName"), description: t("themePage.purpleDesc"), preview: "from-purple-600 to-purple-800" },
-    { id: "rose", name: t("themePage.roseName"), description: t("themePage.roseDesc"), preview: "from-rose-600 to-rose-800" },
-    { id: "amber", name: t("themePage.amberName"), description: t("themePage.amberDesc"), preview: "from-amber-600 to-amber-800" },
-    { id: "cyan", name: t("themePage.cyanName"), description: t("themePage.cyanDesc"), preview: "from-cyan-500 to-cyan-700" },
-    { id: "teal", name: t("themePage.tealName"), description: t("themePage.tealDesc"), preview: "from-teal-500 to-teal-700" },
-    { id: "indigo", name: t("themePage.indigoName"), description: t("themePage.indigoDesc"), preview: "from-indigo-600 to-indigo-800" },
-    { id: "pink", name: t("themePage.pinkName"), description: t("themePage.pinkDesc"), preview: "from-pink-600 to-pink-800" },
-    { id: "slate", name: t("themePage.slateName"), description: t("themePage.slateDesc"), preview: "from-slate-600 to-slate-800" },
+    { id: "orange", name: "AWS Orange (Brand)", description: "Màu cam chuẩn JavaBuilder", swatch: "bg-orange-500" },
+    { id: "blue", name: t("themePage.blueName"), description: t("themePage.blueDesc"), swatch: "bg-blue-600" },
+    { id: "emerald", name: t("themePage.emeraldName"), description: t("themePage.emeraldDesc"), swatch: "bg-emerald-600" },
+    { id: "purple", name: t("themePage.purpleName"), description: t("themePage.purpleDesc"), swatch: "bg-purple-600" },
+    { id: "rose", name: t("themePage.roseName"), description: t("themePage.roseDesc"), swatch: "bg-rose-600" },
+    { id: "amber", name: t("themePage.amberName"), description: t("themePage.amberDesc"), swatch: "bg-amber-500" },
+    { id: "cyan", name: t("themePage.cyanName"), description: t("themePage.cyanDesc"), swatch: "bg-cyan-500" },
+    { id: "teal", name: t("themePage.tealName"), description: t("themePage.tealDesc"), swatch: "bg-teal-600" },
+    { id: "indigo", name: t("themePage.indigoName"), description: t("themePage.indigoDesc"), swatch: "bg-indigo-600" },
+    { id: "pink", name: t("themePage.pinkName"), description: t("themePage.pinkDesc"), swatch: "bg-pink-600" },
+    { id: "slate", name: t("themePage.slateName"), description: t("themePage.slateDesc"), swatch: "bg-slate-600" },
   ];
 
   return (
-    <div className="bg-surface rounded-2xl border border-border shadow-sm text-foreground">
+    <div className="rounded-xl border border-border bg-surface text-foreground">
       {/* Header */}
-      <div className="px-6 py-4 border-b border-border">
-        <h2 className="text-lg font-semibold text-foreground">
+      <div className="px-5 py-4 border-b border-border">
+        <h2 className="text-sm font-semibold text-foreground">
           {t("themePage.title")}
         </h2>
-        <p className="text-sm text-muted-foreground mt-1">
+        <p className="text-xs text-muted-foreground mt-0.5">
           {t("themePage.subtitle")}
         </p>
       </div>
 
-      <div className="p-6 space-y-8">
+      <div className="p-5 space-y-6">
         {/* Theme mode */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {themes.map((themeOption) => (
-            <button
-              key={themeOption.id}
-              onClick={() => setTheme(themeOption.id)}
-              className={`relative p-4 rounded-xl border transition-all duration-200 text-left group cursor-pointer ${
-                theme === themeOption.id
-                  ? "border-primary bg-primary-soft/50 dark:bg-orange-950/20 shadow-sm"
-                  : "border-border bg-surface hover:shadow-sm"
-              }`}
-            >
-              {theme === themeOption.id && (
-                <div className="absolute top-3 right-3">
-                  <div className="w-5 h-5 rounded-full bg-primary flex items-center justify-center">
-                    <Check className="w-3 h-3 text-white" strokeWidth={3} />
+          {themes.map((themeOption) => {
+            const isSelected = theme === themeOption.id;
+            return (
+              <button
+                key={themeOption.id}
+                type="button"
+                onClick={() => setTheme(themeOption.id)}
+                className={`relative p-4 rounded-xl border transition-colors text-left cursor-pointer ${
+                  isSelected
+                    ? "border-primary bg-primary-soft/40"
+                    : "border-border bg-background/60 hover:bg-muted/40"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={
+                        isSelected ? "text-primary" : "text-muted-foreground"
+                      }
+                    >
+                      {themeOption.icon}
+                    </span>
+                    <span className="text-sm font-semibold text-foreground">
+                      {themeOption.name}
+                    </span>
                   </div>
+                  {isSelected && (
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-primary text-white">
+                      <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                    </span>
+                  )}
                 </div>
-              )}
 
-              <div className="flex flex-col items-center text-center">
-                <div className={`mb-3 transition-colors ${
-                  theme === themeOption.id ? "text-primary" : "text-muted-foreground group-hover:text-primary"
-                }`}>
-                  {themeOption.icon}
-                </div>
-                <h3 className="text-base font-semibold text-foreground mb-1">
-                  {themeOption.name}
-                </h3>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-muted-foreground mb-3">
                   {themeOption.description}
                 </p>
-              </div>
 
-              <div className="mt-3 pt-3 border-t border-border">
-                <div className={`h-12 rounded-lg ${themeOption.preview} border border-border transition-all`} />
-              </div>
-            </button>
-          ))}
+                <div
+                  className={`h-10 rounded-lg border ${themeOption.preview}`}
+                />
+              </button>
+            );
+          })}
         </div>
 
         {/* Current Status (system) */}
         {theme === "system" && (
-          <div className="p-4 bg-primary-soft/50 dark:bg-orange-950/20 rounded-xl border border-primary/20">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary-soft text-primary flex items-center justify-center flex-shrink-0">
-                <Info className="w-5 h-5" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-foreground">
-                  {t("themePage.currentStatus").replace(
-                    "{theme}",
-                    currentTheme === "dark" ? t("themePage.darkName") : t("themePage.lightName")
-                  )}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {t("themePage.autoDesc")}
-                </p>
-              </div>
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-background/70 px-4 py-3 text-xs">
+            <Info className="h-4 w-4 shrink-0 text-primary" />
+            <div>
+              <span className="font-medium text-foreground">
+                {t("themePage.currentStatus").replace(
+                  "{theme}",
+                  currentTheme === "dark"
+                    ? t("themePage.darkName")
+                    : t("themePage.lightName")
+                )}
+              </span>
+              <span className="text-muted-foreground">
+                {" "}
+                — {t("themePage.autoDesc")}
+              </span>
             </div>
           </div>
         )}
 
         {/* Accent Color */}
-        <div>
-          <div className="mb-4">
-            <h3 className="text-base font-semibold text-foreground">
+        <div className="pt-2 border-t border-border">
+          <div className="mb-3.5">
+            <h3 className="text-sm font-semibold text-foreground">
               {t("themePage.accentTitle")}
             </h3>
-            <p className="text-sm text-muted-foreground mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               {t("themePage.accentSubtitle")}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {accentThemes.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setAccent(item.id)}
-                className={`relative overflow-hidden p-4 rounded-xl border transition-all duration-200 text-left group bg-card ${
-                  accentTheme === item.id
-                    ? "border-accent bg-accent/5 dark:bg-accent/10 shadow-sm"
-                    : "border-border hover:shadow-sm"
-                }`}
-              >
-                <div className={`absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gradient-to-br ${item.preview} opacity-10 transition-opacity duration-300 group-hover:opacity-20`} />
-                {accentTheme === item.id && (
-                  <div className="absolute top-3 right-3">
-                    <div className="w-5 h-5 rounded-full bg-accent flex items-center justify-center shadow-sm">
-                      <Check className="w-3 h-3 text-white" strokeWidth={3} />
-                    </div>
-                  </div>
-                )}
-
-                <div className="relative flex items-center gap-4">
-                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${item.preview} shadow-sm ring-1 ring-black/5 transition-transform duration-300 group-hover:scale-105 flex-shrink-0`} />
-                  <div className="min-w-0 pr-8">
-                    <h4 className="text-sm font-semibold text-foreground truncate">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {accentThemes.map((item) => {
+              const isSelected = accentTheme === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setAccent(item.id)}
+                  className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors cursor-pointer ${
+                    isSelected
+                      ? "border-primary bg-primary-soft/40"
+                      : "border-border bg-background/60 hover:bg-muted/40"
+                  }`}
+                >
+                  <span
+                    className={`h-7 w-7 shrink-0 rounded-lg ${item.swatch} flex items-center justify-center text-white`}
+                  >
+                    {isSelected && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h4 className="text-xs font-semibold text-foreground truncate">
                       {item.name}
                     </h4>
-                    <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
+                    <p className="text-[11px] text-muted-foreground truncate">
                       {item.description}
                     </p>
                   </div>
-                </div>
-              </button>
-            ))}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

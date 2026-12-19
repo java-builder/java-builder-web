@@ -97,12 +97,12 @@ export default function MyCourseCard({
         {/* Status pill */}
         <div className="absolute left-3 top-3">
           {course.completed ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 shadow-sm ring-1 ring-emerald-200 dark:bg-slate-900/90 dark:text-emerald-400 dark:ring-emerald-800/40">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 shadow-sm ring-1 ring-emerald-200 dark:bg-surface/90 dark:text-emerald-400 dark:ring-emerald-800/40">
               <CheckCircle2 className="h-3 w-3" />
               {statusCompletedLabel}
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#FF5A1F] shadow-sm ring-1 ring-[#FF5A1F]/20 dark:bg-slate-900/90">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#FF5A1F] shadow-sm ring-1 ring-[#FF5A1F]/20 dark:bg-surface/90">
               <PlayCircle className="h-3 w-3" />
               {statusLearningLabel}
             </span>

@@ -84,7 +84,7 @@ export function MarkdownViewer({
       return (
         <h1
           id={id}
-          className="group flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-slate-100 mt-6 mb-3 pb-2 border-b border-slate-200 dark:border-slate-800 scroll-mt-20"
+          className="group flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-slate-100 mt-6 mb-3 pb-2 border-b border-slate-200 dark:border-border scroll-mt-20"
           {...rest}
         >
           <span>{children}</span>
@@ -106,7 +106,7 @@ export function MarkdownViewer({
       return (
         <h2
           id={id}
-          className="group flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mt-8 mb-3.5 pb-2 border-b border-slate-200/80 dark:border-slate-800 scroll-mt-24 first:mt-0"
+          className="group flex items-center gap-2 text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mt-8 mb-3.5 pb-2 border-b border-slate-200/80 dark:border-border scroll-mt-24 first:mt-0"
           {...rest}
         >
           <span>{children}</span>
@@ -171,9 +171,9 @@ export function MarkdownViewer({
               : rawLanguage.toUpperCase();
 
         return (
-          <div className="relative my-4 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+          <div className="relative my-4 rounded-xl border border-slate-200 dark:border-border overflow-hidden shadow-xs">
             {/* Header bar - monochrome Vercel aesthetic, no traffic dots */}
-            <div className="flex items-center justify-between px-3.5 py-1.5 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between px-3.5 py-1.5 bg-slate-100 dark:bg-surface border-b border-slate-200 dark:border-border">
               <span className="text-[11px] font-mono font-medium tracking-wider text-slate-600 dark:text-slate-400 uppercase select-none">
                 {displayLanguage}
               </span>
@@ -184,7 +184,7 @@ export function MarkdownViewer({
                   e.stopPropagation();
                   copyToClipboard(codeString, codeId);
                 }}
-                className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 rounded-full px-2.5 py-0.5 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors cursor-pointer select-none"
+                className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 rounded-full px-2.5 py-0.5 hover:bg-slate-200/60 dark:hover:bg-muted transition-colors cursor-pointer select-none"
                 title="Copy code"
               >
                 {copiedCode === codeId ? (
@@ -276,7 +276,7 @@ export function MarkdownViewer({
         const alertStyles = {
           NOTE: {
             border: "border-l-2 border-slate-900 dark:border-slate-100",
-            bg: "bg-slate-50 dark:bg-slate-900/40",
+            bg: "bg-slate-50 dark:bg-surface/40",
             text: "text-slate-800 dark:text-slate-200",
             iconColor: "text-slate-900 dark:text-slate-100",
             icon: <Info className="w-4 h-4 shrink-0" />,
@@ -284,7 +284,7 @@ export function MarkdownViewer({
           },
           TIP: {
             border: "border-l-2 border-emerald-600 dark:border-emerald-400",
-            bg: "bg-slate-50 dark:bg-slate-900/40",
+            bg: "bg-slate-50 dark:bg-surface/40",
             text: "text-slate-800 dark:text-slate-200",
             iconColor: "text-emerald-600 dark:text-emerald-400",
             icon: <Lightbulb className="w-4 h-4 shrink-0" />,
@@ -292,7 +292,7 @@ export function MarkdownViewer({
           },
           IMPORTANT: {
             border: "border-l-2 border-slate-900 dark:border-slate-100",
-            bg: "bg-slate-50 dark:bg-slate-900/40",
+            bg: "bg-slate-50 dark:bg-surface/40",
             text: "text-slate-800 dark:text-slate-200",
             iconColor: "text-slate-900 dark:text-slate-100",
             icon: <AlertCircle className="w-4 h-4 shrink-0" />,
@@ -300,7 +300,7 @@ export function MarkdownViewer({
           },
           WARNING: {
             border: "border-l-2 border-amber-600 dark:border-amber-400",
-            bg: "bg-slate-50 dark:bg-slate-900/40",
+            bg: "bg-slate-50 dark:bg-surface/40",
             text: "text-slate-800 dark:text-slate-200",
             iconColor: "text-amber-600 dark:text-amber-400",
             icon: <AlertTriangle className="w-4 h-4 shrink-0" />,
@@ -308,7 +308,7 @@ export function MarkdownViewer({
           },
           CAUTION: {
             border: "border-l-2 border-red-600 dark:border-red-400",
-            bg: "bg-slate-50 dark:bg-slate-900/40",
+            bg: "bg-slate-50 dark:bg-surface/40",
             text: "text-slate-800 dark:text-slate-200",
             iconColor: "text-red-600 dark:text-red-400",
             icon: <AlertOctagon className="w-4 h-4 shrink-0" />,
@@ -316,7 +316,7 @@ export function MarkdownViewer({
           },
         }[alertType as "NOTE" | "TIP" | "IMPORTANT" | "WARNING" | "CAUTION"] || {
           border: "border-l-2 border-slate-900 dark:border-slate-100",
-          bg: "bg-slate-50 dark:bg-slate-900/40",
+          bg: "bg-slate-50 dark:bg-surface/40",
           text: "text-slate-800 dark:text-slate-200",
           iconColor: "text-slate-900 dark:text-slate-100",
           icon: <Info className="w-4 h-4 shrink-0" />,
@@ -326,7 +326,7 @@ export function MarkdownViewer({
         return (
           <div
             className={cn(
-              "my-4 flex gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800",
+              "my-4 flex gap-3 p-4 rounded-xl border border-slate-200 dark:border-border",
               alertStyles.border,
               alertStyles.bg,
               alertStyles.text
@@ -349,7 +349,7 @@ export function MarkdownViewer({
 
       return (
         <blockquote
-          className="border-l-2 border-slate-300 dark:border-slate-700 pl-4 italic my-4 text-slate-600 dark:text-slate-400"
+          className="border-l-2 border-slate-300 dark:border-border pl-4 italic my-4 text-slate-600 dark:text-slate-400"
           {...rest}
         >
           {children}
@@ -396,7 +396,7 @@ export function MarkdownViewer({
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { node: _node, children, ...rest } = props;
       return (
-        <div className="my-4 w-full overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs">
+        <div className="my-4 w-full overflow-x-auto border border-slate-200 dark:border-border rounded-xl shadow-xs">
           <table className="w-full border-collapse text-sm text-left" {...rest}>
             {children}
           </table>
@@ -408,7 +408,7 @@ export function MarkdownViewer({
       const { node: _node, children, ...rest } = props;
       return (
         <thead
-          className="bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 font-semibold"
+          className="bg-slate-50 dark:bg-surface/80 border-b border-slate-200 dark:border-border text-slate-800 dark:text-slate-200 font-semibold"
           {...rest}
         >
           {children}
@@ -429,7 +429,7 @@ export function MarkdownViewer({
       const { node: _node, children, ...rest } = props;
       return (
         <td
-          className="px-4 py-2.5 border-b border-slate-100 dark:border-slate-800/60 last:border-0 text-slate-700 dark:text-slate-300 text-sm"
+          className="px-4 py-2.5 border-b border-slate-100 dark:border-border/60 last:border-0 text-slate-700 dark:text-slate-300 text-sm"
           {...rest}
         >
           {children}

@@ -131,21 +131,22 @@ export default function EditUserModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm bg-black/40 dark:bg-black/60">
       {/* Modal Box */}
-      <div className="relative w-full max-w-xl bg-surface border border-border rounded-2xl shadow-2xl overflow-hidden animate-in fade-in-0 zoom-in-95 duration-300">
+      <div className="relative w-full max-w-xl bg-surface border border-border rounded-xl shadow-2xl overflow-hidden animate-in fade-in-0 zoom-in-95 duration-300">
 
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
           <div>
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white">
+            <h2 className="text-lg font-bold tracking-tight text-foreground">
               Chỉnh sửa người dùng
             </h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               Cập nhật thông tin, quyền hạn và trạng thái người dùng
             </p>
           </div>
           <button
+            type="button"
             onClick={handleClose}
-            className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+            className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -154,10 +155,10 @@ export default function EditUserModal({
         <form onSubmit={handleSubmit}>
           <div className="px-5 py-4 space-y-4 max-h-[calc(100dvh-180px)] overflow-y-auto">
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-gray-500 dark:text-gray-400">
+              <label className="text-xs font-semibold text-muted-foreground">
                 Ảnh đại diện
               </label>
-              <div className="flex items-center space-x-4 p-3 rounded-xl border border-gray-100 bg-gray-50/50 dark:border-slate-800 dark:bg-slate-900/40">
+              <div className="flex items-center space-x-4 p-3 rounded-xl border border-border bg-muted/30">
                 <div className="relative h-14 w-14 flex-shrink-0">
                   {user?.avatar ? (
                     <Image
@@ -165,20 +166,20 @@ export default function EditUserModal({
                       alt={user.username}
                       fill
                       sizes="56px"
-                      className="rounded-full object-cover border border-gray-200 dark:border-slate-700"
+                      className="rounded-full object-cover border border-border"
                       unoptimized
                     />
                   ) : (
-                    <div className="h-14 w-14 rounded-full bg-gradient-to-r from-accent to-accent-600 flex items-center justify-center">
-                      <span className="text-lg font-bold text-white uppercase">
+                    <div className="h-14 w-14 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
+                      <span className="text-lg font-bold text-primary uppercase">
                         {user?.username?.charAt(0) || "U"}
                       </span>
                     </div>
                   )}
                 </div>
                 <div className="space-y-0.5">
-                  <p className="text-xs font-medium text-gray-950 dark:text-white">Ảnh đại diện người dùng</p>
-                  <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                  <p className="text-xs font-medium text-foreground">Ảnh đại diện người dùng</p>
+                  <p className="text-[11px] text-muted-foreground">
                     Ảnh đại diện do người dùng quản lý và không thể chỉnh sửa từ admin.
                   </p>
                 </div>
@@ -187,32 +188,32 @@ export default function EditUserModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                <label className="text-xs font-semibold text-muted-foreground">
                   Tên người dùng
                 </label>
                 <input
                   type="text"
                   value={formData.username || ""}
                   disabled
-                  className="flex h-10 w-full rounded-lg border border-gray-200 bg-gray-50/50 dark:border-slate-800 dark:bg-slate-900/30 px-3 py-2 text-sm text-gray-500 dark:text-slate-400 cursor-not-allowed"
+                  className="flex h-10 w-full rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground cursor-not-allowed"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                <label className="text-xs font-semibold text-muted-foreground">
                   Email
                 </label>
                 <input
                   type="email"
                   value={formData.email || ""}
                   disabled
-                  className="flex h-10 w-full rounded-lg border border-gray-200 bg-gray-50/50 dark:border-slate-800 dark:bg-slate-900/30 px-3 py-2 text-sm text-gray-500 dark:text-slate-400 cursor-not-allowed"
+                  className="flex h-10 w-full rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground cursor-not-allowed"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-gray-500 dark:text-gray-400">
+              <label className="text-xs font-semibold text-muted-foreground">
                 Trường đại học
               </label>
               <input
@@ -220,16 +221,16 @@ export default function EditUserModal({
                 value={formData.university || ""}
                 disabled
                 placeholder="Chưa cập nhật thông tin trường đại học"
-                className="flex h-10 w-full rounded-lg border border-gray-200 bg-gray-50/50 dark:border-slate-800 dark:bg-slate-900/30 px-3 py-2 text-sm text-gray-500 dark:text-slate-400 cursor-not-allowed"
+                className="flex h-10 w-full rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground cursor-not-allowed"
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-gray-700 dark:text-slate-350 flex items-center justify-between">
+              <label className="text-xs font-semibold text-foreground flex items-center justify-between">
                 <span>Quyền hạn tài khoản <span className="text-rose-500">*</span></span>
-                <span className="text-[10px] font-normal text-gray-400 normal-case dark:text-slate-500">(Chọn ít nhất 1 quyền)</span>
+                <span className="text-[10px] font-normal text-muted-foreground normal-case">(Chọn ít nhất 1 quyền)</span>
               </label>
-              <div className="divide-y divide-gray-150 dark:divide-slate-800 rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+              <div className="divide-y divide-border rounded-xl border border-border bg-background overflow-hidden shadow-xs">
                 {availableRoles.length > 0 ? (
                   availableRoles.map((roleName) => {
                     const isSelected = selectedRoles.includes(roleName);
@@ -263,28 +264,28 @@ export default function EditUserModal({
                             setSelectedRoles([...selectedRoles, roleName]);
                           }
                         }}
-                        className="flex items-center justify-between py-2.5 px-3.5 hover:bg-gray-50/50 dark:hover:bg-slate-800/20 cursor-pointer select-none transition-colors"
+                        className="flex items-center justify-between py-2.5 px-3.5 hover:bg-muted/40 cursor-pointer select-none transition-colors"
                       >
                         <div className="space-y-0.5 pr-4">
-                          <span className="text-xs font-bold text-gray-900 dark:text-white">
+                          <span className="text-xs font-bold text-foreground">
                             {meta.label}
                           </span>
-                          <p className="text-[11px] text-gray-400 dark:text-slate-455 leading-normal">
+                          <p className="text-[11px] text-muted-foreground leading-normal">
                             {meta.desc}
                           </p>
                         </div>
 
-                        <div className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${isSelected ? "bg-accent" : "bg-gray-200 dark:bg-muted"
+                        <div className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${isSelected ? "bg-primary" : "bg-muted"
                           }`}>
-                          <span className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${isSelected ? "translate-x-4" : "translate-x-0"
+                          <span className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-background shadow ring-0 transition duration-200 ease-in-out ${isSelected ? "translate-x-4" : "translate-x-0"
                             }`} />
                         </div>
                       </div>
                     );
                   })
                 ) : (
-                  <div className="flex items-center justify-center p-6 gap-2 text-xs text-gray-400">
-                    <Loader2 className="h-4 w-4 animate-spin text-accent" />
+                  <div className="flex items-center justify-center p-6 gap-2 text-xs text-muted-foreground">
+                    <Loader2 className="h-4 w-4 animate-spin text-primary" />
                     Đang tải danh sách quyền...
                   </div>
                 )}
@@ -293,34 +294,34 @@ export default function EditUserModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-gray-700 dark:text-slate-300">
+                <label className="text-xs font-semibold text-foreground">
                   Trạng thái tài khoản <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
                   <button
                     type="button"
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                    className="flex h-10 w-full items-center justify-between rounded-lg border border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-900 text-gray-900 dark:text-white px-3 py-2 text-sm shadow-sm transition-all focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800/30"
+                    className="flex h-10 w-full items-center justify-between rounded-lg border border-border bg-background text-foreground px-3 py-2 text-sm shadow-xs transition-all focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary cursor-pointer hover:bg-muted/40"
                   >
                     <span>
                       {formData.userStatus === UserStatus.ACTIVE ? "Hoạt động" : "Không hoạt động"}
                     </span>
-                    <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${isDropdownOpen ? "rotate-180" : ""}`} />
                   </button>
 
                   {isDropdownOpen && (
                     <>
                       <div className="fixed inset-0 z-10" onClick={() => setIsDropdownOpen(false)} />
-                      <div className="absolute left-0 right-0 mt-1.5 z-20 rounded-lg border border-gray-150 bg-white dark:border-slate-800 dark:bg-slate-900 py-1 shadow-lg ring-1 ring-black/5 animate-in fade-in-0 slide-in-from-top-1 duration-150">
+                      <div className="absolute left-0 right-0 mt-1.5 z-20 rounded-lg border border-border bg-surface py-1 shadow-lg animate-in fade-in-0 slide-in-from-top-1 duration-150">
                         <button
                           type="button"
                           onClick={() => {
                             handleInputChange("userStatus", UserStatus.ACTIVE);
                             setIsDropdownOpen(false);
                           }}
-                          className={`flex w-full items-center px-3.5 py-2.5 text-sm text-left transition-colors ${formData.userStatus === UserStatus.ACTIVE
-                            ? "bg-accent/10 text-accent font-semibold dark:bg-accent/25"
-                            : "text-gray-700 dark:text-slate-350 hover:bg-gray-50 dark:hover:bg-slate-800/40"
+                          className={`flex w-full items-center px-3.5 py-2.5 text-sm text-left transition-colors cursor-pointer ${formData.userStatus === UserStatus.ACTIVE
+                            ? "bg-primary/10 text-primary font-semibold"
+                            : "text-foreground hover:bg-muted/50"
                             }`}
                         >
                           Hoạt động
@@ -331,9 +332,9 @@ export default function EditUserModal({
                             handleInputChange("userStatus", UserStatus.INACTIVE);
                             setIsDropdownOpen(false);
                           }}
-                          className={`flex w-full items-center px-3.5 py-2.5 text-sm text-left transition-colors ${formData.userStatus === UserStatus.INACTIVE
-                            ? "bg-accent/10 text-accent font-semibold dark:bg-accent/25"
-                            : "text-gray-700 dark:text-slate-350 hover:bg-gray-50 dark:hover:bg-slate-800/40"
+                          className={`flex w-full items-center px-3.5 py-2.5 text-sm text-left transition-colors cursor-pointer ${formData.userStatus === UserStatus.INACTIVE
+                            ? "bg-primary/10 text-primary font-semibold"
+                            : "text-foreground hover:bg-muted/50"
                             }`}
                         >
                           Không hoạt động
@@ -345,18 +346,18 @@ export default function EditUserModal({
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                <label className="text-xs font-semibold text-muted-foreground">
                   Xác thực 2 yếu tố (2FA)
                 </label>
-                <div className="flex items-center space-x-3 px-3 h-10 rounded-full border border-gray-200 bg-gray-50/50 dark:border-slate-800 dark:bg-slate-900/30 cursor-not-allowed select-none">
+                <div className="flex items-center space-x-3 px-3 h-10 rounded-lg border border-border bg-muted/40 cursor-not-allowed select-none">
                   <input
                     type="checkbox"
                     id="mftEnable"
                     disabled
                     checked={formData.mftEnable || false}
-                    className="h-4 w-4 rounded border-gray-300 text-accent focus:ring-accent dark:border-border dark:bg-background disabled:opacity-50 cursor-not-allowed"
+                    className="h-4 w-4 rounded border-border bg-background text-primary focus:ring-primary disabled:opacity-50 cursor-not-allowed"
                   />
-                  <label htmlFor="mftEnable" className="text-sm font-medium text-gray-500 dark:text-slate-400 cursor-not-allowed">
+                  <label htmlFor="mftEnable" className="text-sm font-medium text-muted-foreground cursor-not-allowed">
                     {formData.mftEnable ? "Đã kích hoạt" : "Chưa kích hoạt"}
                   </label>
                 </div>
@@ -364,27 +365,26 @@ export default function EditUserModal({
             </div>
 
             {error && (
-              <div className="p-3 bg-rose-50 border border-rose-100 rounded-xl dark:bg-rose-950/20 dark:border-rose-900/30 flex items-start gap-2 text-rose-600 dark:text-rose-400">
+              <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl flex items-start gap-2 text-rose-600 dark:text-rose-400">
                 <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
                 <p className="text-xs font-semibold">{error}</p>
               </div>
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-border bg-gray-50/50 dark:bg-surface">
+          <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-border bg-muted/20">
             <Button
               type="button"
               variant="outline"
+              size="sm"
               onClick={handleClose}
-              className="text-xs font-medium rounded-full cursor-pointer"
             >
               Hủy bỏ
             </Button>
             <Button
               type="submit"
-              variant="accent"
+              size="sm"
               disabled={isLoading}
-              className="text-xs font-semibold rounded-full cursor-pointer"
             >
               {isLoading ? (
                 <>

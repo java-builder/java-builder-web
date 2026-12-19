@@ -188,7 +188,7 @@ export default function PremiumUpgradeModal({
                 <button
                   onClick={onClose}
                   aria-label="Close modal"
-                  className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-700/50 rounded-lg transition-colors cursor-pointer"
+                  className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-muted/50 rounded-lg transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -200,7 +200,7 @@ export default function PremiumUpgradeModal({
               <button
                 onClick={onClose}
                 aria-label="Close modal"
-                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-muted transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               </button>
@@ -239,7 +239,7 @@ export default function PremiumUpgradeModal({
                   {[1, 2].map((i) => (
                     <div
                       key={i}
-                      className="h-64 bg-gray-100 dark:bg-slate-800 rounded-xl p-4 space-y-3"
+                      className="h-64 bg-gray-100 dark:bg-muted rounded-xl p-4 space-y-3"
                     />
                   ))}
                 </div>
@@ -266,7 +266,7 @@ export default function PremiumUpgradeModal({
                         Thanh toán 1 lần, học không giới hạn thời gian.
                       </p>
 
-                      <div className="my-2.5 pt-2 border-t border-gray-200/70 dark:border-slate-700/60 flex items-baseline">
+                      <div className="my-2.5 pt-2 border-t border-gray-200/70 dark:border-border/60 flex items-baseline">
                         <span className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white">
                           {challengePrice && challengePrice > 0
                             ? `${formatPrice(challengePrice)} đ`
@@ -304,7 +304,7 @@ export default function PremiumUpgradeModal({
                             onClose();
                           }
                         }}
-                        className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full font-semibold text-xs bg-surface text-foreground border border-slate-300 dark:border-slate-600 hover:bg-muted dark:hover:bg-slate-700 transition-all cursor-pointer shadow-2xs"
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full font-semibold text-xs bg-surface text-foreground border border-slate-300 dark:border-border hover:bg-muted dark:hover:bg-muted transition-all cursor-pointer shadow-2xs"
                       >
                         <span>Mua lẻ khóa học</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -470,7 +470,7 @@ export default function PremiumUpgradeModal({
                           </p>
 
                           {/* Price Display */}
-                          <div className="my-2.5 pt-2 border-t border-gray-200/70 dark:border-slate-700/60 flex items-baseline">
+                          <div className="my-2.5 pt-2 border-t border-gray-200/70 dark:border-border/60 flex items-baseline">
                             <span
                               className={`text-xl sm:text-2xl font-black ${
                                 isRecommended ? "text-accent" : "text-gray-900 dark:text-white"
@@ -522,7 +522,7 @@ export default function PremiumUpgradeModal({
                             className={`w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full font-bold text-xs transition-all cursor-pointer ${
                               isRecommended
                                 ? "bg-primary hover:bg-primary/90 text-white shadow-sm shadow-primary/20 hover:shadow-md"
-                                : "bg-surface text-foreground border border-slate-300 dark:border-slate-600 hover:bg-muted dark:hover:bg-slate-700 shadow-2xs"
+                                : "bg-surface text-foreground border border-slate-300 dark:border-border hover:bg-muted dark:hover:bg-muted shadow-2xs"
                             }`}
                           >
                             <span>

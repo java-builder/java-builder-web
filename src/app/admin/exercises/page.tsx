@@ -7,7 +7,6 @@ import {
   Plus,
   RotateCcw,
   Search,
-  SlidersHorizontal,
   Users,
 } from "lucide-react";
 import { useExercises } from "@/hooks/useExercises";
@@ -32,16 +31,16 @@ const TabButton = ({ label, icon, isActive, onClick }: TabButtonProps) => (
   <button
     type="button"
     onClick={onClick}
-    className={`relative inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold transition focus:outline-none ${
+    className={`relative inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold transition focus:outline-none cursor-pointer ${
       isActive
-        ? "text-accent"
+        ? "text-primary"
         : "text-muted-foreground hover:text-foreground"
     }`}
   >
     <span
       className={`flex h-6 w-6 items-center justify-center rounded-md transition ${
         isActive
-          ? "bg-accent/10 text-accent"
+          ? "bg-primary/10 text-primary"
           : "bg-muted text-muted-foreground"
       }`}
     >
@@ -49,7 +48,7 @@ const TabButton = ({ label, icon, isActive, onClick }: TabButtonProps) => (
     </span>
     {label}
     {isActive && (
-      <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-t-full bg-accent" />
+      <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-t-full bg-primary" />
     )}
   </button>
 );
@@ -201,17 +200,17 @@ export default function ExercisesPage() {
           />
           <Button
             onClick={() => router.push("/admin/exercises/create")}
-            variant="accent"
-            className="h-10 gap-2 shadow-sm cursor-pointer"
+            size="sm"
+            className="h-9 gap-1.5 rounded-xl text-xs shadow-sm cursor-pointer"
           >
-            <Plus className="h-5 w-5" />
+            <Plus className="h-4 w-4" />
             {t("admin.exercises.createExerciseBtn")}
           </Button>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-        <div className="flex items-center gap-1 border-b border-border bg-card px-4 pt-2">
+      <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+        <div className="flex items-center gap-1 border-b border-border bg-surface px-4 pt-2">
           <TabButton
             label={t("admin.exercises.tabExerciseList")}
             icon={<BookCopy className="h-3.5 w-3.5" />}
@@ -239,86 +238,66 @@ export default function ExercisesPage() {
             </>
           ) : (
             <>
-              <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-                <div className="flex items-center justify-between border-b border-border px-5 py-3">
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/10">
-                      <SlidersHorizontal className="h-3.5 w-3.5 text-accent" />
-                    </div>
-                    <h3 className="text-sm font-semibold text-foreground">Bộ lọc</h3>
-                  </div>
+              <div className="relative z-20 flex flex-col gap-2.5 lg:flex-row lg:items-center">
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+                  <input
+                    type="text"
+                    value={learnerFilters.exerciseTitle}
+                    onChange={(e) =>
+                      setLearnerFilters((prev) => ({
+                        ...prev,
+                        exerciseTitle: e.target.value,
+                      }))
+                    }
+                    onKeyDown={(e) => e.key === "Enter" && handleSearchSubmissions()}
+                    placeholder="Nhập tên bài tập..."
+                    className="h-9 w-full rounded-xl border border-border bg-surface pl-8.5 pr-3 text-xs text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+                  />
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:gap-4 lg:p-5">
-                  <div>
-                    <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Tiêu đề bài tập
-                    </label>
-                    <div className="relative">
-                      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
-                      <input
-                        type="text"
-                        value={learnerFilters.exerciseTitle}
-                        onChange={(e) =>
-                          setLearnerFilters((prev) => ({
-                            ...prev,
-                            exerciseTitle: e.target.value,
-                          }))
-                        }
-                        onKeyDown={(e) => e.key === "Enter" && handleSearchSubmissions()}
-                        placeholder="Nhập tên bài tập..."
-                        className="block w-full rounded-lg border border-border bg-background py-2 pl-8 pr-3 text-sm text-foreground placeholder-muted-foreground transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-                      />
-                    </div>
-                  </div>
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+                  <input
+                    type="text"
+                    value={learnerFilters.keyword}
+                    onChange={(e) =>
+                      setLearnerFilters((prev) => ({
+                        ...prev,
+                        keyword: e.target.value,
+                      }))
+                    }
+                    onKeyDown={(e) => e.key === "Enter" && handleSearchSubmissions()}
+                    placeholder="Nhập username hoặc email..."
+                    className="h-9 w-full rounded-xl border border-border bg-surface pl-8.5 pr-3 text-xs text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+                  />
+                </div>
 
-                  <div>
-                    <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Username hoặc email
-                    </label>
-                    <div className="relative">
-                      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
-                      <input
-                        type="text"
-                        value={learnerFilters.keyword}
-                        onChange={(e) =>
-                          setLearnerFilters((prev) => ({
-                            ...prev,
-                            keyword: e.target.value,
-                          }))
-                        }
-                        onKeyDown={(e) => e.key === "Enter" && handleSearchSubmissions()}
-                        placeholder="Nhập username hoặc email..."
-                        className="block w-full rounded-lg border border-border bg-background py-2 pl-8 pr-3 text-sm text-foreground placeholder-muted-foreground transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 sm:col-span-2 sm:justify-end">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={resetLearnerFilters}
-                      className="gap-1.5 h-9"
-                    >
-                      <RotateCcw className="h-4 w-4" />
-                      Đặt lại
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="accent"
-                      onClick={handleSearchSubmissions}
-                      className="gap-1.5 h-9"
-                    >
-                      <Search className="h-4 w-4" />
-                      Tìm kiếm
-                    </Button>
-                  </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={resetLearnerFilters}
+                    className="h-9 gap-1.5 rounded-xl border-border bg-surface text-xs cursor-pointer"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Đặt lại
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={handleSearchSubmissions}
+                    className="h-9 gap-1.5 rounded-xl text-xs cursor-pointer"
+                  >
+                    <Search className="h-3.5 w-3.5" />
+                    Tìm kiếm
+                  </Button>
                 </div>
               </div>
 
               {isLoadingSubmissions ? (
-                <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-sm  mt-4">
+                <div className="overflow-x-auto rounded-xl border border-border bg-surface shadow-sm mt-4">
                   <table className="w-full divide-y divide-border">
                     <thead className="bg-muted/40">
                       <tr>

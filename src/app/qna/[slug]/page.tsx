@@ -43,7 +43,7 @@ export default function PostDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+      <div className="min-h-screen bg-gray-50 dark:bg-surface">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-8">
           <div className="">
             <div className="h-8 bg-gray-200 dark:bg-slate-700 rounded w-1/3 mb-4"></div>
@@ -60,7 +60,7 @@ export default function PostDetailPage() {
 
   if (error || !post) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+      <div className="min-h-screen bg-gray-50 dark:bg-surface">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-16">
           <div className="text-center">
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Không tìm thấy bài viết</h1>
@@ -75,7 +75,7 @@ export default function PostDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+    <div className="min-h-screen bg-gray-50 dark:bg-surface">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-8 sm:py-12">
         <div className="max-w-4xl w-full mx-auto">
           {/* Post Header Section */}
@@ -86,7 +86,7 @@ export default function PostDetailPage() {
             </h1>
 
             {/* Author & Metadata Bar */}
-            <div className="flex items-center gap-3 border-y border-gray-200/80 dark:border-slate-700/80 py-3.5">
+            <div className="flex items-center gap-3 border-y border-gray-200/80 dark:border-border/80 py-3.5">
               {post.author?.avatarUrl ? (
                 <Image
                   src={post.author.avatarUrl}
@@ -148,7 +148,7 @@ export default function PostDetailPage() {
             <PublicMarkdownRenderer content={post.content} className="prose-sm sm:prose lg:prose-lg max-w-full break-words dark:prose-invert" />
           </div>
 
-          <div className="bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-6 mt-6">
+          <div className="bg-white dark:bg-muted rounded-lg border border-gray-200 dark:border-border p-6 mt-6">
             <CommentList
               comments={comments}
               onAddComment={async (c: string) => await addComment(c)}

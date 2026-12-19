@@ -2,7 +2,7 @@
 
 import { CategoryType } from "@/types/category";
 import { useI18n } from "@/contexts/I18nContext";
-import { SlidersHorizontal, BookOpen, FileText, Flame } from "lucide-react";
+import { BookOpen, FileText, Flame } from "lucide-react";
 
 interface CategoryTabsProps {
   activeTab: CategoryType;
@@ -28,52 +28,35 @@ export default function CategoryTabs({
   ];
 
   return (
-    <div className="relative z-20 rounded-2xl border border-border bg-surface p-4 shadow-sm">
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2 pr-2 border-r border-border hidden sm:flex">
-          <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-primary-soft">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-primary" />
-          </div>
-          <span className="text-sm font-semibold text-foreground whitespace-nowrap">
-            {t("admin.categories.colType")}
-          </span>
-        </div>
-
-        <div className="flex h-9 items-center gap-1 rounded-full border border-border bg-muted/40 p-1 shadow-xs">
-          {tabs.map((tab) => {
-            const isActive = activeTab === tab.id;
-            const Icon = tab.icon;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onChange(tab.id)}
-                className={`flex h-7 items-center gap-1.5 px-3 text-sm font-medium rounded-full transition-all duration-150 cursor-pointer ${
-                  isActive
-                    ? "bg-surface text-foreground shadow-xs ring-1 ring-primary/30 font-semibold"
-                    : "text-muted-foreground hover:text-foreground hover:bg-background/50"
-                }`}
-              >
-                <Icon
-                  className={`h-4 w-4 transition-colors ${
-                    isActive ? "text-primary" : "text-muted-foreground/70"
-                  }`}
-                />
-                <span className="whitespace-nowrap">{tab.label}</span>
-                <span
-                  className={`ml-1 rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
-                    isActive
-                      ? "bg-primary-soft text-primary"
-                      : "bg-muted text-muted-foreground"
-                  }`}
-                >
-                  {tab.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+    <div className="flex flex-wrap items-center gap-1.5">
+      {tabs.map((tab) => {
+        const isActive = activeTab === tab.id;
+        const Icon = tab.icon;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => onChange(tab.id)}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
+              isActive
+                ? "border-primary bg-primary text-white shadow-2xs"
+                : "border-border bg-surface text-muted-foreground hover:bg-muted hover:text-foreground"
+            }`}
+          >
+            <Icon className="h-3.5 w-3.5" />
+            <span className="whitespace-nowrap">{tab.label}</span>
+            <span
+              className={`ml-0.5 rounded-md px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                isActive
+                  ? "bg-white/20 text-white"
+                  : "bg-muted text-muted-foreground"
+              }`}
+            >
+              {tab.count}
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }

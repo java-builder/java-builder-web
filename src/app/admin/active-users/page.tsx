@@ -4,12 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import toast from "react-hot-toast";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import {
-  Search,
-  RotateCw,
-  Users
-} from "lucide-react";
+import { RefreshButton } from "@/components/ui/refresh-button";
+import { Search, Users } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { activeUserService } from "@/services/active-user.service";
 
@@ -74,21 +70,29 @@ export default function ActiveUsersPage() {
   return (
     <div className="space-y-5 p-4 sm:p-6 max-w-7xl mx-auto animate-in fade-in duration-300">
       {/* Page Header */}
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl flex items-center gap-2">
-          {t("admin.activeUsers.pageTitle")}
-          <span className="flex h-2.5 w-2.5 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-          </span>
-        </h1>
-        <p className="mt-0.5 text-xs text-muted-foreground">
-          {t("admin.activeUsers.pageSubtitle")}
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
+            {t("admin.activeUsers.pageTitle")}
+            <span className="flex h-2.5 w-2.5 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t("admin.activeUsers.pageSubtitle")}
+          </p>
+        </div>
+
+        <RefreshButton
+          onClick={handleRefresh}
+          isLoading={isRefreshing || isLoading}
+          label={t("admin.questionContributions.refreshBtn")}
+        />
       </div>
 
-      {/* Control Panel: Search & Refresh */}
-      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between bg-surface border border-border p-3 rounded-2xl shadow-xs">
+      {/* Control Panel: Search & Online Count */}
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between bg-surface border border-border p-3 rounded-xl shadow-xs">
         <div className="relative flex-1 max-w-sm w-full">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/60" />
           <input
@@ -96,32 +100,23 @@ export default function ActiveUsersPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t("admin.activeUsers.searchPlaceholder")}
-            className="flex h-9 w-full rounded-xl border border-border bg-background/50 px-3 pl-9 text-xs shadow-none transition-all placeholder:text-muted-foreground/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+            className="flex h-9 w-full rounded-lg border border-border bg-background/50 px-3 pl-9 text-xs shadow-none transition-all placeholder:text-muted-foreground/50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary text-foreground"
           />
         </div>
 
-        <div className="flex items-center gap-3.5 self-end sm:self-auto text-xs">
-          <div className="text-muted-foreground/80 font-medium">
+        <div className="flex items-center gap-2 self-end sm:self-auto text-xs">
+          <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+          <div className="text-muted-foreground font-medium tabular-nums">
             {t("admin.activeUsers.totalOnline").replace("{count}", String(filteredUsers.length))}
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleRefresh}
-            disabled={isRefreshing || isLoading}
-            className="gap-1.5 rounded-full h-9 px-3 hover:bg-muted/50 border border-border transition-colors text-xs cursor-pointer"
-          >
-            <RotateCw className={`h-3.5 w-3.5 ${isRefreshing || isLoading ? "animate-spin" : ""}`} />
-            {t("admin.questionContributions.refreshBtn")}
-          </Button>
         </div>
       </div>
 
       {/* Compact Active Users Horizontal Row Grid */}
       {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 ">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
           {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-            <div key={i} className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-none min-w-0">
+            <div key={i} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3 shadow-none min-w-0">
               <div className="w-11 h-11 rounded-full bg-muted shrink-0" />
               <div className="flex-1 space-y-2 py-1">
                 <div className="h-3.5 bg-muted rounded-full w-2/3" />
@@ -131,9 +126,9 @@ export default function ActiveUsersPage() {
           ))}
         </div>
       ) : filteredUsers.length === 0 ? (
-        <Card className="border border-dashed border-border bg-white/50 dark:bg-surface/50 py-16 text-center shadow-none rounded-2xl">
+        <Card className="border border-dashed border-border bg-surface/50 py-16 text-center shadow-none rounded-xl">
           <CardContent className="flex flex-col items-center justify-center gap-3">
-            <div className="p-3 bg-muted/50 dark:bg-muted/10 rounded-xl">
+            <div className="p-3 bg-muted/50 rounded-xl">
               <Users className="h-6 w-6 text-muted-foreground/60" />
             </div>
             <div className="space-y-0.5">
@@ -148,7 +143,7 @@ export default function ActiveUsersPage() {
           {filteredUsers.map((user) => (
             <div
               key={user.id}
-              className="group flex items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-none transition-all duration-200 hover:shadow-sm min-w-0"
+              className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-3 shadow-none transition-all duration-200 hover:shadow-sm min-w-0"
             >
               {/* Avatar on the left */}
               <div className="relative flex-shrink-0">
@@ -163,8 +158,8 @@ export default function ActiveUsersPage() {
                     />
                   </div>
                 ) : (
-                  <div className="h-11 w-11 rounded-full flex items-center justify-center bg-gradient-to-tr from-emerald-500 to-teal-500 ring-2 ring-emerald-500/10 transition-transform duration-200 group-hover:scale-105">
-                    <span className="text-base font-extrabold text-white uppercase">
+                  <div className="h-11 w-11 rounded-full flex items-center justify-center bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 transition-transform duration-200 group-hover:scale-105">
+                    <span className="text-base font-bold uppercase">
                       {user.username.charAt(0)}
                     </span>
                   </div>
@@ -172,7 +167,7 @@ export default function ActiveUsersPage() {
                 {/* Glowing green presence dot */}
                 <span className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-card"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-surface"></span>
                 </span>
               </div>
 

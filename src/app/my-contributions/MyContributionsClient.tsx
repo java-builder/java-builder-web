@@ -86,7 +86,7 @@ export default function MyContributionsClient() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+      <div className="min-h-screen bg-gray-50 dark:bg-surface">
         <div className="mx-auto max-w-6xl">
           <MyContributionsLoadingState />
         </div>
@@ -96,7 +96,7 @@ export default function MyContributionsClient() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+      <div className="min-h-screen bg-gray-50 dark:bg-surface">
         <div className="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
           <div className="rounded-2xl border border-rose-200 bg-rose-50 p-8 text-center dark:border-rose-900/40 dark:bg-rose-900/20">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600 dark:bg-rose-900/40">
@@ -131,7 +131,7 @@ export default function MyContributionsClient() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+    <div className="min-h-screen bg-gray-50 dark:bg-surface">
       <div className="mx-auto max-w-6xl space-y-4 p-4 sm:space-y-6 sm:p-6">
         <MyContributionsHeader
           title={t("myContributionsPage.title")}
@@ -167,7 +167,7 @@ export default function MyContributionsClient() {
               contributeLabel={t("myContributionsPage.btnContribute")}
             />
           ) : (
-            <div className="divide-y divide-gray-100 dark:divide-slate-700">
+            <div className="divide-y divide-gray-100 dark:divide-border">
               {contributions.map((contribution) => (
                 <ContributionListItem
                   key={contribution.id}

@@ -430,7 +430,7 @@ export function ChallengeDayDetail({
 
           {/* Video Player Container (Standard 16:9 Horizontal Cinema Frame) */}
           {isVideoExpanded && (
-            <div className="p-3 sm:p-4 bg-[#0F172A] dark:bg-slate-950">
+            <div className="p-3 sm:p-4 bg-[#0F172A] dark:bg-background">
               <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-black ring-1 ring-white/15 shadow-lg">
                 {parsedVideo.type === "iframe" ? (
                   <iframe

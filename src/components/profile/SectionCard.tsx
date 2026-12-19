@@ -20,10 +20,10 @@ export default function SectionCard({
   bodyClassName = "",
 }: SectionCardProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E8E8E8] dark:border-border bg-white dark:bg-surface shadow-xs">
-      <div className="flex flex-col gap-3 border-b border-[#E8E8E8] dark:border-border px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="overflow-hidden rounded-xl border border-border bg-surface">
+      <div className="flex flex-col gap-3 border-b border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h2 className="truncate text-base font-bold text-[#171717] dark:text-foreground">
+          <h2 className="truncate text-sm font-bold text-foreground">
             {title}
           </h2>
           {subtitle && (
@@ -34,7 +34,7 @@ export default function SectionCard({
         </div>
         {action && <div className="flex-shrink-0">{action}</div>}
       </div>
-      <div className={bodyClassName || "p-6"}>{children}</div>
+      <div className={bodyClassName || "p-5"}>{children}</div>
     </div>
   );
 }

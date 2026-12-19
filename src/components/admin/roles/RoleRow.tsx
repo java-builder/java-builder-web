@@ -25,7 +25,7 @@ export default function RoleRow({
   };
 
   return (
-    <tr className="group transition hover:bg-gray-50/50 dark:hover:bg-slate-800/30">
+    <tr className="group transition hover:bg-gray-50/50 dark:hover:bg-muted/30">
       {/* Name Column */}
       <td className="whitespace-nowrap px-6 py-4 overflow-hidden">
         <div className="flex items-center gap-2">

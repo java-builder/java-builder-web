@@ -16,7 +16,7 @@ export default function NotificationCard({ notification, onClick }: Notification
       onClick={() => onClick(notification)}
       className={`relative flex items-start gap-4 p-4 rounded-xl cursor-pointer ${
         notification.isRead
-          ? "bg-white dark:bg-slate-800"
+          ? "bg-white dark:bg-muted"
           : "bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/70 dark:to-indigo-950/70"
       } shadow-sm`}
     >

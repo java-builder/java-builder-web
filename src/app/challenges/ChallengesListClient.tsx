@@ -1,12 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import {
-  Sparkles,
-  Trophy,
-  SlidersHorizontal,
   X,
   Search,
   BookOpen,
@@ -14,6 +9,7 @@ import {
   Target,
 } from "lucide-react";
 import { FilterSelect, FilterOption } from "@/components/ui/select";
+import { CountUp } from "@/components/ui/count-up";
 import { ChallengeCard } from "@/components/challenges";
 import { useChallenges } from "@/hooks/useChallenges";
 import { categoryService } from "@/services/category.service";
@@ -137,53 +133,61 @@ export default function ChallengesListClient() {
   return (
     <main className="min-h-screen bg-[#F8F8F8] dark:bg-background transition-colors duration-300 pb-16">
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-[#E8E8E8] dark:border-border bg-white dark:bg-surface">
+      <section className="relative overflow-hidden border-b border-border bg-surface">
         <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,90,31,0.08),transparent_60%)]"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#d0d7de_1px,transparent_1px)] dark:bg-[radial-gradient(#30363d_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,#000_20%,transparent_100%)] opacity-55"
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Content */}
-            <div className="lg:col-span-7 space-y-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD8C7] dark:border-orange-900/50 bg-[#FFF0E8] dark:bg-orange-950/40 px-3 py-1 text-xs font-semibold text-[#FF5A1F]">
-                <Sparkles className="h-3.5 w-3.5 text-[#FF5A1F]" />
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
                 Thử Thách Định Hướng Theo Ngày
-              </span>
-
-              <h1 className="text-3xl font-black tracking-tight text-[#171717] dark:text-white sm:text-4xl md:text-5xl leading-tight">
-                Thử Thách Lập Trình{" "}
-                <span className="text-[#FF5A1F]">Java & Spring Boot</span>
-              </h1>
-
-              <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[#64748B] dark:text-slate-300">
-                Lộ trình định hướng theo từng ngày, giúp bạn không còn mất phương hướng khi tự học. Biết chính xác hôm nay học gì, làm gì và cần nắm vững những kiến thức nào.
               </p>
 
-              <div className="pt-2 flex flex-wrap gap-3">
-                <Link
-                  href="#challenges-list"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FF5A1F] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md shadow-[#FF5A1F]/25 transition hover:bg-[#e04b16] active:scale-95 cursor-pointer"
-                >
-                  <Trophy className="h-4 w-4" />
-                  <span>Khám phá thử thách</span>
-                </Link>
-              </div>
+              <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+                Thử Thách Lập Trình{" "}
+                <span className="text-primary">Java &amp; Spring Boot</span>
+              </h1>
+
+              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                Lộ trình định hướng theo từng ngày, giúp bạn không còn mất phương hướng khi tự học. Biết chính xác hôm nay học gì, làm gì và cần nắm vững những kiến thức nào.
+              </p>
             </div>
 
-            {/* Right Banner Image */}
-            <div className="hidden lg:col-span-5 lg:block">
-              <div className="relative overflow-hidden rounded-2xl border border-[#E8E8E8] dark:border-border bg-slate-900 shadow-sm">
-                <Image
-                  src="/banners/codingchallenge.png"
-                  alt="Thử thách lập trình JavaBuilder"
-                  width={600}
-                  height={360}
-                  className="h-64 w-full object-cover"
-                  priority
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#FF5A1F]/10 via-transparent to-transparent" />
+            {/* Right Metrics Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-border bg-background/80 backdrop-blur-xs p-5 shadow-2xs">
+                <div className="grid grid-cols-3 divide-x divide-border text-center">
+                  <div className="px-2">
+                    <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                      <CountUp value={challengesList.length} />
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
+                      Thử thách
+                    </div>
+                  </div>
+
+                  <div className="px-2">
+                    <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                      <CountUp value={categoryOptions.length} />
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
+                      Chủ đề
+                    </div>
+                  </div>
+
+                  <div className="px-2">
+                    <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                      <CountUp value={5} />
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
+                      Cấp độ
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -191,74 +195,84 @@ export default function ChallengesListClient() {
       </section>
 
       {/* 2. FILTER BAR */}
-      <section id="challenges-list" className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
-        <div className="rounded-2xl border border-border bg-surface shadow-xs">
-          {/* Search Header */}
-          <div className="flex items-center justify-between border-b border-border px-5 py-3.5 flex-wrap gap-3">
-            <div className="flex items-center gap-2.5">
-              <SlidersHorizontal className="h-4 w-4 text-primary" />
-              <span className="text-sm font-bold text-foreground">
-                Bộ lọc thử thách
-              </span>
-              <span className="rounded-full bg-primary-soft border border-primary-soft-border px-2.5 py-0.5 text-xs font-semibold text-primary">
-                {isLoadingApi ? "Đang tải..." : `${filteredChallenges.length} thử thách`}
-              </span>
+      <section id="challenges-list" className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+        <div className="flex flex-col gap-3 pb-4 border-b border-border lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center flex-1">
+            {/* Search Input */}
+            <div className="relative w-full sm:flex-1 lg:max-w-sm">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="text"
+                placeholder="Tìm kiếm thử thách..."
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+                className="h-10 w-full rounded-xl border border-border bg-surface pl-9 pr-8 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 transition-all"
+              />
+              {searchText && (
+                <button
+                  type="button"
+                  onClick={() => setSearchText("")}
+                  aria-label="Xóa tìm kiếm"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-muted-foreground hover:text-foreground cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
             </div>
+
+            {/* Category Dropdown */}
+            <div className="w-full sm:w-48 shrink-0">
+              <FilterSelect
+                value={selectedCategory}
+                onChange={(val) => setSelectedCategory(String(val))}
+                options={categoryOptions}
+                placeholder="Chủ đề: Tất cả"
+                icon={<BookOpen className="h-3.5 w-3.5 text-muted-foreground shrink-0" />}
+                clearable={Boolean(selectedCategory)}
+                size="md"
+                triggerClassName="h-10 rounded-xl border-border bg-surface text-xs sm:text-sm"
+              />
+            </div>
+
+            {/* Level Dropdown */}
+            <div className="w-full sm:w-44 shrink-0">
+              <FilterSelect
+                value={selectedLevel}
+                onChange={(val) => setSelectedLevel(String(val))}
+                options={levelOptions}
+                placeholder="Cấp độ: Tất cả"
+                icon={<GraduationCap className="h-3.5 w-3.5 text-muted-foreground shrink-0" />}
+                clearable={Boolean(selectedLevel)}
+                size="md"
+                triggerClassName="h-10 rounded-xl border-border bg-surface text-xs sm:text-sm"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between lg:justify-end gap-3 shrink-0 text-xs text-muted-foreground">
+            <span className="tabular-nums font-medium">
+              {isLoadingApi ? (
+                "Đang tải..."
+              ) : (
+                <>
+                  <strong className="font-semibold text-foreground">
+                    {filteredChallenges.length}
+                  </strong>{" "}
+                  thử thách
+                </>
+              )}
+            </span>
 
             {hasFilter && (
               <button
                 type="button"
                 onClick={handleClearFilter}
-                className="inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-primary transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
                 <span>Đặt lại</span>
               </button>
             )}
-          </div>
-
-          <div className="p-4 sm:p-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
-              {/* Search Input */}
-              <div className="relative sm:col-span-2 lg:col-span-6">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
-                <input
-                  type="text"
-                  placeholder="Tìm kiếm: Spring Boot, JPA, Security, Docker, Java Core..."
-                  value={searchText}
-                  onChange={(e) => setSearchText(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-border bg-background py-2 pl-9 pr-3 text-xs sm:text-sm text-foreground placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
-                />
-              </div>
-
-              {/* Category Dropdown (FilterSelect) */}
-              <div className="sm:col-span-1 lg:col-span-3">
-                <FilterSelect
-                  value={selectedCategory}
-                  onChange={(val) => setSelectedCategory(String(val))}
-                  options={categoryOptions}
-                  placeholder="Chủ đề: Tất cả"
-                  icon={<BookOpen className="h-3.5 w-3.5 text-text-muted shrink-0" />}
-                  clearable={Boolean(selectedCategory)}
-                  size="lg"
-                  triggerClassName="bg-background hover:bg-muted/60 text-xs sm:text-sm"
-                />
-              </div>
-
-              {/* Level Dropdown (FilterSelect) */}
-              <div className="sm:col-span-1 lg:col-span-3">
-                <FilterSelect
-                  value={selectedLevel}
-                  onChange={(val) => setSelectedLevel(String(val))}
-                  options={levelOptions}
-                  placeholder="Cấp độ: Tất cả"
-                  icon={<GraduationCap className="h-3.5 w-3.5 text-text-muted shrink-0" />}
-                  clearable={Boolean(selectedLevel)}
-                  size="lg"
-                  triggerClassName="bg-background hover:bg-muted/60 text-xs sm:text-sm"
-                />
-              </div>
-            </div>
           </div>
         </div>
 
@@ -270,9 +284,9 @@ export default function ChallengesListClient() {
                 key={i}
                 className="h-80 rounded-2xl border border-[#E8E8E8] dark:border-border bg-white dark:bg-surface p-6 space-y-4 animate-pulse"
               >
-                <div className="aspect-video bg-slate-100 dark:bg-slate-800 rounded-xl w-full" />
-                <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded w-2/3" />
-                <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded w-full" />
+                <div className="aspect-video bg-slate-100 dark:bg-muted rounded-xl w-full" />
+                <div className="h-5 bg-slate-100 dark:bg-muted rounded w-2/3" />
+                <div className="h-4 bg-slate-100 dark:bg-muted rounded w-full" />
               </div>
             ))}
           </div>

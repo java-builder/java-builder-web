@@ -19,7 +19,6 @@ import {
   EditSubscriptionModal,
   SubscriptionFilters,
   SubscriptionMobileCard,
-  SubscriptionPageSkeleton,
   SubscriptionStatsSection,
   SubscriptionTable,
   type SubscriptionStatus,
@@ -205,10 +204,6 @@ export default function AdminUserSubscriptionsPage() {
     }
   };
 
-  if (isLoading) {
-    return <SubscriptionPageSkeleton />;
-  }
-
   const handleExportSubscriptions = async () => {
     setIsExporting(true);
     try {
@@ -296,43 +291,71 @@ export default function AdminUserSubscriptionsPage() {
         onClear={handleClearFilters}
       />
 
-      {subscriptions.length > 0 && (
-        <div className="space-y-3 md:hidden">
-          {subscriptions.map((sub) => (
-            <SubscriptionMobileCard
-              key={sub.id}
-              subscription={sub}
-              onEdit={handleOpenEdit}
-              onDelete={setDeletingSubscription}
+      {isLoading ? (
+        <div className="space-y-3 animate-pulse">
+          <div className="space-y-3 md:hidden">
+            {[1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="h-28 rounded-xl border border-border bg-surface"
+              />
+            ))}
+          </div>
+          <div className="hidden md:block overflow-hidden rounded-xl border border-border bg-surface divide-y divide-border">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div
+                key={i}
+                className="flex items-center justify-between gap-4 px-5 py-4"
+              >
+                <div className="h-4 w-48 rounded bg-muted" />
+                <div className="h-4 w-28 rounded bg-muted" />
+                <div className="h-4 w-32 rounded bg-muted" />
+                <div className="h-5 w-20 rounded bg-muted" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <>
+          {subscriptions.length > 0 && (
+            <div className="space-y-3 md:hidden">
+              {subscriptions.map((sub) => (
+                <SubscriptionMobileCard
+                  key={sub.id}
+                  subscription={sub}
+                  onEdit={handleOpenEdit}
+                  onDelete={setDeletingSubscription}
+                />
+              ))}
+            </div>
+          )}
+
+          {subscriptions.length === 0 && (
+            <div className="rounded-xl border border-border bg-surface p-10 text-center md:hidden">
+              <p className="text-sm font-medium text-foreground">Chưa có dữ liệu</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Không có subscription nào phù hợp với bộ lọc
+              </p>
+            </div>
+          )}
+
+          <SubscriptionTable
+            subscriptions={subscriptions}
+            onEdit={handleOpenEdit}
+            onDelete={setDeletingSubscription}
+          />
+
+          {totalPages > 0 && subscriptions.length > 0 && (
+            <Pagination
+              currentPage={page}
+              totalPages={totalPages}
+              totalElements={totalElements}
+              pageSize={PAGE_SIZE}
+              onPageChange={setPage}
+              itemName="subscription"
             />
-          ))}
-        </div>
-      )}
-
-      {subscriptions.length === 0 && (
-        <div className="rounded-xl border border-border bg-card p-10 text-center md:hidden">
-          <p className="text-sm font-medium text-foreground">Chưa có dữ liệu</p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Không có subscription nào phù hợp với bộ lọc
-          </p>
-        </div>
-      )}
-
-      <SubscriptionTable
-        subscriptions={subscriptions}
-        onEdit={handleOpenEdit}
-        onDelete={setDeletingSubscription}
-      />
-
-      {totalPages > 0 && subscriptions.length > 0 && (
-        <Pagination
-          currentPage={page}
-          totalPages={totalPages}
-          totalElements={totalElements}
-          pageSize={PAGE_SIZE}
-          onPageChange={setPage}
-          itemName="subscription"
-        />
+          )}
+        </>
       )}
 
       <AssignSubscriptionModal

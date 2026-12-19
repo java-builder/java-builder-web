@@ -171,7 +171,7 @@ export default function CommentItem({
                   </button>
 
                   {showMenu && (
-                    <div className="absolute right-0 top-7 w-32 bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-gray-100 dark:border-slate-700 py-1 z-50">
+                    <div className="absolute right-0 top-7 w-32 bg-white dark:bg-muted rounded-lg shadow-xl border border-gray-100 dark:border-border py-1 z-50">
                       <button
                         onClick={() => handleDelete(comment.id)}
                         className="w-full px-3 py-1.5 text-left text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2 transition-colors"
@@ -274,7 +274,7 @@ export default function CommentItem({
                               </svg>
                             </button>
                             {showReplyMenu[reply.id] && (
-                              <div className="absolute right-0 top-7 w-28 bg-white dark:bg-slate-800 rounded-lg shadow-xl border border-gray-100 dark:border-slate-700 py-1 z-50">
+                              <div className="absolute right-0 top-7 w-28 bg-white dark:bg-muted rounded-lg shadow-xl border border-gray-100 dark:border-border py-1 z-50">
                                 <button
                                   onClick={() => handleDelete(reply.id)}
                                   className="w-full px-3 py-1.5 text-left text-xs text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2 transition-colors"
@@ -341,7 +341,7 @@ export default function CommentItem({
                     value={replyContent}
                     onChange={(e) => setReplyContent(e.target.value)}
                     placeholder={`Trả lời ${comment.username}...`}
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-800 border-2 border-gray-300 dark:border-slate-600 rounded-xl resize-none focus:outline-none focus:ring-1 focus:ring-slate-950 dark:focus:ring-slate-300/50 focus:border-accent text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-all"
+                    className="w-full px-3 py-2 bg-white dark:bg-muted border-2 border-gray-300 dark:border-border rounded-xl resize-none focus:outline-none focus:ring-1 focus:ring-slate-950 dark:focus:ring-slate-300/50 focus:border-accent text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-all"
                     rows={2}
                     maxLength={500}
                     disabled={isSubmittingReply}

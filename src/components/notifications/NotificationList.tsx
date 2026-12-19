@@ -23,7 +23,7 @@ export default function NotificationList({
     return (
       <div className="space-y-3">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="flex gap-4 p-4 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl ">
+          <div key={i} className="flex gap-4 p-4 bg-white dark:bg-muted border border-gray-200 dark:border-border rounded-xl ">
             <div className="w-10 h-10 rounded-full bg-muted shrink-0" />
             <div className="flex-1 space-y-2 py-1">
               <div className="h-4 bg-muted rounded w-1/3" />
@@ -37,7 +37,7 @@ export default function NotificationList({
 
   if (notifications.length === 0) {
     return (
-      <div className="text-center py-16 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700">
+      <div className="text-center py-16 bg-white dark:bg-muted rounded-lg border border-gray-200 dark:border-border">
         <svg className="w-12 h-12 text-gray-400 dark:text-gray-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
         </svg>
@@ -65,7 +65,7 @@ export default function NotificationList({
       {isLoading && (
         <div className="space-y-3 pt-3">
           {[1, 2].map((i) => (
-            <div key={i} className="flex gap-4 p-4 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl  opacity-60">
+            <div key={i} className="flex gap-4 p-4 bg-white dark:bg-muted border border-gray-200 dark:border-border rounded-xl  opacity-60">
               <div className="w-10 h-10 rounded-full bg-muted shrink-0" />
               <div className="flex-1 space-y-2 py-1">
                 <div className="h-4 bg-muted rounded w-1/3" />

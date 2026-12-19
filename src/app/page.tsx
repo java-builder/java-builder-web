@@ -210,11 +210,11 @@ export default function Home() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full col-span-full">
                 {[1, 2, 3, 4].map((i) => (
                   <div key={i} className="bg-white dark:bg-surface border border-[#E8E8E8] dark:border-border rounded-2xl overflow-hidden p-4 space-y-3">
-                    <div className="aspect-[16/10] bg-slate-100 dark:bg-slate-800 rounded-xl w-full animate-pulse" />
-                    <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded w-2/3 animate-pulse" />
+                    <div className="aspect-[16/10] bg-slate-100 dark:bg-muted rounded-xl w-full animate-pulse" />
+                    <div className="h-5 bg-slate-100 dark:bg-muted rounded w-2/3 animate-pulse" />
                     <div className="space-y-1.5">
-                      <div className="h-3.5 bg-slate-100 dark:bg-slate-800 rounded w-full animate-pulse" />
-                      <div className="h-3.5 bg-slate-100 dark:bg-slate-800 rounded w-5/6 animate-pulse" />
+                      <div className="h-3.5 bg-slate-100 dark:bg-muted rounded w-full animate-pulse" />
+                      <div className="h-3.5 bg-slate-100 dark:bg-muted rounded w-5/6 animate-pulse" />
                     </div>
                   </div>
                 ))}
@@ -287,9 +287,9 @@ export default function Home() {
                     key={i}
                     className="h-72 bg-white dark:bg-surface border border-[#E8E8E8] dark:border-border rounded-xl p-4 space-y-3"
                   >
-                    <div className="aspect-video bg-slate-100 dark:bg-slate-800 rounded-lg w-full animate-pulse" />
-                    <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded w-2/3 animate-pulse" />
-                    <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded w-full animate-pulse" />
+                    <div className="aspect-video bg-slate-100 dark:bg-muted rounded-lg w-full animate-pulse" />
+                    <div className="h-5 bg-slate-100 dark:bg-muted rounded w-2/3 animate-pulse" />
+                    <div className="h-4 bg-slate-100 dark:bg-muted rounded w-full animate-pulse" />
                   </div>
                 ))}
               </div>
@@ -341,11 +341,11 @@ export default function Home() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 w-full col-span-full">
                 {[1, 2, 3, 4].map((i) => (
                   <div key={i} className="bg-white dark:bg-surface border border-[#E8E8E8] dark:border-border rounded-2xl overflow-hidden p-6 space-y-4">
-                    <div className="aspect-video bg-slate-100 dark:bg-slate-800 rounded-xl w-full animate-pulse" />
-                    <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded w-2/3 animate-pulse" />
+                    <div className="aspect-video bg-slate-100 dark:bg-muted rounded-xl w-full animate-pulse" />
+                    <div className="h-5 bg-slate-100 dark:bg-muted rounded w-2/3 animate-pulse" />
                     <div className="space-y-2">
-                      <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded w-full animate-pulse" />
-                      <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded w-5/6 animate-pulse" />
+                      <div className="h-4 bg-slate-100 dark:bg-muted rounded w-full animate-pulse" />
+                      <div className="h-4 bg-slate-100 dark:bg-muted rounded w-5/6 animate-pulse" />
                     </div>
                   </div>
                 ))}
@@ -362,11 +362,11 @@ export default function Home() {
             {/* Blog Cards */}
             {!isLoadingBlogs &&
               !blogsError &&
-              blogs.slice(0, 9).map((blog, index) => (
+              blogs.slice(0, 12).map((blog, index) => (
                 <MotionWrapper
                   key={blog.id}
                   animation="fadeInUp"
-                  delay={0.08 * (index % 3)}
+                  delay={0.08 * (index % 4)}
                   duration={0.5}
                 >
                   <PublicBlogCard blog={blog} />
@@ -414,8 +414,8 @@ export default function Home() {
                 {[1, 2, 3, 4].map((i) => (
                   <div key={i} className="bg-white dark:bg-surface border border-[#E8E8E8] dark:border-border rounded-xl p-4 space-y-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 animate-pulse" />
-                      <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded w-1/2 animate-pulse" />
+                      <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-muted animate-pulse" />
+                      <div className="h-5 bg-slate-100 dark:bg-muted rounded w-1/2 animate-pulse" />
                     </div>
                   </div>
                 ))}

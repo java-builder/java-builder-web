@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRole } from "@/hooks/useRole";
 import { RoleDetailResponse } from "@/types/role";
+import { Shield, CheckCircle2 } from "lucide-react";
+import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
 import {
   CreateRoleModal,
   RolesHeader,
@@ -29,6 +31,25 @@ export default function RolesPage() {
         onCreate={() => setIsCreateOpen(true)}
         onRefresh={refresh}
         isLoading={isLoading}
+      />
+
+      <AdminStatsGrid
+        columns={2}
+        isLoading={isLoading && roles.length === 0}
+        items={[
+          {
+            label: "Tổng vai trò",
+            value: roles.length,
+            icon: Shield,
+            accent: "primary",
+          },
+          {
+            label: "Vai trò hệ thống",
+            value: roles.filter((r) => ["ADMIN", "USER", "MENTOR"].includes(r.name?.toUpperCase?.() || "")).length,
+            icon: CheckCircle2,
+            accent: "emerald",
+          },
+        ]}
       />
 
       <RolesSearchBar

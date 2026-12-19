@@ -96,7 +96,7 @@ export default function NotificationsPage() {
   const totalCount = allNotifications.length;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+    <div className="min-h-screen bg-gray-50 dark:bg-surface">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6">
         {/* Minimal Header */}
         <div className="flex items-center justify-between mb-6">
@@ -114,7 +114,7 @@ export default function NotificationsPage() {
         </div>
 
         {/* Simple Tabs */}
-        <div className="flex gap-1 mb-4 border-b border-gray-200 dark:border-slate-700">
+        <div className="flex gap-1 mb-4 border-b border-gray-200 dark:border-border">
           <button
             onClick={() => setFilter("all")}
             className={`px-4 py-2 text-sm font-medium transition-colors relative ${

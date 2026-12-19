@@ -165,8 +165,9 @@ export default function BlogsPage() {
         titleStart={t("blogsPage.heroTitleStart")}
         titleAccent={t("blogsPage.heroTitleAccent")}
         description={t("blogsPage.heroDesc")}
-        exploreLabel={t("blogsPage.exploreBtn")}
         tagLabels={tagLabels}
+        totalBlogs={totalElements}
+        totalCategories={categories.length}
       />
 
       <section

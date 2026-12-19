@@ -10,11 +10,21 @@ import { PaymentSearchBar } from "@/components/admin/payments/PaymentSearchBar";
 import { PaymentTableRow } from "@/components/admin/payments/PaymentTableRow";
 import { PaymentMobileCard } from "@/components/admin/payments/PaymentMobileCard";
 import { PaymentDetailModal } from "@/components/admin/payments/PaymentDetailModal";
+import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
 import { Pagination } from "@/components/ui/pagination";
 import ConfirmModal from "@/components/ui/confirm-modal";
 import { Button } from "@/components/ui/button";
 import { PaymentDetailResponse, PaymentStatus } from "@/types/payment";
-import { Trash2, CreditCard, RotateCcw, Download } from "lucide-react";
+import {
+  Trash2,
+  CreditCard,
+  RotateCcw,
+  Download,
+  Receipt,
+  CheckCircle2,
+  Clock,
+  XCircle,
+} from "lucide-react";
 import { useResizableColumns, ResizableColumn } from "@/hooks/useResizableColumns";
 import { toast } from "react-hot-toast";
 import { isAxiosError } from "axios";
@@ -49,6 +59,23 @@ export default function PaymentsPage() {
     startDate: startDate || undefined,
     endDate: endDate || undefined,
     status: status || undefined,
+  });
+
+  const { data: allCountData } = useAllPayments({ page: 1, size: 1 });
+  const { data: successCountData } = useAllPayments({
+    page: 1,
+    size: 1,
+    status: PaymentStatus.SUCCESS,
+  });
+  const { data: pendingCountData } = useAllPayments({
+    page: 1,
+    size: 1,
+    status: PaymentStatus.PENDING,
+  });
+  const { data: expiredCountData } = useAllPayments({
+    page: 1,
+    size: 1,
+    status: PaymentStatus.EXPIRED,
   });
 
   const deleteExpiredMutation = useDeleteExpiredPayment();
@@ -159,27 +186,19 @@ export default function PaymentsPage() {
             <button
               type="button"
               onClick={resetAllWidths}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-muted-foreground hover:text-foreground rounded-full border border-dashed border-border hover:bg-muted/60 transition-colors cursor-pointer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-dashed border-border px-2.5 text-xs font-medium text-muted-foreground hover:bg-muted/60 hover:text-foreground transition-colors cursor-pointer"
               title="Đặt lại độ rộng các cột về mặc định"
             >
-              <RotateCcw className="w-3 h-3" />
+              <RotateCcw className="w-3.5 h-3.5" />
               <span>Đặt lại cột</span>
             </button>
-          )}
-          {data && (
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
-              {t("admin.payments.totalTransactions").replace(
-                "{count}",
-                data.totalElements.toLocaleString()
-              )}
-            </span>
           )}
           <Button
             variant="outline"
             size="sm"
             onClick={handleExportPayments}
             loading={isExporting}
-            className="gap-1.5 h-8 rounded-full cursor-pointer"
+            className="gap-1.5 h-9 rounded-lg cursor-pointer"
           >
             {!isExporting && <Download className="h-3.5 w-3.5" />}
             {t("admin.payments.exportExcelBtn")}
@@ -188,13 +207,64 @@ export default function PaymentsPage() {
             variant="outline"
             size="sm"
             onClick={() => setIsBulkDeleteModalOpen(true)}
-            className="gap-1.5 h-8 border-rose-200 text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:border-rose-900/40 dark:bg-rose-950/20 dark:text-rose-400 dark:hover:bg-rose-950/40 rounded-full cursor-pointer"
+            className="gap-1.5 h-9 border-rose-200 text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:border-rose-900/40 dark:bg-rose-950/20 dark:text-rose-400 dark:hover:bg-rose-950/40 rounded-lg cursor-pointer"
           >
             <Trash2 className="h-3.5 w-3.5" />
             {t("admin.payments.deleteAllBtn")}
           </Button>
         </div>
       </div>
+
+      {/* Unified KPI Stats */}
+      <AdminStatsGrid
+        isLoading={isLoading && !allCountData}
+        items={[
+          {
+            label: "Tổng giao dịch",
+            value: allCountData?.totalElements ?? data?.totalElements ?? 0,
+            icon: Receipt,
+            accent: "neutral",
+            active: status === "",
+            onClick: () => {
+              setStatus("");
+              setCurrentPage(1);
+            },
+          },
+          {
+            label: t("admin.payments.statusSuccess"),
+            value: successCountData?.totalElements ?? 0,
+            icon: CheckCircle2,
+            accent: "emerald",
+            active: status === PaymentStatus.SUCCESS,
+            onClick: () => {
+              setStatus(status === PaymentStatus.SUCCESS ? "" : PaymentStatus.SUCCESS);
+              setCurrentPage(1);
+            },
+          },
+          {
+            label: t("admin.payments.statusPending"),
+            value: pendingCountData?.totalElements ?? 0,
+            icon: Clock,
+            accent: "amber",
+            active: status === PaymentStatus.PENDING,
+            onClick: () => {
+              setStatus(status === PaymentStatus.PENDING ? "" : PaymentStatus.PENDING);
+              setCurrentPage(1);
+            },
+          },
+          {
+            label: t("admin.payments.statusExpired"),
+            value: expiredCountData?.totalElements ?? 0,
+            icon: XCircle,
+            accent: "rose",
+            active: status === PaymentStatus.EXPIRED,
+            onClick: () => {
+              setStatus(status === PaymentStatus.EXPIRED ? "" : PaymentStatus.EXPIRED);
+              setCurrentPage(1);
+            },
+          },
+        ]}
+      />
 
       <PaymentSearchBar
         orderCode={orderCode}

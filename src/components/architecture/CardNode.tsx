@@ -74,7 +74,7 @@ const CardNodeComponent = ({ data, selected }: NodeProps) => {
             `rounded-2xl bg-white dark:bg-[#1E232A] border shadow-xs ${
               isHighlighted
                 ? "border-[#FF5A1F] ring-2 ring-orange-500/25 shadow-md shadow-orange-500/10 -translate-y-0.5"
-                : "border-slate-200 dark:border-slate-800 hover:border-[#FF5A1F]/70 hover:shadow-xs"
+                : "border-slate-200 dark:border-border hover:border-[#FF5A1F]/70 hover:shadow-xs"
             }`
       }`}
     >

@@ -16,7 +16,7 @@ export default function BlogSidebar({ blog, relatedBlogs, isLoadingRelated = fal
   return (
     <div className="space-y-3 sm:space-y-4">
       {/* Author Info */}
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-3 sm:p-4">
+      <div className="bg-white dark:bg-muted rounded-lg shadow-sm border border-gray-200 dark:border-border p-3 sm:p-4">
         <h3 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white mb-2 sm:mb-3">
           Về tác giả
         </h3>
@@ -43,7 +43,7 @@ export default function BlogSidebar({ blog, relatedBlogs, isLoadingRelated = fal
 
       {/* Related Blogs */}
       {(isLoadingRelated || relatedBlogs.length > 0) && (
-        <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-3 sm:p-4">
+        <div className="bg-white dark:bg-muted rounded-lg shadow-sm border border-gray-200 dark:border-border p-3 sm:p-4">
           <h3 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white mb-2 sm:mb-3">
             Bài viết liên quan
           </h3>
@@ -93,7 +93,7 @@ export default function BlogSidebar({ blog, relatedBlogs, isLoadingRelated = fal
                   </Link>
                 ))}
               </div>
-              <div className="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-gray-200 dark:border-slate-700">
+              <div className="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-gray-200 dark:border-border">
                 <Link
                   href="/blogs"
                   className="text-xs sm:text-sm text-accent-500 hover:text-accent-600 dark:text-accent-400 dark:hover:text-accent-300 font-medium"
@@ -107,14 +107,14 @@ export default function BlogSidebar({ blog, relatedBlogs, isLoadingRelated = fal
       )}
 
       {/* Quick Actions */}
-      <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-gray-200 dark:border-slate-700 p-3 sm:p-4">
+      <div className="bg-white dark:bg-muted rounded-lg shadow-sm border border-gray-200 dark:border-border p-3 sm:p-4">
         <h3 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white mb-2 sm:mb-3">
           Hành động nhanh
         </h3>
         <div className="space-y-1 sm:space-y-2">
           <Link
             href="/blogs"
-            className="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
+            className="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 dark:hover:bg-muted transition-colors"
           >
             <svg
               className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 dark:text-gray-500 flex-shrink-0"
@@ -135,7 +135,7 @@ export default function BlogSidebar({ blog, relatedBlogs, isLoadingRelated = fal
           </Link>
           <Link
             href={`/blogs?blogType=${blog.blogType}`}
-            className="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
+            className="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 dark:hover:bg-muted transition-colors"
           >
             <BlogTypeIcon
               blogType={blog.blogType}
@@ -147,7 +147,7 @@ export default function BlogSidebar({ blog, relatedBlogs, isLoadingRelated = fal
           </Link>
           <Link
             href="/courses"
-            className="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
+            className="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 dark:hover:bg-muted transition-colors"
           >
             <svg
               className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 dark:text-gray-500 flex-shrink-0"

@@ -95,7 +95,7 @@ export function MarkdownEditor({
       type="button"
       onClick={onClick}
       disabled={readOnly}
-      className="p-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-slate-800 rounded-md transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+      className="p-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-muted rounded-md transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
       title={tooltip}
       aria-label={tooltip}
     >
@@ -107,22 +107,22 @@ export function MarkdownEditor({
     <div className={cn("w-full flex flex-col space-y-1.5", className)}>
       <div
         className={cn(
-          "w-full flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xs overflow-hidden transition-colors",
+          "w-full flex flex-col rounded-xl border border-slate-200 dark:border-border bg-white dark:bg-background shadow-xs overflow-hidden transition-colors",
           error && "border-red-500 dark:border-red-500"
         )}
       >
         {/* Top Bar: View Modes & Toolbar */}
-        <div className="flex flex-col border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+        <div className="flex flex-col border-b border-slate-200 dark:border-border bg-slate-50 dark:bg-surface">
           {/* View Mode Tabs */}
-          <div className="flex items-center px-2 pt-1.5 space-x-1 border-b border-slate-200 dark:border-slate-800">
+          <div className="flex items-center px-2 pt-1.5 space-x-1 border-b border-slate-200 dark:border-border">
             <button
               type="button"
               onClick={() => setViewMode("edit")}
               className={cn(
                 "px-3 py-1.5 text-xs font-medium rounded-t-[4px] transition-colors cursor-pointer",
                 viewMode === "edit"
-                  ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border-x border-t border-slate-200 dark:border-slate-800 -mb-px relative z-10"
-                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  ? "bg-white dark:bg-background text-slate-900 dark:text-slate-100 border-x border-t border-slate-200 dark:border-border -mb-px relative z-10"
+                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-muted"
               )}
             >
               Soạn thảo
@@ -133,8 +133,8 @@ export function MarkdownEditor({
               className={cn(
                 "px-3 py-1.5 text-xs font-medium rounded-t-[4px] transition-colors cursor-pointer",
                 viewMode === "split"
-                  ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border-x border-t border-slate-200 dark:border-slate-800 -mb-px relative z-10"
-                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  ? "bg-white dark:bg-background text-slate-900 dark:text-slate-100 border-x border-t border-slate-200 dark:border-border -mb-px relative z-10"
+                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-muted"
               )}
             >
               Chia đôi
@@ -145,8 +145,8 @@ export function MarkdownEditor({
               className={cn(
                 "px-3 py-1.5 text-xs font-medium rounded-t-[4px] transition-colors cursor-pointer",
                 viewMode === "preview"
-                  ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 border-x border-t border-slate-200 dark:border-slate-800 -mb-px relative z-10"
-                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  ? "bg-white dark:bg-background text-slate-900 dark:text-slate-100 border-x border-t border-slate-200 dark:border-border -mb-px relative z-10"
+                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-muted"
               )}
             >
               Xem trước
@@ -246,14 +246,14 @@ export function MarkdownEditor({
           className={cn(
             "grid transition-all",
             viewMode === "split"
-              ? "grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800"
+              ? "grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-border"
               : "grid-cols-1"
           )}
           style={{ minHeight: calculatedHeight }}
         >
           {/* Editor Pane */}
           {(viewMode === "edit" || viewMode === "split") && (
-            <div className="relative flex flex-col h-full bg-white dark:bg-slate-950">
+            <div className="relative flex flex-col h-full bg-white dark:bg-background">
               <textarea
                 ref={textareaRef}
                 value={value}
@@ -269,7 +269,7 @@ export function MarkdownEditor({
           {/* Preview Pane */}
           {(viewMode === "preview" || viewMode === "split") && (
             <div
-              className="flex-1 p-4 overflow-y-auto bg-slate-50/50 dark:bg-slate-950"
+              className="flex-1 p-4 overflow-y-auto bg-slate-50/50 dark:bg-background"
               style={{ minHeight: calculatedHeight }}
             >
               {value && value.trim() ? (

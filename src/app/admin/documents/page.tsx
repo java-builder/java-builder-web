@@ -19,7 +19,12 @@ import {
   X,
   Upload,
   Loader2,
+  FolderOpen,
+  BookOpen,
+  FileText,
+  Video,
 } from "lucide-react";
+import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
 
 import { useI18n } from "@/contexts/I18nContext";
 
@@ -261,23 +266,56 @@ export default function AdminDocumentsPage() {
         </div>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
-        <div className="bg-surface rounded-2xl p-4 border border-border shadow-sm">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Tổng</p>
-          <p className="text-2xl font-bold text-foreground mt-1">{documents.length}</p>
-        </div>
-        {documentTypes.map((t) => (
-          <div key={t.type} className="bg-surface rounded-2xl p-4 border border-border shadow-sm">
-            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider truncate">
-              {t.icon} {t.label}
-            </p>
-            <p className="text-2xl font-bold text-foreground mt-1">
-              {documents.filter((d) => d.type === t.type).length}
-            </p>
-          </div>
-        ))}
-      </div>
+      {/* Unified KPI Stats */}
+      <AdminStatsGrid
+        isLoading={isLoading && documents.length === 0}
+        items={[
+          {
+            label: "Tổng tài liệu",
+            value: documents.length,
+            icon: FolderOpen,
+            accent: "neutral",
+            active: typeFilter === "",
+            onClick: () => setTypeFilter(""),
+          },
+          {
+            label: "Sách & PDF",
+            value: documents.filter(
+              (d) => d.type === DocumentType.BOOK || d.type === DocumentType.PDF
+            ).length,
+            icon: BookOpen,
+            accent: "sky",
+            active: typeFilter === DocumentType.BOOK || typeFilter === DocumentType.PDF,
+            onClick: () =>
+              setTypeFilter(typeFilter === DocumentType.BOOK ? "" : DocumentType.BOOK),
+          },
+          {
+            label: "Bài viết & Hướng dẫn",
+            value: documents.filter(
+              (d) => d.type === DocumentType.ARTICLE || d.type === DocumentType.TUTORIAL
+            ).length,
+            icon: FileText,
+            accent: "emerald",
+            active:
+              typeFilter === DocumentType.ARTICLE || typeFilter === DocumentType.TUTORIAL,
+            onClick: () =>
+              setTypeFilter(
+                typeFilter === DocumentType.ARTICLE ? "" : DocumentType.ARTICLE
+              ),
+          },
+          {
+            label: "Video & Khác",
+            value: documents.filter(
+              (d) => d.type === DocumentType.VIDEO || d.type === DocumentType.OTHER
+            ).length,
+            icon: Video,
+            accent: "primary",
+            active: typeFilter === DocumentType.VIDEO || typeFilter === DocumentType.OTHER,
+            onClick: () =>
+              setTypeFilter(typeFilter === DocumentType.VIDEO ? "" : DocumentType.VIDEO),
+          },
+        ]}
+      />
 
       {/* Filters */}
       <div className="bg-surface rounded-2xl p-6 border border-border shadow-sm">

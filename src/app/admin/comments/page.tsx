@@ -18,11 +18,10 @@ export default function CommentsPage() {
   return (
     <div className="space-y-4 p-4 sm:space-y-6 sm:p-6">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-surface border border-border p-6 rounded-2xl shadow-xs">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl flex items-center gap-2">
-            <MessageSquare className="h-6 w-6 text-primary" />
-            <span>{t("admin.comments.pageTitle")}</span>
+          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+            {t("admin.comments.pageTitle")}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {t("admin.comments.pageSubtitle")}
@@ -32,7 +31,7 @@ export default function CommentsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="bg-surface rounded-2xl shadow-xs border border-border mb-6">
+      <div className="bg-surface rounded-xl border border-border mb-6">
         <div className="border-b border-border overflow-x-auto">
           <nav className="flex -mb-px">
             <button

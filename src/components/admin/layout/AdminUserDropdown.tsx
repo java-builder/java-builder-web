@@ -62,7 +62,7 @@ export default function AdminUserDropdown({ currentUser }: AdminUserDropdownProp
         className={`flex items-center gap-2 sm:gap-2.5 p-1 sm:pr-2.5 rounded-full transition-all cursor-pointer select-none ${
           isOpen
             ? "bg-primary-soft dark:bg-primary/15 text-primary"
-            : "hover:bg-slate-100 dark:hover:bg-slate-800/60 text-foreground"
+            : "hover:bg-slate-100 dark:hover:bg-muted/60 text-foreground"
         }`}
         aria-expanded={isOpen}
         aria-label="Tài khoản quản trị"
@@ -129,7 +129,7 @@ export default function AdminUserDropdown({ currentUser }: AdminUserDropdownProp
             <Link
               href="/"
               onClick={() => setIsOpen(false)}
-              className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800/70 transition-colors"
+              className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
             >
               <Home className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
               <span>{t("admin.layout.backToUser") || "Về trang người dùng"}</span>
@@ -138,7 +138,7 @@ export default function AdminUserDropdown({ currentUser }: AdminUserDropdownProp
             <Link
               href="/profile"
               onClick={() => setIsOpen(false)}
-              className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800/70 transition-colors"
+              className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
             >
               <User className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
               <span>Thông tin cá nhân</span>
@@ -147,7 +147,7 @@ export default function AdminUserDropdown({ currentUser }: AdminUserDropdownProp
             <Link
               href="/admin/settings"
               onClick={() => setIsOpen(false)}
-              className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800/70 transition-colors"
+              className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
             >
               <Settings className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
               <span>{t("admin.layout.settings") || "Cấu hình hệ thống"}</span>
@@ -156,7 +156,7 @@ export default function AdminUserDropdown({ currentUser }: AdminUserDropdownProp
             <Link
               href="/admin/system-metrics"
               onClick={() => setIsOpen(false)}
-              className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800/70 transition-colors"
+              className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
             >
               <Activity className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
               <span>{t("admin.layout.systemMetrics") || "Giám sát hệ thống"}</span>

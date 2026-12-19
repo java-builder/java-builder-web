@@ -65,7 +65,7 @@ const activeItemStyle: ColorTheme = {
   itemActiveBg:
     "relative bg-primary-soft dark:bg-primary/15 text-primary font-semibold rounded-xl before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-1 before:h-5 before:rounded-r-full before:bg-primary",
   itemHoverText: "hover:text-foreground",
-  itemHoverBg: "hover:bg-slate-100/80 dark:hover:bg-slate-800/60 rounded-xl",
+  itemHoverBg: "hover:bg-slate-100/80 dark:hover:bg-muted/60 rounded-xl",
   borderClass: "border-border",
 };
 

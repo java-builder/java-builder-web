@@ -2,6 +2,8 @@
 
 import { Loader2, Search, X } from "lucide-react";
 import { StreakStatus } from "@/types/user-streak";
+import { FilterSelect, FilterOption } from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
 import { useI18n } from "@/contexts/I18nContext";
 
 interface UserStreakSearchBarProps {
@@ -21,54 +23,78 @@ export const UserStreakSearchBar = ({
 }: UserStreakSearchBarProps) => {
   const { t } = useI18n();
   const isDebouncing = search !== debouncedSearch;
+  const hasFilters = Boolean(search.trim() || selectedStatus !== "ALL");
+
+  const statusOptions: FilterOption[] = [
+    { value: "ALL", label: t("admin.documents.filterAllTypes") },
+    {
+      value: "ACTIVE_TODAY",
+      label: t("admin.userStreaks.statActiveStreaks"),
+      badge: <span className="h-2 w-2 rounded-full bg-emerald-500" />,
+    },
+    {
+      value: "AT_RISK",
+      label: t("admin.userStreaks.statAtRisk"),
+      badge: <span className="h-2 w-2 rounded-full bg-amber-500" />,
+    },
+    {
+      value: "BROKEN",
+      label: "Đã đứt chuỗi",
+      badge: <span className="h-2 w-2 rounded-full bg-rose-500" />,
+    },
+  ];
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-surface border border-border p-4 rounded-2xl shadow-xs">
-      {/* Search Input */}
-      <div className="relative flex-1 max-w-md w-full">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+    <div className="relative z-20 flex flex-wrap items-center gap-2">
+      <div className="relative w-full sm:w-72">
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
         <input
           type="text"
           value={search}
           onChange={(e) => onSearch(e.target.value)}
           placeholder={t("admin.userStreaks.searchPlaceholder")}
-          className="flex h-9 w-full rounded-xl border border-border bg-transparent px-3 py-1 pl-9 pr-9 text-sm shadow-sm transition-colors placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary text-foreground"
+          className="h-9 w-full rounded-xl border border-border bg-surface pl-8.5 pr-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 transition-colors"
         />
         {isDebouncing ? (
-          <Loader2 className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-primary" />
+          <Loader2 className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 animate-spin text-primary" />
         ) : search ? (
           <button
+            type="button"
             onClick={() => onSearch("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         ) : null}
       </div>
 
-      {/* Filter Tabs */}
-      <div className="flex items-center gap-1 bg-muted/40 p-1 rounded-full border border-border text-xs overflow-x-auto max-w-full shrink-0">
-        {(
-          [
-            { label: t("admin.documents.filterAllTypes"), value: "ALL" },
-            { label: t("admin.userStreaks.statActiveStreaks"), value: "ACTIVE_TODAY" },
-            { label: t("admin.userStreaks.statAtRisk"), value: "AT_RISK" },
-            { label: t("admin.userStreaks.colStatus"), value: "BROKEN" },
-          ] as const
-        ).map((tab) => (
-          <button
-            key={tab.value}
-            onClick={() => onStatusChange(tab.value)}
-            className={`px-3 py-1 rounded-full transition-all font-medium cursor-pointer ${
-              selectedStatus === tab.value
-                ? "bg-primary-soft text-primary dark:bg-orange-950/40 dark:text-orange-400 font-semibold shadow-xs"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+      <div className="w-full sm:w-52">
+        <FilterSelect
+          value={selectedStatus}
+          onChange={(val) => onStatusChange(val as StreakStatus | "ALL")}
+          options={statusOptions}
+          placeholder={t("admin.documents.filterAllTypes")}
+          size="sm"
+          className="!block"
+          triggerClassName="!h-9 rounded-xl text-xs bg-surface border-border"
+        />
       </div>
+
+      {hasFilters && (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            onSearch("");
+            onStatusChange("ALL");
+          }}
+          className="h-9 gap-1.5 rounded-xl border-border bg-surface text-xs text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer shrink-0"
+        >
+          <X className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">{t("admin.payments.clearFilters")}</span>
+        </Button>
+      )}
     </div>
   );
 };

@@ -66,7 +66,7 @@ export const blogService = {
     await apiClient.delete(`${API.DELETE_BLOG}/${id}`);
   },
 
-  // Lấy danh sách blogs nổi bật (top 10)
+  // Lấy danh sách blogs nổi bật (top 12)
   async getFeaturedBlogs(): Promise<ApiResponse<Blog[]>> {
     const response = await apiClient.get(API.GET_FEATURED_BLOGS);
     return response.data;

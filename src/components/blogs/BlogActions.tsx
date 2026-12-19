@@ -14,7 +14,7 @@ export default function BlogActions({
   onShareLinkedIn,
 }: BlogActionsProps) {
   return (
-    <div className="mt-4 sm:mt-6 md:mt-8 pt-4 sm:pt-6 border-t border-gray-200 dark:border-slate-700">
+    <div className="mt-4 sm:mt-6 md:mt-8 pt-4 sm:pt-6 border-t border-gray-200 dark:border-border">
       <div className="flex flex-col gap-3 sm:gap-4">
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 sm:gap-3">
@@ -54,7 +54,7 @@ export default function BlogActions({
         </div>
 
         {/* Update Date */}
-        <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 pt-2 border-t border-gray-100 dark:border-slate-700">
+        <div className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 pt-2 border-t border-gray-100 dark:border-border">
           Cập nhật: {formatApiDateOnly(createdAt)}
         </div>
       </div>

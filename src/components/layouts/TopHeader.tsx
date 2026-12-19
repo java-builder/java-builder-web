@@ -82,7 +82,7 @@ export default function TopHeader() {
               e.stopPropagation();
               setIsMobileOpen(true);
             }}
-            className="p-2 -ml-1.5 rounded-full hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+            className="p-2 -ml-1.5 rounded-full hover:bg-primary-soft hover:text-primary dark:hover:bg-muted transition-colors cursor-pointer shrink-0"
             aria-label="Mở menu"
           >
             <Menu className="w-5 h-5 text-foreground" />
@@ -105,7 +105,7 @@ export default function TopHeader() {
                 className={`flex items-center gap-1.5 sm:gap-2.5 p-1 sm:pr-2.5 rounded-full transition-all cursor-pointer select-none ${
                   isDropdownOpen
                     ? "bg-primary-soft dark:bg-primary/15 text-primary"
-                    : "hover:bg-slate-100 dark:hover:bg-slate-800/60 text-foreground"
+                    : "hover:bg-slate-100 dark:hover:bg-muted/60 text-foreground"
                 }`}
                 aria-expanded={isDropdownOpen}
                 aria-label="Tài khoản người dùng"
@@ -174,7 +174,7 @@ export default function TopHeader() {
                     <Link
                       href="/profile"
                       onClick={() => setIsDropdownOpen(false)}
-                      className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800/70 transition-colors"
+                      className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
                     >
                       <User className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
                       <span>Thông tin cá nhân</span>
@@ -183,7 +183,7 @@ export default function TopHeader() {
                     <Link
                       href="/profile/subscription"
                       onClick={() => setIsDropdownOpen(false)}
-                      className="group flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800/70 transition-colors"
+                      className="group flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
                     >
                       <div className="flex items-center gap-2.5">
                         <Crown className="w-4 h-4 text-warning" />
@@ -197,7 +197,7 @@ export default function TopHeader() {
                     <Link
                       href="/payment-history"
                       onClick={() => setIsDropdownOpen(false)}
-                      className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800/70 transition-colors"
+                      className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
                     >
                       <CreditCard className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
                       <span>Lịch sử thanh toán</span>
@@ -210,7 +210,7 @@ export default function TopHeader() {
                     <Link
                       href="/favorites"
                       onClick={() => setIsDropdownOpen(false)}
-                      className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800/70 transition-colors"
+                      className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
                     >
                       <Heart className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
                       <span>{t("sidebar.favorites") || "Nội dung yêu thích"}</span>
@@ -219,7 +219,7 @@ export default function TopHeader() {
                     <Link
                       href="/my-contributions"
                       onClick={() => setIsDropdownOpen(false)}
-                      className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800/70 transition-colors"
+                      className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
                     >
                       <Lightbulb className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
                       <span>{t("sidebar.contributedQuestions") || "Câu hỏi đóng góp"}</span>
@@ -234,7 +234,7 @@ export default function TopHeader() {
                     <Link
                       href="/my-comments"
                       onClick={() => setIsDropdownOpen(false)}
-                      className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800/70 transition-colors"
+                      className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
                     >
                       <MessageCircle className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
                       <span>{t("sidebar.myComments") || "Bình luận của tôi"}</span>
@@ -244,7 +244,7 @@ export default function TopHeader() {
                       <Link
                         href="/admin"
                         onClick={() => setIsDropdownOpen(false)}
-                        className="group flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-slate-800/70 transition-colors"
+                        className="group flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
                       >
                         <div className="flex items-center gap-2.5">
                           <ShieldCheck className="w-4 h-4 text-primary" />

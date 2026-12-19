@@ -1491,7 +1491,7 @@ export const ARCHITECTURE_PATTERNS: ArchitecturePattern[] = [
           label: "Lập Trình Viên Đẩy Code",
           sublabel: "git push main",
           category: "devops",
-          categoryBadge: { label: "GIT REPO", bg: "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300", text: "text-slate-800" },
+          categoryBadge: { label: "GIT REPO", bg: "bg-slate-100 text-slate-800 dark:bg-muted dark:text-slate-300", text: "text-slate-800" },
           description: "Đẩy mã nguồn mới hoàn thành lên kho chứa GitHub hoặc GitLab.",
           meta: { latency: "Ngay tức thì", protocol: "Git SSH" },
           details: {

@@ -16,35 +16,36 @@ export default function CourseEditHeader({
   onSave,
 }: CourseEditHeaderProps) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-surface border border-border p-6 rounded-2xl shadow-xs">
-      <div className="flex items-center gap-4">
-        <Link 
-          href="/admin/courses" 
-          className="p-2 hover:bg-muted text-muted-foreground hover:text-foreground rounded-xl transition-colors border border-border cursor-pointer"
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex items-center gap-3">
+        <Link
+          href="/admin/courses"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           title="Quay lại danh sách khóa học"
         >
-          <ArrowLeft className="w-5 h-5" />
+          <ArrowLeft className="w-4 h-4" />
         </Link>
         <div className="min-w-0">
           <h1 className="text-xl font-bold tracking-tight text-foreground">
             Chỉnh sửa khóa học
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground truncate">
             {courseTitle || "Đang tải thông tin..."}
           </p>
         </div>
       </div>
       {onSave && (
         <Button
-          variant="accent"
+          type="button"
+          size="sm"
           onClick={onSave}
           disabled={isSaving}
-          className="gap-2 font-medium rounded-full cursor-pointer"
+          className="h-9 gap-1.5"
         >
           {isSaving ? (
-            <Loader2 className="animate-spin w-4 h-4" />
+            <Loader2 className="animate-spin w-3.5 h-3.5" />
           ) : (
-            <Save className="w-4 h-4" />
+            <Save className="w-3.5 h-3.5" />
           )}
           Lưu thay đổi
         </Button>

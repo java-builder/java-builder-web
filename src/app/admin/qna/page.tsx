@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Plus, Search, HelpCircle, CheckCircle2, AlertCircle, Sparkles, MessageSquare, Eye, Edit3, Trash2, Tag, Calendar, Wand2, Clock, Bug, Lightbulb } from "lucide-react";
+import { Plus, Search, CheckCircle2, AlertCircle, MessageSquare, Eye, Edit3, Trash2, Tag, Calendar, Wand2, Clock, Bug, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RefreshButton } from "@/components/ui/refresh-button";
 import { FilterSelect } from "@/components/ui/select";
@@ -16,6 +16,7 @@ import CreateQnAModal from "@/components/admin/qna/CreateQnAModal";
 import GenerateQnAWithAIModal from "@/components/admin/qna/GenerateQnAWithAIModal";
 import UpdateQnAModal from "@/components/admin/qna/UpdateQnAModal";
 import QnAPreviewModal from "@/components/admin/qna/QnAPreviewModal";
+import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
 
 export default function AdminQnAPage() {
   const { t } = useI18n();
@@ -116,13 +117,12 @@ export default function AdminQnAPage() {
   const totalComments = posts.reduce((sum, p) => sum + (p.commentCount || 0), 0);
 
   return (
-    <div className="p-4 sm:p-6">
+    <div className="p-4 sm:p-6 space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-surface border border-border p-6 rounded-2xl shadow-xs mb-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl flex items-center gap-2">
-            <MessageSquare className="h-6 w-6 text-primary" />
-            <span>{t("admin.qna.pageTitle")}</span>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+            {t("admin.qna.pageTitle")}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {t("admin.qna.pageSubtitle")}
@@ -139,76 +139,56 @@ export default function AdminQnAPage() {
           <Button
             onClick={() => setIsAIModalOpen(true)}
             variant="outline"
-            className="gap-2 h-9 border border-border text-primary hover:bg-primary-soft dark:hover:bg-orange-950/30 rounded-full shadow-xs font-medium cursor-pointer"
+            size="sm"
+            className="gap-1.5 text-primary hover:bg-primary/10"
           >
-            <Wand2 className="h-4 w-4 text-primary" />
+            <Wand2 className="h-3.5 w-3.5 text-primary" />
             <span>{t("admin.qna.btnGenerateAI")}</span>
           </Button>
 
           <Button
             onClick={() => setIsCreateOpen(true)}
-            variant="accent"
-            className="gap-2 h-9 rounded-full bg-primary hover:bg-primary-hover text-white shadow-xs font-semibold cursor-pointer"
+            size="sm"
+            className="gap-1.5"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-3.5 w-3.5" />
             <span>{t("admin.qna.btnCreateManual")}</span>
           </Button>
         </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div className="bg-surface rounded-2xl p-4 border border-border shadow-xs">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs sm:text-sm font-medium text-muted-foreground">{t("admin.qna.statTotal")}</p>
-              <p className="text-xl sm:text-2xl font-bold text-foreground mt-1">{totalElements}</p>
-            </div>
-            <div className="p-2 bg-primary-soft text-primary dark:bg-orange-950/40 dark:text-orange-400 border border-primary/20 rounded-xl">
-              <HelpCircle className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-surface rounded-2xl p-4 border border-border shadow-xs">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs sm:text-sm font-medium text-muted-foreground">{t("admin.qna.statSolved")}</p>
-              <p className="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">{totalSolved}</p>
-            </div>
-            <div className="p-2 bg-emerald-500/10 border border-emerald-500/20 rounded-xl">
-              <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-600 dark:text-emerald-400" />
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-surface rounded-2xl p-4 border border-border shadow-xs">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs sm:text-sm font-medium text-muted-foreground">{t("admin.qna.statChallenge")}</p>
-              <p className="text-xl sm:text-2xl font-bold text-purple-600 dark:text-purple-400 mt-1">{challengeCount}</p>
-            </div>
-            <div className="p-2 bg-purple-500/10 border border-purple-500/20 rounded-xl">
-              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600 dark:text-purple-400" />
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-surface rounded-2xl p-4 border border-border shadow-xs">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs sm:text-sm font-medium text-muted-foreground">{t("admin.qna.statComments")}</p>
-              <p className="text-xl sm:text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">{totalComments}</p>
-            </div>
-            <div className="p-2 bg-amber-500/10 border border-amber-500/20 rounded-xl">
-              <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 text-amber-600 dark:text-amber-400" />
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Unified Admin KPI Grid */}
+      <AdminStatsGrid
+        items={[
+          {
+            label: t("admin.qna.statTotal"),
+            value: totalElements,
+            icon: MessageSquare,
+            accent: "primary",
+          },
+          {
+            label: t("admin.qna.statSolved"),
+            value: totalSolved,
+            icon: CheckCircle2,
+            accent: "emerald",
+          },
+          {
+            label: t("admin.qna.statChallenge"),
+            value: challengeCount,
+            icon: Lightbulb,
+            accent: "violet",
+          },
+          {
+            label: t("admin.qna.statComments"),
+            value: totalComments,
+            icon: AlertCircle,
+            accent: "amber",
+          },
+        ]}
+      />
 
       {/* Search and Custom Filters Bar */}
-      <div className="relative z-20 rounded-2xl border border-border bg-surface p-4 shadow-xs mb-6">
+      <div className="relative z-20 rounded-xl border border-border bg-surface p-4 shadow-xs">
         <div className="flex flex-col sm:flex-row gap-3 justify-between items-center">
           {/* Search Input */}
           <div className="relative flex-1 w-full max-w-xl">
@@ -260,7 +240,7 @@ export default function AdminQnAPage() {
       </div>
 
       {/* Posts Table Container */}
-      <div className="bg-surface rounded-2xl border border-border shadow-xs overflow-hidden">
+      <div className="bg-surface rounded-xl border border-border shadow-xs overflow-hidden">
         {isLoading ? (
           <div className="p-12 text-center text-muted-foreground flex flex-col items-center justify-center gap-3">
             <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
@@ -303,8 +283,8 @@ export default function AdminQnAPage() {
                       <td className="px-6 py-4 max-w-md">
                         <div className="flex items-center gap-2 flex-wrap">
                           {isDaily && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
-                              <Sparkles className="w-3 h-3 shrink-0" />
+                            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                              <span className="h-1.5 w-1.5 rounded-full bg-purple-500 shrink-0" />
                               Daily
                             </span>
                           )}
@@ -322,7 +302,7 @@ export default function AdminQnAPage() {
                           )}
                           <button
                             onClick={() => setPreviewPost(post)}
-                            className="font-semibold text-foreground hover:text-accent text-left line-clamp-1 transition"
+                            className="font-semibold text-foreground hover:text-primary text-left line-clamp-1 transition cursor-pointer"
                           >
                             {post.title}
                           </button>
@@ -344,7 +324,7 @@ export default function AdminQnAPage() {
                             /* eslint-disable-next-line @next/next/no-img-element */
                             <img src={post.author.avatarUrl} alt="Avatar" className="w-6 h-6 rounded-full object-cover shrink-0" />
                           ) : (
-                            <div className="w-6 h-6 rounded-full bg-accent/20 text-accent font-bold text-[10px] flex items-center justify-center shrink-0">
+                            <div className="w-6 h-6 rounded-full bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center shrink-0">
                               {(post.author?.username || "A").substring(0, 1).toUpperCase()}
                             </div>
                           )}
@@ -399,7 +379,7 @@ export default function AdminQnAPage() {
                             variant="outline"
                             size="sm"
                             onClick={() => setPreviewPost(post)}
-                            className="h-8 gap-1 px-3 text-xs font-medium rounded-full cursor-pointer hover:text-primary"
+                            className="gap-1 hover:text-primary"
                           >
                             <Eye className="h-3.5 w-3.5" />
                             <span>Xem</span>
@@ -409,7 +389,7 @@ export default function AdminQnAPage() {
                             variant="outline"
                             size="sm"
                             onClick={() => setEditingPost(post)}
-                            className="h-8 gap-1 px-3 text-xs font-medium rounded-full cursor-pointer hover:text-primary"
+                            className="gap-1 hover:text-primary"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
                             <span>Sửa</span>
@@ -419,7 +399,7 @@ export default function AdminQnAPage() {
                             variant="outline"
                             size="sm"
                             onClick={() => handleDelete(post)}
-                            className="h-8 gap-1 px-3 text-xs font-medium rounded-full cursor-pointer border-destructive/25 text-destructive hover:bg-destructive/10 hover:border-destructive/40 hover:text-destructive dark:bg-surface"
+                            className="gap-1 border-destructive/25 text-destructive hover:bg-destructive/10 hover:border-destructive/40 hover:text-destructive"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                             <span>Xóa</span>

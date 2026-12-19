@@ -1,16 +1,16 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import { BookOpen, Compass, ArrowRight } from "lucide-react";
+import { CountUp } from "@/components/ui/count-up";
 
 interface BlogsHeroProps {
   badgeLabel: string;
   titleStart: string;
   titleAccent: string;
   description: string;
-  exploreLabel: string;
+  exploreLabel?: string;
   tagLabels: string[];
+  totalBlogs?: number;
+  totalCategories?: number;
 }
 
 export default function BlogsHero({
@@ -18,52 +18,39 @@ export default function BlogsHero({
   titleStart,
   titleAccent,
   description,
-  exploreLabel,
   tagLabels,
+  totalBlogs = 0,
+  totalCategories = 0,
 }: BlogsHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-border bg-surface">
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,90,31,0.08),transparent_60%)]"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#d0d7de_1px,transparent_1px)] dark:bg-[radial-gradient(#30363d_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,#000_20%,transparent_100%)] opacity-55"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary-soft text-primary border border-primary/20 shadow-2xs">
-              <svg className="w-2.5 h-2.5 fill-current shrink-0" viewBox="0 0 24 24">
-                <polygon points="6,3 20,12 6,21" />
-              </svg>
-              <span>{badgeLabel}</span>
-            </span>
+      <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7 space-y-3">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+              {badgeLabel}
+            </p>
 
-            <h1 className="text-2xl font-black tracking-tight text-foreground sm:text-4xl md:text-5xl leading-tight">
+            <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
               {titleStart}{" "}
               <span className="text-primary">{titleAccent}</span>
             </h1>
 
-            <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-text-muted">
+            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
               {description}
             </p>
 
-            <div className="pt-1 sm:pt-2 flex flex-wrap gap-3">
-              <Link
-                href="#blogs-list"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-hover px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md shadow-primary/25 transition active:scale-95 cursor-pointer whitespace-nowrap"
-              >
-                <Compass className="h-4 w-4" />
-                <span>{exploreLabel}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-
             {tagLabels.length > 0 && (
-              <div className="pt-2 sm:pt-3 flex flex-wrap gap-2">
+              <div className="pt-1 flex flex-wrap gap-1.5">
                 {tagLabels.map((label) => (
                   <span
                     key={label}
-                    className="inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground hover:text-primary transition-colors"
+                    className="inline-flex items-center rounded-md border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
                   >
                     {label}
                   </span>
@@ -72,21 +59,36 @@ export default function BlogsHero({
             )}
           </div>
 
-          <div className="hidden lg:col-span-5 lg:block">
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-slate-900 shadow-lg">
-              <Image
-                src="/banners/banner-blog.jpg"
-                alt="JavaBuilder Blogs"
-                width={600}
-                height={360}
-                className="h-64 w-full object-cover"
-                priority
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-primary/15 via-transparent to-transparent" />
-              <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-surface/95 px-3 py-1 text-[11px] font-semibold text-foreground shadow-xs border border-border backdrop-blur">
-                <BookOpen className="h-3.5 w-3.5 text-primary" />
-                JavaBuilder
-              </span>
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-border bg-background/80 backdrop-blur-xs p-5 shadow-2xs">
+              <div className="grid grid-cols-3 divide-x divide-border text-center">
+                <div className="px-2">
+                  <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                    {totalBlogs > 0 ? <CountUp value={totalBlogs} suffix="+" /> : "—"}
+                  </div>
+                  <div className="mt-1 text-xs font-medium text-muted-foreground">
+                    Bài viết
+                  </div>
+                </div>
+
+                <div className="px-2">
+                  <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                    {totalCategories > 0 ? <CountUp value={totalCategories} /> : "—"}
+                  </div>
+                  <div className="mt-1 text-xs font-medium text-muted-foreground">
+                    Chuyên mục
+                  </div>
+                </div>
+
+                <div className="px-2">
+                  <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                    <CountUp value={100} suffix="%" />
+                  </div>
+                  <div className="mt-1 text-xs font-medium text-muted-foreground">
+                    Miễn phí
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -6,7 +6,7 @@ export default function CoursesLoadingState() {
       {[1, 2, 3, 4, 5, 6].map((i) => (
         <div
           key={i}
-          className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800"
+          className="overflow-hidden rounded-2xl border border-slate-200 dark:border-border bg-white shadow-sm dark:border-border dark:bg-muted"
         >
           <div className="aspect-video  bg-gray-100 dark:bg-slate-700" />
           <div className="space-y-3 p-5">

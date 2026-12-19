@@ -114,10 +114,10 @@ export default function CommentList({
       {comments.length > 0 && (
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-200 dark:border-slate-700" />
+            <div className="w-full border-t border-gray-200 dark:border-border" />
           </div>
           <div className="relative flex justify-center">
-            <span className="bg-white dark:bg-slate-800 px-4 text-sm text-gray-500 dark:text-gray-400">
+            <span className="bg-white dark:bg-muted px-4 text-sm text-gray-500 dark:text-gray-400">
               Tất cả bình luận
             </span>
           </div>

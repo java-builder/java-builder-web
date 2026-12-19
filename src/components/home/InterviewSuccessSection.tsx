@@ -139,7 +139,7 @@ export default function InterviewSuccessSection() {
                     type="button"
                     onClick={() => setActiveCase(item)}
                     aria-label={`${role} (${outcome}) — ${t("home.interviewSuccess.clickToZoom")}`}
-                    className="relative block w-full aspect-[4/3] bg-slate-100/90 dark:bg-slate-900/90 border-b border-border overflow-hidden cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="relative block w-full aspect-[4/3] bg-slate-100/90 dark:bg-surface/90 border-b border-border overflow-hidden cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <Image
                       src={item.imageSrc}
@@ -234,7 +234,7 @@ export default function InterviewSuccessSection() {
             </div>
 
             {/* Modal Image Area */}
-            <div className="relative flex-1 min-h-[320px] sm:min-h-[460px] bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-4">
+            <div className="relative flex-1 min-h-[320px] sm:min-h-[460px] bg-slate-100 dark:bg-background flex items-center justify-center p-4">
               <div className="relative w-full h-[55vh] sm:h-[62vh]">
                 <Image
                   src={activeCase.imageSrc}

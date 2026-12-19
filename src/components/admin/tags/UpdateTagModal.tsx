@@ -118,7 +118,7 @@ export default function UpdateTagModal({
               type="text"
               value={tag.slug}
               disabled
-              className="block w-full cursor-not-allowed rounded-lg border border-gray-200 bg-gray-50 py-2 pl-8 pr-3 font-mono text-xs text-gray-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-gray-400"
+              className="block w-full cursor-not-allowed rounded-lg border border-gray-200 bg-gray-50 py-2 pl-8 pr-3 font-mono text-xs text-gray-500 dark:border-border dark:bg-surface/40 dark:text-gray-400"
             />
           </div>
           <p className="mt-1.5 text-[11px] text-gray-500 dark:text-gray-400">
@@ -160,7 +160,7 @@ export default function UpdateTagModal({
             <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
               Xem trước
             </p>
-            <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50/60 p-3 dark:border-slate-600 dark:bg-slate-900/30">
+            <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50/60 p-3 dark:border-border dark:bg-surface/30">
               <span className="inline-flex items-center gap-1.5 rounded-md bg-accent/10 px-2 py-0.5 text-sm font-semibold text-accent">
                 <Hash className="h-3 w-3" />
                 {name.trim()}

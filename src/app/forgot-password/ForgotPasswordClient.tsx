@@ -45,7 +45,7 @@ export default function ForgotPasswordClient() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-900 flex items-center justify-center px-3 sm:px-4 transition-colors duration-300">
+    <div className="min-h-screen bg-gray-50 dark:bg-surface flex items-center justify-center px-3 sm:px-4 transition-colors duration-300">
       <div className="w-full max-w-md">
         <div className="bg-card text-card-foreground rounded-2xl border border-border shadow-xs p-5 sm:p-8 transition-colors duration-300">
           {/* Header */}
@@ -139,7 +139,7 @@ export default function ForgotPasswordClient() {
                   autoComplete="email"
                   disabled={isLoading}
                   placeholder={t("profilePage.profileTab.email")}
-                  className="flex h-11 w-full rounded-full border border-slate-200 dark:border-slate-800 bg-transparent px-3 sm:px-4 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-slate-950 dark:focus:ring-slate-300 dark:focus:ring-accent-on-dark text-foreground transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex h-11 w-full rounded-full border border-slate-200 dark:border-border bg-transparent px-3 sm:px-4 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-slate-950 dark:focus:ring-slate-300 dark:focus:ring-accent-on-dark text-foreground transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   {...register("email", {
                     required: t("auth.emailRequired"),
                     pattern: {

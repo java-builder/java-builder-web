@@ -1,10 +1,10 @@
 "use client";
 
-import { Hash, RotateCw, Search, SlidersHorizontal, X } from "lucide-react";
+import { Hash, RotateCw, X } from "lucide-react";
 import { PaymentStatus } from "@/types/payment";
 import { Button } from "@/components/ui/button";
 import { DateTimePicker } from "@/components/ui/date-time-picker";
-import { CustomSelect, SelectOption } from "@/components/ui/select";
+import { FilterSelect, FilterOption } from "@/components/ui/select";
 import { useI18n } from "@/contexts/I18nContext";
 
 interface PaymentSearchBarProps {
@@ -36,7 +36,7 @@ export const PaymentSearchBar = ({
 }: PaymentSearchBarProps) => {
   const { t } = useI18n();
 
-  const statusOptions: SelectOption[] = [
+  const statusOptions: FilterOption[] = [
     { value: "", label: t("admin.documents.filterAllTypes") },
     {
       value: PaymentStatus.SUCCESS,
@@ -65,121 +65,82 @@ export const PaymentSearchBar = ({
     },
   ];
 
-  const activeFilterCount = [orderCode, startDate, endDate, status].filter(
-    Boolean
-  ).length;
-  const hasFilters = activeFilterCount > 0;
-
-
+  const hasFilters = Boolean(orderCode || startDate || endDate || status);
 
   return (
-    <div className="relative z-20 rounded-2xl border border-border bg-surface shadow-sm">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3 bg-muted/5 rounded-t-2xl">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-soft text-primary">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-primary" />
-          </div>
-          <h3 className="text-sm font-semibold text-foreground">
-            {t("admin.userSubscriptions.filterAllStatus")}
-          </h3>
-          {hasFilters && (
-            <span className="inline-flex items-center rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-semibold text-primary dark:bg-orange-950/40 dark:text-orange-400">
-              {activeFilterCount}
-            </span>
-          )}
-        </div>
-
-        <div className="flex items-center gap-2">
-          {hasFilters && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onClearFilters}
-              className="gap-1 text-muted-foreground hover:text-foreground h-8 rounded-full cursor-pointer"
-            >
-              <X className="h-3.5 w-3.5" />
-              {t("admin.payments.clearFilters")}
-            </Button>
-          )}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onRefresh}
-            disabled={isLoading}
-            className="gap-1.5 h-8 rounded-full cursor-pointer"
-          >
-            <RotateCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
-            {t("admin.questionContributions.refreshBtn")}
-          </Button>
-        </div>
+    <div className="relative z-20 flex flex-wrap items-center gap-2">
+      {/* Order code */}
+      <div className="relative w-full sm:w-44">
+        <Hash className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+        <input
+          type="number"
+          placeholder="Nhập mã đơn..."
+          value={orderCode}
+          onChange={(e) => onOrderCodeChange(e.target.value)}
+          className="h-9 w-full rounded-xl border border-border bg-surface pl-8.5 pr-3 text-xs text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+        />
       </div>
 
-      {/* Body */}
-      <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-        {/* Order code */}
-        <Field label="Mã đơn hàng">
-          <div className="relative">
-            <Hash className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/60" />
-            <input
-              type="number"
-              placeholder="Nhập mã đơn..."
-              value={orderCode}
-              onChange={(e) => onOrderCodeChange(e.target.value)}
-              className="flex h-9 w-full rounded-md border border-input bg-transparent py-1 pl-8 pr-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 text-foreground"
-            />
-          </div>
-        </Field>
+      {/* Status */}
+      <div className="w-full sm:w-44">
+        <FilterSelect
+          value={status}
+          onChange={(val) => onStatusChange(String(val))}
+          options={statusOptions}
+          placeholder="Trạng thái"
+          size="sm"
+          className="!block"
+          triggerClassName="!h-9 rounded-xl text-xs bg-surface border-border"
+        />
+      </div>
 
-        {/* Status */}
-        <Field label="Trạng thái">
-          <CustomSelect
-            value={status}
-            onChange={(val) => onStatusChange(String(val))}
-            options={statusOptions}
-            placeholder="Tất cả"
-            icon={<Search className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground/60" />}
-          />
-        </Field>
+      {/* Start date */}
+      <div className="w-full sm:w-44">
+        <DateTimePicker
+          value={startDate}
+          onChange={onStartDateChange}
+          placeholder="Từ ngày..."
+          presetType="start"
+        />
+      </div>
 
-        {/* Start date */}
-        <Field label="Từ ngày">
-          <DateTimePicker
-            value={startDate}
-            onChange={onStartDateChange}
-            placeholder="Chọn ngày bắt đầu..."
-            presetType="start"
-          />
-        </Field>
+      {/* End date */}
+      <div className="w-full sm:w-44">
+        <DateTimePicker
+          value={endDate}
+          onChange={onEndDateChange}
+          placeholder="Đến ngày..."
+          align="right"
+          presetType="end"
+        />
+      </div>
 
-        {/* End date */}
-        <Field label="Đến ngày">
-          <DateTimePicker
-            value={endDate}
-            onChange={onEndDateChange}
-            placeholder="Chọn ngày kết thúc..."
-            align="right"
-            presetType="end"
-          />
-        </Field>
+      {/* Actions */}
+      <div className="flex items-center gap-2 ml-auto">
+        {hasFilters && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={onClearFilters}
+            className="h-9 gap-1.5 rounded-xl border-border bg-surface text-xs text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+          >
+            <X className="h-3.5 w-3.5" />
+            {t("admin.payments.clearFilters")}
+          </Button>
+        )}
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={onRefresh}
+          disabled={isLoading}
+          className="h-9 gap-1.5 rounded-xl border-border bg-surface text-xs cursor-pointer"
+        >
+          <RotateCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
+          {t("admin.questionContributions.refreshBtn")}
+        </Button>
       </div>
     </div>
   );
 };
-
-function Field({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-        {label}
-      </label>
-      {children}
-    </div>
-  );
-}

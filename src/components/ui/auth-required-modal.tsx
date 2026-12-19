@@ -55,7 +55,7 @@ export default function AuthRequiredModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 rounded-full border border-border bg-white px-3 py-2 text-sm font-medium text-foreground transition hover:bg-primary-soft/50 dark:border-border dark:bg-surface dark:text-slate-200 dark:hover:bg-slate-800"
+                className="flex-1 rounded-full border border-border bg-white px-3 py-2 text-sm font-medium text-foreground transition hover:bg-primary-soft/50 dark:border-border dark:bg-surface dark:text-slate-200 dark:hover:bg-muted"
               >
                 {t("common.later")}
               </button>

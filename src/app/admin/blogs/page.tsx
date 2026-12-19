@@ -13,6 +13,7 @@ import { Pagination } from "@/components/ui/pagination";
 import { Plus, Newspaper, CheckCircle2, Pencil, Archive, Search, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RefreshButton } from "@/components/ui/refresh-button";
+import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
 import { useI18n } from "@/contexts/I18nContext";
 import { toast } from "react-hot-toast";
 import { extractBlobErrorMessage } from "@/utils/fileDownload";
@@ -160,61 +161,36 @@ export default function BlogsPage() {
           </div>
         </div>
       </div>
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <div className="bg-card rounded-xl p-6 border border-border shadow-sm">
-          <div className="flex items-center">
-            <div className="p-2 bg-accent/10 rounded-lg">
-              <Newspaper className="w-6 h-6 text-accent" />
-            </div>
-            <div className="ml-4">
-              <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">Tổng bài viết</p>
-              <p className="text-2xl font-bold text-foreground mt-1">
-                {filteredStats.total}
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="bg-card rounded-xl p-6 border border-border shadow-sm">
-          <div className="flex items-center">
-            <div className="p-2 bg-green-100 dark:bg-green-950/20 rounded-lg">
-              <CheckCircle2 className="w-6 h-6 text-green-600 dark:text-green-400" />
-            </div>
-            <div className="ml-4">
-              <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">Đã xuất bản</p>
-              <p className="text-2xl font-bold text-foreground mt-1">
-                {filteredStats.published}
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="bg-card rounded-xl p-6 border border-border shadow-sm">
-          <div className="flex items-center">
-            <div className="p-2 bg-yellow-100 dark:bg-yellow-950/20 rounded-lg">
-              <Pencil className="w-6 h-6 text-yellow-600 dark:text-yellow-400" />
-            </div>
-            <div className="ml-4">
-              <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">Bản nháp</p>
-              <p className="text-2xl font-bold text-foreground mt-1">
-                {filteredStats.draft}
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="bg-card rounded-xl p-6 border border-border shadow-sm">
-          <div className="flex items-center">
-            <div className="p-2 bg-muted rounded-lg">
-              <Archive className="w-6 h-6 text-muted-foreground" />
-            </div>
-            <div className="ml-4">
-              <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">Lưu trữ</p>
-              <p className="text-2xl font-bold text-foreground mt-1">
-                {filteredStats.archived}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Unified KPI Stats */}
+      <AdminStatsGrid
+        className="mb-6"
+        items={[
+          {
+            label: "Tổng bài viết",
+            value: pagination.totalElements || filteredStats.total,
+            icon: Newspaper,
+            accent: "primary",
+          },
+          {
+            label: "Đã xuất bản",
+            value: filteredStats.published,
+            icon: CheckCircle2,
+            accent: "emerald",
+          },
+          {
+            label: "Bản nháp",
+            value: filteredStats.draft,
+            icon: Pencil,
+            accent: "amber",
+          },
+          {
+            label: "Lưu trữ",
+            value: filteredStats.archived,
+            icon: Archive,
+            accent: "neutral",
+          },
+        ]}
+      />
 
       {/* Search */}
       <div className="bg-muted/30 rounded-xl p-6 mb-6 border border-border">

@@ -333,7 +333,7 @@ export default function ChatWindow({
             <h2 className="text-sm font-bold text-foreground flex items-center gap-1.5 min-w-0">
               <span className="truncate">{conversation.name}</span>
               {conversation.courseTag && conversation.courseTag !== "Thành viên" && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 font-mono font-bold shrink-0 whitespace-nowrap">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 dark:bg-muted dark:text-slate-200 dark:border-border font-mono font-bold shrink-0 whitespace-nowrap">
                   {conversation.courseTag}
                 </span>
               )}

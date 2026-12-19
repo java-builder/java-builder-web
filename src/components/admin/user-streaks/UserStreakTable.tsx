@@ -6,12 +6,7 @@ import { Button } from "@/components/ui/button";
 import { UserStreakMobileCard } from "./UserStreakMobileCard";
 import {
   Flame,
-  Trophy,
   Bell,
-  CheckCircle2,
-  AlertTriangle,
-  XCircle,
-  Calendar,
   RotateCcw,
 } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
@@ -56,23 +51,23 @@ export const UserStreakTable = ({
     switch (status) {
       case "ACTIVE_TODAY":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
-            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
             {t("admin.userStreaks.statActiveStreaks")}
           </span>
         );
       case "AT_RISK":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20  whitespace-nowrap">
-            <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 whitespace-nowrap">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500 shrink-0" />
             {t("admin.userStreaks.statAtRisk")}
           </span>
         );
       case "BROKEN":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20 whitespace-nowrap">
-            <XCircle className="w-3.5 h-3.5 shrink-0" />
-            {t("admin.userStreaks.colStatus")}
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-muted/70 text-muted-foreground border border-border whitespace-nowrap">
+            <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground shrink-0" />
+            Đã đứt chuỗi
           </span>
         );
       default:
@@ -82,17 +77,20 @@ export const UserStreakTable = ({
 
   if (isLoading) {
     return (
-      <div className="space-y-4">
-        {/* Mobile Loading Skeleton */}
-        <div className="block md:hidden space-y-3 ">
+      <div className="space-y-4 animate-pulse">
+        <div className="block md:hidden space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-32 bg-card border border-border rounded-xl" />
+            <div key={i} className="h-32 bg-surface border border-border rounded-xl" />
           ))}
         </div>
-        {/* Desktop Loading Skeleton */}
-        <div className="hidden md:block overflow-x-auto rounded-xl border border-border bg-card shadow-sm p-6 space-y-4 ">
+        <div className="hidden md:block overflow-hidden rounded-xl border border-border bg-surface divide-y divide-border">
           {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="h-12 bg-muted/60 rounded-xl" />
+            <div key={i} className="flex items-center justify-between gap-4 px-5 py-4">
+              <div className="h-4 bg-muted rounded w-48" />
+              <div className="h-4 bg-muted rounded w-20" />
+              <div className="h-4 bg-muted rounded w-20" />
+              <div className="h-5 bg-muted rounded w-24" />
+            </div>
           ))}
         </div>
       </div>
@@ -101,9 +99,9 @@ export const UserStreakTable = ({
 
   if (streaks.length === 0) {
     return (
-      <div className="rounded-xl border border-border bg-card shadow-sm py-16 text-center space-y-3">
-        <div className="w-12 h-12 rounded-full bg-orange-500/10 text-orange-500 mx-auto flex items-center justify-center">
-          <Flame className="w-6 h-6" />
+      <div className="rounded-xl border border-border bg-surface py-16 text-center space-y-3">
+        <div className="w-11 h-11 rounded-xl border border-border bg-muted/50 text-muted-foreground mx-auto flex items-center justify-center">
+          <Flame className="w-5 h-5" />
         </div>
         <p className="text-sm font-medium text-foreground">{t("admin.common.noData")}</p>
       </div>
@@ -124,7 +122,7 @@ export const UserStreakTable = ({
       </div>
 
       {/* Desktop Table (Visible on md+ screens) */}
-      <div className="hidden md:block overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+      <div className="hidden md:block overflow-hidden rounded-xl border border-border bg-surface">
         {isCustomized && (
           <div className="flex justify-end border-b border-border px-5 py-2.5 bg-muted/20">
             <button
@@ -222,26 +220,23 @@ export const UserStreakTable = ({
 
                   {/* Current Streak */}
                   <td className="px-5 py-3.5 whitespace-nowrap overflow-hidden">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl font-bold text-sm bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20">
-                      <Flame className="w-4 h-4 fill-orange-500 text-orange-500" />
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-sm tabular-nums text-foreground">
+                      <Flame className="w-3.5 h-3.5 text-primary shrink-0" />
                       {user.currentStreak}
+                      <span className="text-xs font-normal text-muted-foreground">ngày</span>
                     </span>
                   </td>
 
                   {/* Longest Streak */}
                   <td className="px-5 py-3.5 whitespace-nowrap overflow-hidden">
-                    <div className="flex items-center gap-1.5 font-semibold text-muted-foreground">
-                      <Trophy className="w-3.5 h-3.5 text-yellow-500 shrink-0" />
-                      <span>{user.longestStreak}</span>
-                    </div>
+                    <span className="text-xs font-medium tabular-nums text-muted-foreground">
+                      {user.longestStreak} ngày
+                    </span>
                   </td>
 
                   {/* Last Activity */}
-                  <td className="px-5 py-3.5 text-muted-foreground whitespace-nowrap overflow-hidden truncate">
-                    <div className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-muted-foreground/60 shrink-0" />
-                      <span>{user.lastActivityDate || "-"}</span>
-                    </div>
+                  <td className="px-5 py-3.5 text-xs tabular-nums text-muted-foreground whitespace-nowrap overflow-hidden truncate">
+                    {user.lastActivityDate || "—"}
                   </td>
 
                   {/* Status badge */}

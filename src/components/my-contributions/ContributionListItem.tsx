@@ -31,7 +31,7 @@ export default function ContributionListItem({
     <button
       type="button"
       onClick={onView}
-      className="group flex w-full flex-col gap-3 px-4 py-4 text-left transition hover:bg-gray-50 dark:hover:bg-slate-700/40 sm:px-6"
+      className="group flex w-full flex-col gap-3 px-4 py-4 text-left transition hover:bg-gray-50 dark:hover:bg-muted/40 sm:px-6"
     >
       <div className="flex items-start justify-between gap-3">
         <h3 className="line-clamp-2 flex-1 text-sm font-semibold leading-snug text-gray-900 transition group-hover:text-accent dark:text-white">

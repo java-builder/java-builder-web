@@ -280,7 +280,7 @@ export default function Sidebar() {
           )}
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="p-1.5 rounded-full text-text-muted hover:text-primary hover:bg-primary-soft dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-full text-text-muted hover:text-primary hover:bg-primary-soft dark:hover:bg-muted transition-colors cursor-pointer shrink-0"
             aria-label={isCollapsed ? "Mở rộng sidebar" : "Thu gọn sidebar"}
           >
             {isCollapsed ? (

@@ -100,7 +100,7 @@ export default function ChatDetailDrawer({
 
         <h4 className="text-base font-bold text-foreground">{conversation.name}</h4>
         {conversation.courseTag && (
-          <span className="mt-1.5 text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 font-mono font-extrabold">
+          <span className="mt-1.5 text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 dark:bg-muted dark:text-slate-200 dark:border-border font-mono font-extrabold">
             {conversation.courseTag}
           </span>
         )}

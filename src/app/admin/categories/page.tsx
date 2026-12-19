@@ -5,6 +5,8 @@ import { categoryService } from "@/services/category.service";
 import { CategoryDetailResponse, CategoryType } from "@/types/category";
 import { useConfirm } from "@/hooks/useConfirm";
 import { useI18n } from "@/contexts/I18nContext";
+import { FolderKanban, Newspaper, MessageSquare, Trophy } from "lucide-react";
+import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
 import {
   CategoriesHeader,
   CategoryTable,
@@ -99,6 +101,42 @@ export default function CategoriesPage() {
         onCreate={() => setIsCreateOpen(true)}
         onRefresh={fetchAll}
         isLoading={isLoading}
+      />
+
+      <AdminStatsGrid
+        isLoading={isLoading && totalCount === 0}
+        items={[
+          {
+            label: "Tổng danh mục",
+            value: totalCount,
+            icon: FolderKanban,
+            accent: "neutral",
+          },
+          {
+            label: "Danh mục Blog",
+            value: blogCategories.length,
+            icon: Newspaper,
+            accent: "sky",
+            active: activeTab === CategoryType.BLOG,
+            onClick: () => setActiveTab(CategoryType.BLOG),
+          },
+          {
+            label: "Danh mục Q&A",
+            value: postCategories.length,
+            icon: MessageSquare,
+            accent: "emerald",
+            active: activeTab === CategoryType.POST,
+            onClick: () => setActiveTab(CategoryType.POST),
+          },
+          {
+            label: "Danh mục Thử thách",
+            value: challengeCategories.length,
+            icon: Trophy,
+            accent: "primary",
+            active: activeTab === CategoryType.CHALLENGE,
+            onClick: () => setActiveTab(CategoryType.CHALLENGE),
+          },
+        ]}
       />
 
       <CategoryTabs

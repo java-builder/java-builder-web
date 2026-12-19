@@ -20,10 +20,10 @@ export const formatYAxis = (value: number): string => {
 };
 
 export const getChartColors = (isDark: boolean) => ({
-  text: isDark ? "#9ca3af" : "#6b7280",
-  grid: isDark ? "#374151" : "#e5e7eb",
-  tooltipBg: isDark ? "rgba(31, 41, 55, 0.95)" : "rgba(255, 255, 255, 0.95)",
-  tooltipBorder: isDark ? "#4b5563" : "#e5e7eb",
-  tooltipText: isDark ? "#fff" : "#111827",
+  text: isDark ? "#8b949e" : "#64748b",
+  grid: isDark ? "#30363d" : "#e2e8f0",
+  tooltipBg: isDark ? "#161b22" : "#ffffff",
+  tooltipBorder: isDark ? "#30363d" : "#e2e8f0",
+  tooltipText: isDark ? "#e6edf3" : "#0f172a",
 });
 

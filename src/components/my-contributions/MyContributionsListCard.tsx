@@ -17,8 +17,8 @@ export default function MyContributionsListCard({
   children,
 }: MyContributionsListCardProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
-      <div className="flex items-center justify-between border-b border-gray-200 px-5 py-3 dark:border-slate-700">
+    <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-border bg-white shadow-sm dark:border-border dark:bg-muted">
+      <div className="flex items-center justify-between border-b border-gray-200 px-5 py-3 dark:border-border">
         <div className="flex items-center gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/10">
             <ListChecks className="h-3.5 w-3.5 text-accent" />

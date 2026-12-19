@@ -88,7 +88,7 @@ export default function BlogDetailPage() {
   // Loading state
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+      <div className="min-h-screen bg-gray-50 dark:bg-surface">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-8">
           <div className="">
             <div className="h-8 bg-gray-200 dark:bg-slate-700 rounded w-1/3 mb-4"></div>
@@ -107,7 +107,7 @@ export default function BlogDetailPage() {
 
   if (!authApi.isAuthenticated()) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+      <div className="min-h-screen bg-gray-50 dark:bg-surface">
         <AuthRequiredModal
           isOpen={true}
           onClose={() => router.push("/blogs")}
@@ -122,7 +122,7 @@ export default function BlogDetailPage() {
 
   if (error || !blog) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+      <div className="min-h-screen bg-gray-50 dark:bg-surface">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-16">
           <div className="text-center">
             <div className="mx-auto w-24 h-24 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mb-4">
@@ -161,10 +161,10 @@ export default function BlogDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-8">
           {/* Main Content */}
           <div className="lg:col-span-3 order-1">
-            <article className="bg-white dark:bg-slate-800 rounded-lg sm:rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 dark:border-slate-700 overflow-hidden">
+            <article className="bg-white dark:bg-muted rounded-lg sm:rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 dark:border-border overflow-hidden">
                 {/* Featured Image */}
                 {blog.thumbnailUrl && (
-                  <div className="aspect-[16/9] w-full overflow-hidden relative bg-gray-100 dark:bg-slate-800 rounded-lg">
+                  <div className="aspect-[16/9] w-full overflow-hidden relative bg-gray-100 dark:bg-muted rounded-lg">
                     <Image
                       src={blog.thumbnailUrl}
                       alt={blog.title}
@@ -200,7 +200,7 @@ export default function BlogDetailPage() {
               </article>
 
             {/* Comments */}
-            <div id="comments-section" className="mt-4 sm:mt-6 lg:mt-8 bg-white dark:bg-slate-800 rounded-lg sm:rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 dark:border-slate-700 p-3 sm:p-5 md:p-6">
+            <div id="comments-section" className="mt-4 sm:mt-6 lg:mt-8 bg-white dark:bg-muted rounded-lg sm:rounded-xl lg:rounded-2xl shadow-sm border border-gray-200 dark:border-border p-3 sm:p-5 md:p-6">
                 <CommentList
                   comments={comments}
                   onAddComment={handleAddComment}

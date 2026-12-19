@@ -49,9 +49,9 @@ export default function SubscriptionCard({
         : labels.statusCancelled;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+    <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-border bg-white shadow-sm dark:border-border dark:bg-muted">
       {/* Header */}
-      <div className="flex flex-col gap-3 border-b border-gray-200 px-5 py-4 dark:border-slate-700 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-gray-200 px-5 py-4 dark:border-border sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3 min-w-0">
           <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
             <Crown className="h-5 w-5" />
@@ -87,7 +87,7 @@ export default function SubscriptionCard({
       </div>
 
       {/* KPI strip */}
-      <div className="flex flex-col divide-y divide-gray-200 dark:divide-slate-700 sm:flex-row sm:divide-x sm:divide-y-0">
+      <div className="flex flex-col divide-y divide-gray-200 dark:divide-border sm:flex-row sm:divide-x sm:divide-y-0">
         <InfoCell
           icon={<CalendarCheck className="h-4 w-4 text-emerald-500" />}
           label={labels.startDate}

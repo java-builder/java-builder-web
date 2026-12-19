@@ -154,7 +154,7 @@ export default function CreateRoleModal({
             <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
               Xem trước tag role
             </p>
-            <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50/60 p-3 dark:border-slate-600 dark:bg-slate-900/30">
+            <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50/60 p-3 dark:border-border dark:bg-surface/30">
               <span className="inline-flex items-center gap-1.5 rounded-md bg-pink-100 dark:bg-pink-900/30 px-2 py-0.5 text-sm font-semibold text-pink-700 dark:text-pink-400">
                 <Shield className="h-3 w-3" />
                 {name.trim().toUpperCase()}

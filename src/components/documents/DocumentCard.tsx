@@ -42,7 +42,7 @@ export default function DocumentCard({ document, index = 0 }: DocumentCardProps)
       },
       [DocumentType.OTHER]: {
         name: t("documentsPage.types.other"),
-        color: "bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+        color: "bg-slate-100 text-slate-700 border border-slate-200 dark:bg-muted dark:text-slate-300 dark:border-border",
         icon: "📋"
       }
     };

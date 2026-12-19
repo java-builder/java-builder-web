@@ -56,7 +56,7 @@ export const ArchitectureCard: React.FC<ArchitectureCardProps> = ({
       case "Chuyên sâu":
         return "text-purple-700 bg-purple-50 border-purple-200/80 dark:bg-purple-950/40 dark:text-purple-400 dark:border-purple-900/60";
       default:
-        return "text-slate-700 bg-slate-50 border-slate-200 dark:bg-slate-800 dark:text-slate-300";
+        return "text-slate-700 bg-slate-50 border-slate-200 dark:bg-muted dark:text-slate-300";
     }
   };
 
@@ -69,7 +69,7 @@ export const ArchitectureCard: React.FC<ArchitectureCardProps> = ({
       <div className="space-y-3.5">
         <div className="flex items-center justify-between gap-2">
           {/* Category Chip */}
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#1E242E] border border-slate-200/80 dark:border-slate-800 text-xs font-semibold text-foreground">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#1E242E] border border-slate-200/80 dark:border-border text-xs font-semibold text-foreground">
             {categoryIcon}
             <span className="font-mono text-[11px] uppercase tracking-wider">{categoryLabel}</span>
           </div>
@@ -101,7 +101,7 @@ export const ArchitectureCard: React.FC<ArchitectureCardProps> = ({
           </div>
 
           {/* Narrative context */}
-          <p className="text-xs text-foreground/80 font-medium leading-relaxed italic border-l-2 border-slate-300 dark:border-slate-600 pl-2.5">
+          <p className="text-xs text-foreground/80 font-medium leading-relaxed italic border-l-2 border-slate-300 dark:border-border pl-2.5">
             &ldquo;{pattern.flowNarrative}&rdquo;
           </p>
 

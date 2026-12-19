@@ -91,7 +91,7 @@ export const Pagination = ({
               onClick={() => onPageChange(p)}
               className={`min-w-[28px] sm:min-w-[32px] h-7 sm:h-8 px-1.5 sm:px-2 text-xs sm:text-sm rounded-full font-medium transition-colors cursor-pointer ${currentPage === p
                 ? "bg-primary text-white shadow-xs font-semibold"
-                : "bg-white border border-border text-foreground hover:bg-primary-soft hover:text-primary dark:bg-surface dark:border-border dark:text-gray-300 dark:hover:bg-slate-700 dark:hover:text-primary"
+                : "bg-white border border-border text-foreground hover:bg-primary-soft hover:text-primary dark:bg-surface dark:border-border dark:text-gray-300 dark:hover:bg-muted dark:hover:text-primary"
                 }`}
             >
               {p}

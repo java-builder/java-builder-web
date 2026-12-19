@@ -53,7 +53,11 @@ export default function AboutPage() {
       "AWS (Amazon Web Services)",
       "Google Cloud Platform (GCP)",
       "Docker",
+      "Kubernetes",
+      "ArgoCD",
       "CI/CD (Jenkins, GitHub Actions)",
+      "Prometheus",
+      "Grafana",
       "ELK Stack",
       "SonarQube",
       "Apache Kafka",
@@ -81,13 +85,13 @@ export default function AboutPage() {
       />
       <Suspense
         fallback={
-          <div className="min-h-screen bg-gray-50/50 dark:bg-slate-900 p-8  space-y-8">
+          <div className="min-h-screen bg-gray-50/50 dark:bg-surface p-8  space-y-8">
             <div className="max-w-6xl mx-auto space-y-6">
-              <div className="h-64 bg-gray-200 dark:bg-slate-800 rounded-2xl" />
-              <div className="h-80 bg-gray-200 dark:bg-slate-800 rounded-2xl" />
+              <div className="h-64 bg-gray-200 dark:bg-muted rounded-2xl" />
+              <div className="h-80 bg-gray-200 dark:bg-muted rounded-2xl" />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-60 bg-gray-200 dark:bg-slate-800 rounded-2xl" />
+                  <div key={i} className="h-60 bg-gray-200 dark:bg-muted rounded-2xl" />
                 ))}
               </div>
             </div>

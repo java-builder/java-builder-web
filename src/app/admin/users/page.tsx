@@ -16,6 +16,7 @@ import { UserStatsCards } from "@/components/admin/users/UserStatsCards";
 import { UserSearchBar } from "@/components/admin/users/UserSearchBar";
 import { UsersHeader } from "@/components/admin/users/UsersHeader";
 import { UsersTable } from "@/components/admin/users/UsersTable";
+import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
 
 import { useI18n } from "@/contexts/I18nContext";
@@ -122,7 +123,7 @@ export default function UsersPage() {
 
   if (isLoading && !response) {
     return (
-      <div className="p-4 sm:p-6 space-y-6  bg-gray-50 dark:bg-slate-900 min-h-screen">
+      <div className="p-4 sm:p-6 space-y-6 bg-background min-h-screen">
         <div className="flex justify-between items-center mb-6">
           <div className="space-y-2">
             <div className="h-7 bg-muted rounded w-48" />
@@ -130,7 +131,7 @@ export default function UsersPage() {
           </div>
           <div className="h-10 bg-muted rounded w-32" />
         </div>
-        <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
+        <div className="overflow-x-auto rounded-xl border border-border bg-surface shadow-sm">
           <table className="w-full divide-y divide-border">
             <thead className="bg-muted/40">
               <tr>
@@ -164,21 +165,22 @@ export default function UsersPage() {
   if (error && !response) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background p-4">
-        <div className="max-w-md rounded-2xl border border-border bg-surface p-8 text-center shadow-xs">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 dark:bg-rose-900/20">
+        <div className="max-w-md rounded-xl border border-border bg-surface p-8 text-center shadow-xs">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-500/10">
             <AlertCircle className="h-6 w-6 text-rose-600 dark:text-rose-400" />
           </div>
-          <h3 className="text-base font-semibold text-gray-900 dark:text-white">
+          <h3 className="text-base font-semibold text-foreground">
             Lỗi khi tải dữ liệu
           </h3>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{error}</p>
-          <button
+          <p className="mt-1 text-sm text-muted-foreground">{error}</p>
+          <Button
             type="button"
+            size="sm"
             onClick={refetch}
-            className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-primary hover:bg-primary-hover text-white shadow-xs px-4 py-2 text-sm font-semibold transition cursor-pointer"
+            className="mt-5"
           >
             Thử lại
-          </button>
+          </Button>
         </div>
       </div>
     );

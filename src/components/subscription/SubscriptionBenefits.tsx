@@ -12,8 +12,8 @@ export default function SubscriptionBenefits({
   items,
 }: SubscriptionBenefitsProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
-      <div className="flex items-center gap-2 border-b border-gray-200 px-5 py-3 dark:border-slate-700">
+    <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-border bg-white shadow-sm dark:border-border dark:bg-muted">
+      <div className="flex items-center gap-2 border-b border-gray-200 px-5 py-3 dark:border-border">
         <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/10">
           <Sparkles className="h-3.5 w-3.5 text-accent" />
         </div>
@@ -22,7 +22,7 @@ export default function SubscriptionBenefits({
         </h3>
       </div>
 
-      <ul className="divide-y divide-gray-100 dark:divide-slate-700">
+      <ul className="divide-y divide-gray-100 dark:divide-border">
         {items.map((item, idx) => (
           <li
             key={idx}

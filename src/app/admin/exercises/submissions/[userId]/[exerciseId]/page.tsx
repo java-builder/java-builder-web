@@ -55,7 +55,7 @@ export default function UserExerciseSubmissionsPage() {
 
   if (isLoading) {
     return (
-      <div className="p-6 space-y-6  max-w-7xl mx-auto bg-gray-50 dark:bg-slate-900 min-h-screen">
+      <div className="p-6 space-y-6 max-w-7xl mx-auto bg-background min-h-screen">
         <div className="flex justify-between items-center">
           <div className="space-y-2 flex-grow">
             <div className="h-7 bg-muted rounded w-1/4" />
@@ -64,8 +64,8 @@ export default function UserExerciseSubmissionsPage() {
           <div className="h-10 bg-muted rounded w-28 shrink-0" />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-surface border border-border rounded-2xl p-6 space-y-4 h-[500px]" />
-          <div className="bg-surface border border-border rounded-2xl p-6 space-y-4 h-[500px]" />
+          <div className="lg:col-span-2 bg-surface border border-border rounded-xl p-6 space-y-4 h-[500px]" />
+          <div className="bg-surface border border-border rounded-xl p-6 space-y-4 h-[500px]" />
         </div>
       </div>
     );
@@ -84,7 +84,7 @@ export default function UserExerciseSubmissionsPage() {
           <ArrowLeft className="h-4 w-4" />
           Quay lại
         </Button>
-        <h1 className="text-xl font-bold text-foreground sm:text-2xl">Lịch sử làm bài</h1>
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">Lịch sử làm bài</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Chi tiết tất cả các lần làm bài của học viên
         </p>

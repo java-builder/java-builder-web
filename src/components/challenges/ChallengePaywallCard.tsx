@@ -119,7 +119,7 @@ export function ChallengePaywallCard({
           <button
             type="button"
             onClick={onUnlockStandalone}
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-gray-300 bg-white px-4 py-2.5 text-xs font-bold text-gray-800 transition hover:bg-gray-100 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700 cursor-pointer text-center"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-gray-300 bg-white px-4 py-2.5 text-xs font-bold text-gray-800 transition hover:bg-gray-100 dark:border-border dark:bg-muted dark:text-white dark:hover:bg-muted cursor-pointer text-center"
           >
             <Sparkles className="w-4 h-4 text-[#FF5A1F]" />
             <span>Mua lẻ riêng ({standalonePrice.toLocaleString("vi-VN")} đ)</span>
@@ -129,7 +129,7 @@ export function ChallengePaywallCard({
 
       {/* Teaser Preview of Today's Lesson (Blurred) */}
       {activeDay && (
-        <div className="relative overflow-hidden rounded-xl border border-gray-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800 text-left max-w-2xl mx-auto opacity-60 filter blur-[1px] pointer-events-none select-none">
+        <div className="relative overflow-hidden rounded-xl border border-gray-200 bg-white p-4 dark:border-border dark:bg-muted text-left max-w-2xl mx-auto opacity-60 filter blur-[1px] pointer-events-none select-none">
           <div className="text-xs font-bold text-gray-400">Xem trước nội dung Ngày {activeDay.day}:</div>
           <div className="text-sm font-semibold text-gray-800 dark:text-gray-200 mt-1">{activeDay.title}</div>
           <div className="text-xs text-gray-500 mt-1">{activeDay.tagline}</div>

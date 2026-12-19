@@ -193,9 +193,9 @@ export default function DocumentsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[...Array(6)].map((_, i) => (
               <div key={i} className="bg-white dark:bg-surface border border-[#E8E8E8] dark:border-border rounded-2xl p-4 animate-pulse space-y-3">
-                <div className="aspect-[16/10] bg-slate-100 dark:bg-slate-800 rounded-xl" />
-                <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded w-3/4" />
-                <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded w-full" />
+                <div className="aspect-[16/10] bg-slate-100 dark:bg-muted rounded-xl" />
+                <div className="h-4 bg-slate-100 dark:bg-muted rounded w-3/4" />
+                <div className="h-3 bg-slate-100 dark:bg-muted rounded w-full" />
               </div>
             ))}
           </div>

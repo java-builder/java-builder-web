@@ -100,12 +100,12 @@ export default function CertificateDetailModal({
         </div>
 
         {/* Modal Certificate Viewer Body */}
-        <div className="p-2 sm:p-6 md:p-8 overflow-y-auto flex justify-center bg-slate-100/70 dark:bg-slate-950/40 min-h-0 flex-1">
+        <div className="p-2 sm:p-6 md:p-8 overflow-y-auto flex justify-center bg-slate-100/70 dark:bg-background/40 min-h-0 flex-1">
 
           {/* World-Class Executive Certificate Canvas */}
           <div
             id="certificate-modal-content"
-            className="w-full aspect-[1.414/1] min-w-0 max-w-[820px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 sm:p-7 md:p-9 flex flex-col justify-between relative shadow-xl select-none overflow-hidden my-auto"
+            className="w-full aspect-[1.414/1] min-w-0 max-w-[820px] bg-white dark:bg-surface text-slate-900 dark:text-slate-100 border border-slate-200/80 dark:border-border rounded-2xl p-3 sm:p-7 md:p-9 flex flex-col justify-between relative shadow-xl select-none overflow-hidden my-auto"
           >
             {/* Subtle Ambient Background Gradient */}
             <div className="absolute inset-0 bg-radial from-amber-500/5 via-transparent to-transparent opacity-80 pointer-events-none" />
@@ -117,7 +117,7 @@ export default function CertificateDetailModal({
             <div className="absolute bottom-1.5 right-1.5 sm:bottom-2.5 sm:right-2.5 w-3 h-3 sm:w-4.5 sm:h-4.5 border-b-2 border-r-2 border-amber-500/35 rounded-br-md pointer-events-none" />
 
             {/* Header */}
-            <div className="flex justify-between items-center z-10 border-b border-slate-100 dark:border-slate-800/80 pb-1.5 sm:pb-3">
+            <div className="flex justify-between items-center z-10 border-b border-slate-100 dark:border-border/80 pb-1.5 sm:pb-3">
               <div className="flex items-center gap-1.5 sm:gap-3">
                 <div className="relative w-5 h-5 sm:w-8 sm:h-8 shrink-0">
                   <Image
@@ -173,7 +173,7 @@ export default function CertificateDetailModal({
             </div>
 
             {/* Footer */}
-            <div className="w-full pt-1.5 sm:pt-3 border-t border-slate-100 dark:border-slate-800/80 flex justify-between items-end z-10 text-left">
+            <div className="w-full pt-1.5 sm:pt-3 border-t border-slate-100 dark:border-border/80 flex justify-between items-end z-10 text-left">
               {/* Issue & Expiry Dates */}
               <div className="w-1/3 space-y-0.5 pl-1 sm:pl-2">
                 <div className="flex flex-col sm:flex-row gap-0.5 sm:gap-5">

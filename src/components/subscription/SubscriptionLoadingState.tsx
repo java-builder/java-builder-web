@@ -7,8 +7,8 @@ export default function SubscriptionLoadingState() {
         <div className="h-6 w-56  rounded bg-gray-200 dark:bg-slate-700" />
         <div className="h-4 w-72  rounded bg-gray-100 dark:bg-slate-700/60" />
       </div>
-      <div className="h-48  rounded-2xl bg-white shadow-sm dark:bg-slate-800" />
-      <div className="h-40  rounded-2xl bg-white shadow-sm dark:bg-slate-800" />
+      <div className="h-48  rounded-2xl bg-white shadow-sm dark:bg-muted" />
+      <div className="h-40  rounded-2xl bg-white shadow-sm dark:bg-muted" />
     </div>
   );
 }

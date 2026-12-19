@@ -23,7 +23,7 @@ export default function Loading() {
           {Array.from({ length: 9 }).map((_, i) => (
             <div
               key={i}
-              className="bg-white rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm"
+              className="bg-white rounded-2xl border border-slate-200 dark:border-border overflow-hidden shadow-sm"
             >
               <div className="aspect-video bg-gray-100 " />
               <div className="p-5 space-y-3">

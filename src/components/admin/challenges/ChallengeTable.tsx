@@ -33,7 +33,7 @@ const LEVEL_CONFIG: Record<
   INTERN: {
     label: "Intern",
     className:
-      "border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-300",
+      "border-slate-200 bg-slate-50 text-slate-700 dark:border-border dark:bg-surface/40 dark:text-slate-300",
     dot: "bg-slate-400",
   },
   FRESHER: {
@@ -138,7 +138,7 @@ export default function ChallengeTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-xs">
+    <div className="overflow-hidden rounded-xl border border-border bg-surface">
       <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
         <div>
           <h3 className="text-sm font-semibold text-foreground">
@@ -148,7 +148,7 @@ export default function ChallengeTable({
             Bấm vào tên thử thách hoặc nút Lộ trình để cấu hình giai đoạn (Phase) và bài học từng ngày
           </p>
         </div>
-        <span className="whitespace-nowrap rounded-full bg-primary-soft border border-primary/20 px-2.5 py-0.5 text-xs font-semibold text-primary">
+        <span className="whitespace-nowrap rounded-md border border-border bg-background px-2.5 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
           {challenges.length} thử thách
         </span>
       </div>
@@ -195,14 +195,9 @@ export default function ChallengeTable({
                 >
                   {/* Name & Metadata */}
                   <td className="px-5 py-4">
-                    <div className="flex items-start gap-3.5">
+                    <div className="flex items-start gap-3">
                       <div
-                        className="w-10 h-10 rounded-xl shrink-0 mt-0.5 flex items-center justify-center text-white font-bold text-xs shadow-2xs border border-black/10"
-                        style={{
-                          background:
-                            c.colorGradient ||
-                            "linear-gradient(135deg, #f97316 0%, #ea580c 100%)",
-                        }}
+                        className="w-9 h-9 rounded-lg shrink-0 mt-0.5 flex items-center justify-center bg-background border border-border font-mono font-semibold text-xs text-foreground tabular-nums"
                         title={`${c.totalDays} ngày`}
                       >
                         {c.totalDays}d
@@ -296,21 +291,15 @@ export default function ChallengeTable({
                   {/* Actions */}
                   <td className="px-5 py-4 text-right whitespace-nowrap">
                     <div className="inline-flex items-center justify-end gap-1.5">
-                      <Link href={`/admin/challenges/${c.id}`}>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          className="h-8 gap-1.5 px-3 text-xs font-semibold rounded-full bg-primary-soft/60 border-primary/25 text-primary hover:bg-primary hover:text-white cursor-pointer"
-                        >
+                      <Button asChild variant="outline" size="sm" className="h-8 gap-1.5 px-3 text-xs">
+                        <Link href={`/admin/challenges/${c.id}`}>
                           <Layers className="h-3.5 w-3.5" />
                           <span>Lộ trình</span>
-                        </Button>
-                      </Link>
+                        </Link>
+                      </Button>
 
-                      <Button
-                        variant="outline"
-                        size="sm"
+                      <button
+                        type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           if (openMenu?.id === c.id) {
@@ -328,11 +317,11 @@ export default function ChallengeTable({
                             right: Math.max(16, window.innerWidth - rect.right),
                           });
                         }}
-                        className="h-8 w-8 p-0 rounded-full text-muted-foreground hover:text-foreground border-border cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                         title="Thêm thao tác"
                       >
                         <MoreVertical className="h-4 w-4" />
-                      </Button>
+                      </button>
                     </div>
                   </td>
                 </tr>

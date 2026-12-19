@@ -98,7 +98,7 @@ export default function SubscriptionClient() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+      <div className="min-h-screen bg-gray-50 dark:bg-surface">
         <div className="mx-auto max-w-4xl">
           <SubscriptionLoadingState />
         </div>
@@ -108,7 +108,7 @@ export default function SubscriptionClient() {
 
   if (!subscription) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+      <div className="min-h-screen bg-gray-50 dark:bg-surface">
         <div className="mx-auto max-w-4xl space-y-4 p-4 sm:space-y-6 sm:p-6">
           <SubscriptionHeader
             title={t("subscriptionPage.title")}
@@ -137,7 +137,7 @@ export default function SubscriptionClient() {
   ].filter(Boolean);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+    <div className="min-h-screen bg-gray-50 dark:bg-surface">
       <div className="mx-auto max-w-4xl space-y-4 p-4 sm:space-y-6 sm:p-6">
         <SubscriptionHeader
           title={t("subscriptionPage.title")}

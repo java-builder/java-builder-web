@@ -1,7 +1,19 @@
 "use client";
 
+import {
+  Layers,
+  Clock,
+  PlayCircle,
+  CheckCircle2,
+  XCircle,
+  Ban,
+} from "lucide-react";
 import type { JobStatus, ScheduledJobResponse } from "@/types/scheduled-job";
-import { STATUS_LABELS, STATUS_TONE, TONE_DOT, TONE_VALUE_TEXT } from "./helpers";
+import { STATUS_LABELS } from "./helpers";
+import {
+  AdminStatsGrid,
+  type AdminStatAccent,
+} from "@/components/admin/shared/AdminStatsGrid";
 
 interface JobStatsStripProps {
   jobs: ScheduledJobResponse[];
@@ -9,6 +21,17 @@ interface JobStatsStripProps {
   activeStatus: JobStatus | "";
   onStatusToggle: (status: JobStatus) => void;
 }
+
+const STATUS_META: Record<
+  JobStatus,
+  { icon: typeof Clock; accent: AdminStatAccent }
+> = {
+  PENDING: { icon: Clock, accent: "amber" },
+  RUNNING: { icon: PlayCircle, accent: "sky" },
+  COMPLETED: { icon: CheckCircle2, accent: "emerald" },
+  FAILED: { icon: XCircle, accent: "rose" },
+  CANCELLED: { icon: Ban, accent: "neutral" },
+};
 
 const STATUS_ORDER: JobStatus[] = [
   "PENDING",
@@ -25,49 +48,24 @@ export default function JobStatsStrip({
   onStatusToggle,
 }: JobStatsStripProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
-      <div className="grid grid-cols-2 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-border sm:dark:divide-border lg:grid-cols-6 lg:divide-y-0">
-        {/* Total */}
-        <div className="px-5 py-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            Tổng job
-          </p>
-          <p className="mt-1 text-2xl font-bold tabular-nums text-foreground">
-            {totalElements.toLocaleString("vi-VN")}
-          </p>
-        </div>
-
-        {STATUS_ORDER.map((status) => {
-          const count = jobs.filter((j) => j.jobStatus === status).length;
-          const tone = STATUS_TONE[status];
-          const isActive = activeStatus === status;
-          return (
-            <button
-              key={status}
-              type="button"
-              onClick={() => onStatusToggle(status)}
-              className={`group relative px-5 py-4 text-left transition focus:outline-none ${
-                isActive
-                  ? "bg-primary-soft/50 dark:bg-primary/10"
-                  : "hover:bg-muted/50"
-              }`}
-            >
-              {isActive && (
-                <span className="absolute inset-x-0 top-0 h-0.5 bg-primary" />
-              )}
-              <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                <span className={`h-1.5 w-1.5 rounded-full ${TONE_DOT[tone]}`} />
-                {STATUS_LABELS[status]}
-              </p>
-              <p
-                className={`mt-1 text-2xl font-bold tabular-nums ${TONE_VALUE_TEXT[tone]}`}
-              >
-                {count}
-              </p>
-            </button>
-          );
-        })}
-      </div>
-    </div>
+    <AdminStatsGrid
+      columns={6}
+      items={[
+        {
+          label: "Tổng job",
+          value: totalElements,
+          icon: Layers,
+          accent: "neutral",
+        },
+        ...STATUS_ORDER.map((status) => ({
+          label: STATUS_LABELS[status],
+          value: jobs.filter((j) => j.jobStatus === status).length,
+          icon: STATUS_META[status].icon,
+          accent: STATUS_META[status].accent,
+          active: activeStatus === status,
+          onClick: () => onStatusToggle(status),
+        })),
+      ]}
+    />
   );
 }

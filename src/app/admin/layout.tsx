@@ -82,7 +82,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         {sidebarOpen && (
           <div className="fixed inset-0 z-40 lg:hidden">
             <div
-              className="fixed inset-0 bg-gray-600 bg-opacity-75"
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
               onClick={() => setSidebarOpen(false)}
             />
           </div>
@@ -125,7 +125,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             isCollapsed ? "lg:ml-20" : "lg:ml-64"
           }`}
         >
-          <header className="bg-surface flex-shrink-0">
+          <header className="bg-surface border-b border-border flex-shrink-0">
             <div className="flex items-center justify-between h-16 px-4 sm:px-6">
               <div className="flex items-center min-w-0 mr-2 sm:mr-4">
                 <button
@@ -150,7 +150,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             </div>
           </header>
 
-          <main className="flex-1 overflow-y-auto bg-background">{children}</main>
+          <main className="flex-1 overflow-y-auto overflow-x-hidden bg-background">{children}</main>
         </div>
       </div>
     </ProtectedRoute>

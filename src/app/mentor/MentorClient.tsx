@@ -2,21 +2,14 @@
 
 import Image from "next/image";
 import {
-  Layers,
-  ShieldCheck,
-  Cpu,
-  Settings,
-  Cloud,
   ArrowRight,
-  GraduationCap,
-  Sparkles,
   CheckCircle2,
   Calendar,
-  Terminal,
 } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
 
 import { buttonVariants } from "@/components/ui/button";
+import { CountUp } from "@/components/ui/count-up";
 
 export default function MentorClient() {
   const { t } = useI18n();
@@ -26,7 +19,6 @@ export default function MentorClient() {
     {
       moduleNumber: "Module 01",
       period: "Tuần 1 - 2",
-      icon: <Layers className="w-5 h-5 text-blue-500" />,
       title: "Java 25, Spring Boot 4 & Core Architecture",
       tags: ["Java 25", "Spring Boot 4", "Virtual Threads", "Spring Data JPA", "PostgreSQL", "RESTful API"],
       items: [
@@ -39,7 +31,6 @@ export default function MentorClient() {
     {
       moduleNumber: "Module 02",
       period: "Tuần 3 - 4",
-      icon: <ShieldCheck className="w-5 h-5 text-purple-500" />,
       title: "Advanced Security, Auth & Passkey",
       tags: ["Spring Security", "JWT", "OAuth2", "TOTP 2FA", "Passkey WebAuthn"],
       items: [
@@ -52,7 +43,6 @@ export default function MentorClient() {
     {
       moduleNumber: "Module 03",
       period: "Tuần 5 - 6",
-      icon: <Cpu className="w-5 h-5 text-emerald-500" />,
       title: "High Performance Caching & Core Utilities",
       tags: ["Redis Caching", "Cache Fallback", "AWS S3", "Spring Scheduler", "Java Mail"],
       items: [
@@ -66,7 +56,6 @@ export default function MentorClient() {
     {
       moduleNumber: "Module 04",
       period: "Tuần 7 - 8",
-      icon: <Sparkles className="w-5 h-5 text-pink-500" />,
       title: "Spring AI & Generative AI Integration",
       tags: ["Spring AI", "LLM", "RAG", "Vector DB (pgvector)", "Tool Calling"],
       items: [
@@ -80,7 +69,6 @@ export default function MentorClient() {
     {
       moduleNumber: "Module 05",
       period: "Tuần 9 - 10",
-      icon: <Settings className="w-5 h-5 text-orange-500" />,
       title: "Git Flow, Docker & CI/CD DevOps",
       tags: ["Git Flow", "Pull Request", "Docker Multi-stage", "Docker Compose", "GitHub Actions"],
       items: [
@@ -94,7 +82,6 @@ export default function MentorClient() {
     {
       moduleNumber: "Module 06",
       period: "Tuần 11 - 12",
-      icon: <Cloud className="w-5 h-5 text-sky-500" />,
       title: "AWS Cloud Deployment & Production",
       tags: ["AWS EC2", "VPC & Security Group", "Nginx", "Cloudflare", "HTTPS"],
       items: [
@@ -119,95 +106,124 @@ export default function MentorClient() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/50 dark:bg-slate-900 transition-colors duration-300">
+    <main className="min-h-screen bg-background pb-16">
 
       {/* Hero Section */}
-      <section className="relative py-12 md:py-16 px-4 bg-gradient-to-r from-white to-blue-50/60 dark:from-slate-900 dark:to-slate-850 border-b border-border/80 text-center">
-        <div className="max-w-4xl mx-auto space-y-5">
-          {/* Tech Stack Pills Banner */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-slate-800 border border-blue-200/60 dark:border-slate-700 text-xs font-semibold">
-            <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
-            <span className="text-muted-foreground font-normal">Chương trình đào tạo:</span>
-            <span className="font-semibold text-foreground">Java 25</span>
-            <span className="text-muted-foreground/50">•</span>
-            <span className="font-semibold text-accent">Spring Boot 4</span>
-            <span className="text-muted-foreground/50">•</span>
-            <span className="font-semibold text-foreground">Redis</span>
-            <span className="text-muted-foreground/50">•</span>
-            <span className="text-muted-foreground">AWS Cloud</span>
-          </div>
+      <section className="relative overflow-hidden border-b border-border bg-surface">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#d0d7de_1px,transparent_1px)] dark:bg-[radial-gradient(#30363d_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,#000_20%,transparent_100%)] opacity-55"
+        />
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 dark:text-white leading-[1.2]">
-            Đào Tạo Mentor 1-1{" "}
-            <span className="text-accent">
-              Java 25 & Spring Boot 4
-            </span>
-          </h1>
+        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+                Chương trình đào tạo 1-1
+              </p>
 
-          <p className="max-w-3xl mx-auto text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-            Chương trình đồng hành 1-1 chuyên sâu: Thiết kế RESTful API chuẩn quốc tế, tối ưu Redis Caching, Spring Security, Spring AI, kỹ năng Git & PR thực tế doanh nghiệp đến triển khai 24/7 trên Cloud AWS.
-          </p>
+              <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+                Đào Tạo Mentor 1-1{" "}
+                <span className="text-primary">Java 25 &amp; Spring Boot 4</span>
+              </h1>
 
-          {/* CTAs */}
-          <div className="pt-2 flex justify-center gap-3 flex-wrap">
-            <a
-              href="#contact-info"
-              onClick={(e) => scrollToSection(e, "contact-info")}
-              className={buttonVariants({ variant: "accent", size: "lg" })}
-            >
-              Liên hệ tư vấn 1-1
-              <ArrowRight className="w-4 h-4 ml-1" />
-            </a>
-            <a
-              href="#curriculum"
-              onClick={(e) => scrollToSection(e, "curriculum")}
-              className={buttonVariants({ variant: "outline", size: "lg" })}
-            >
-              Xem chi tiết lộ trình
-            </a>
+              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                Chương trình đồng hành 1-1 chuyên sâu: Thiết kế RESTful API chuẩn quốc tế, tối ưu Redis Caching, Spring Security, Spring AI, kỹ năng Git &amp; PR thực tế doanh nghiệp đến triển khai 24/7 trên Cloud AWS.
+              </p>
+
+              <div className="pt-2 flex flex-wrap gap-2.5">
+                <a
+                  href="#contact-info"
+                  onClick={(e) => scrollToSection(e, "contact-info")}
+                  className={buttonVariants({ variant: "primary", size: "md" })}
+                >
+                  <span>Liên hệ tư vấn 1-1</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href="#curriculum"
+                  onClick={(e) => scrollToSection(e, "curriculum")}
+                  className={buttonVariants({ variant: "secondary", size: "md" })}
+                >
+                  Xem chi tiết lộ trình
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-border bg-background/80 backdrop-blur-xs p-5 shadow-2xs">
+                <div className="grid grid-cols-3 divide-x divide-border text-center">
+                  <div className="px-2">
+                    <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                      <CountUp value={12} />
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
+                      Tuần thực chiến
+                    </div>
+                  </div>
+
+                  <div className="px-2">
+                    <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                      <CountUp value={6} />
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
+                      Module cốt lõi
+                    </div>
+                  </div>
+
+                  <div className="px-2">
+                    <div className="text-2xl font-extrabold tabular-nums text-foreground">
+                      1-1
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-muted-foreground">
+                      Code Review
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Main Content Area */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 space-y-12">
 
         {/* Curriculum Roadmap Section */}
-        <section id="curriculum" className="space-y-8 scroll-mt-24">
-          <div className="text-center max-w-3xl mx-auto space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider">
-              <Terminal className="w-3.5 h-3.5" />
-              <span>Lộ Trình Đào Tạo Chi Tiết</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-              Lộ trình chuyên sâu 12 tuần làm chủ Java 25 & Spring Boot 4
+        <section id="curriculum" className="space-y-6 scroll-mt-24">
+          <div className="max-w-2xl space-y-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+              Lộ Trình Đào Tạo Chi Tiết
+            </p>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
+              Lộ trình chuyên sâu 12 tuần làm chủ Java 25 &amp; Spring Boot 4
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Thực chiến từ RESTful API chuẩn quốc tế, Spring Security, Redis Caching, Spring AI đến DevOps & triển khai Cloud AWS.
+              Thực chiến từ RESTful API chuẩn quốc tế, Spring Security, Redis Caching, Spring AI đến DevOps &amp; triển khai Cloud AWS.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {modules.map((mod, idx) => (
               <div
                 key={idx}
-                className="bg-card text-card-foreground border border-border/80 rounded-xl p-6 space-y-5 shadow-xs hover:shadow-sm transition-all flex flex-col justify-between"
+                className="bg-surface text-foreground border border-border rounded-2xl p-5 sm:p-6 space-y-4 flex flex-col justify-between min-w-0"
               >
-                <div className="space-y-4">
+                <div className="space-y-4 min-w-0">
                   {/* Card Header: Module label & Period */}
-                  <div className="flex items-center justify-between gap-2 flex-wrap pb-1 border-b border-border/60">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 rounded-md">
+                  <div className="space-y-2.5 pb-3 border-b border-border/70">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold text-primary bg-primary-soft border border-primary/20 px-2.5 py-1 rounded-md whitespace-nowrap shrink-0">
                         {mod.moduleNumber}
                       </span>
-                      <h3 className="text-base font-bold text-foreground leading-snug">
-                        {mod.title}
-                      </h3>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground bg-background px-2.5 py-1 rounded-md border border-border whitespace-nowrap shrink-0">
+                        <Calendar className="w-3.5 h-3.5 shrink-0" />
+                        {mod.period}
+                      </span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground bg-muted px-2.5 py-0.5 rounded-md border border-border/60 shrink-0">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {mod.period}
-                    </span>
+                    <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug break-words">
+                      {mod.title}
+                    </h3>
                   </div>
 
                   {/* Tech Stack Tags */}
@@ -215,7 +231,7 @@ export default function MentorClient() {
                     {mod.tags.map((tag, tIdx) => (
                       <span
                         key={tIdx}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-muted text-foreground border border-border/70"
+                        className="px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-background text-foreground border border-border"
                       >
                         {tag}
                       </span>
@@ -225,9 +241,9 @@ export default function MentorClient() {
                   {/* Knowledge Checklist */}
                   <ul className="space-y-2.5 pt-1">
                     {mod.items.map((item, itemIdx) => (
-                      <li key={itemIdx} className="flex items-start gap-2.5">
+                      <li key={itemIdx} className="flex items-start gap-2.5 min-w-0">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                        <span className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        <span className="min-w-0 flex-1 break-words text-xs sm:text-sm text-muted-foreground leading-relaxed">
                           {item}
                         </span>
                       </li>
@@ -240,104 +256,102 @@ export default function MentorClient() {
         </section>
 
         {/* Contact Info Section */}
-        <div
+        <section
           id="contact-info"
-          className="max-w-4xl mx-auto bg-card text-card-foreground rounded-xl border border-border/80 shadow-xs overflow-hidden scroll-mt-24"
+          className="rounded-2xl border border-border bg-surface p-6 sm:p-8 scroll-mt-24 space-y-6"
         >
-          <div className="p-6 sm:p-8 border-b border-border bg-gradient-to-r from-blue-600/5 via-transparent to-purple-600/5 text-center space-y-2">
-            <GraduationCap className="w-9 h-9 mx-auto text-accent" />
-            <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+          <div className="max-w-2xl space-y-1.5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+              Đăng Ký &amp; Tư Vấn
+            </p>
+            <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
               {t("mentorPage.contact.title")}
             </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-lg mx-auto">
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
               {t("mentorPage.contact.description")}
             </p>
           </div>
 
-          <div className="p-6 sm:p-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Facebook Card */}
+            <a
+              href="https://www.facebook.com/le.khanh.uc.10632"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3.5 p-4 bg-background border border-border hover:border-primary/40 rounded-xl transition-colors group text-left cursor-pointer"
+            >
+              <div className="w-10 h-10 rounded-lg bg-surface border border-border flex items-center justify-center shrink-0">
+                <Image
+                  src="/social/facebook.webp"
+                  alt="Facebook"
+                  width={24}
+                  height={24}
+                  className="object-contain"
+                />
+              </div>
+              <div className="flex-grow min-w-0">
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">{t("mentorPage.contact.facebook")}</p>
+                <p className="text-sm font-bold text-foreground truncate mt-0.5">Lê Khánh Đức</p>
+                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground mt-0.5 group-hover:text-primary transition-colors">
+                  {t("mentorPage.contact.facebookAction")}
+                  <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </a>
 
-              {/* Facebook Card */}
-              <a
-                href="https://www.facebook.com/le.khanh.uc.10632"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 p-4 bg-background border border-border hover:border-blue-500/50 hover:shadow-sm rounded-xl transition-all duration-200 group active:scale-[0.98] text-left cursor-pointer"
-              >
-                <div className="w-11 h-11 rounded-lg bg-white dark:bg-slate-800 border border-border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
-                  <Image
-                    src="/social/facebook.webp"
-                    alt="Facebook"
-                    width={26}
-                    height={26}
-                    className="object-contain"
-                  />
-                </div>
-                <div className="flex-grow min-w-0">
-                  <p className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">{t("mentorPage.contact.facebook")}</p>
-                  <p className="text-sm font-bold text-foreground truncate mt-0.5">Lê Khánh Đức</p>
-                  <span className="inline-flex items-center gap-0.5 text-xs text-muted-foreground mt-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                    {t("mentorPage.contact.facebookAction")}
-                    <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </a>
+            {/* Zalo Card */}
+            <a
+              href="https://zalo.me/0368103455"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3.5 p-4 bg-background border border-border hover:border-primary/40 rounded-xl transition-colors group text-left cursor-pointer"
+            >
+              <div className="w-10 h-10 rounded-lg bg-surface border border-border flex items-center justify-center shrink-0">
+                <Image
+                  src="/social/zalo.png"
+                  alt="Zalo"
+                  width={24}
+                  height={24}
+                  className="object-contain"
+                />
+              </div>
+              <div className="flex-grow min-w-0">
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">{t("mentorPage.contact.zalo")}</p>
+                <p className="text-sm font-bold text-foreground truncate mt-0.5">0368 103 455</p>
+                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground mt-0.5 group-hover:text-primary transition-colors">
+                  {t("mentorPage.contact.zaloAction")}
+                  <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </a>
 
-              {/* Zalo Card */}
-              <a
-                href="https://zalo.me/0368103455"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 p-4 bg-background border border-border hover:border-teal-500/50 hover:shadow-sm rounded-xl transition-all duration-200 group active:scale-[0.98] text-left cursor-pointer"
-              >
-                <div className="w-11 h-11 rounded-lg bg-white dark:bg-slate-800 border border-border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
-                  <Image
-                    src="/social/zalo.png"
-                    alt="Zalo"
-                    width={26}
-                    height={26}
-                    className="object-contain"
-                  />
-                </div>
-                <div className="flex-grow min-w-0">
-                  <p className="text-[10px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">{t("mentorPage.contact.zalo")}</p>
-                  <p className="text-sm font-bold text-foreground truncate mt-0.5">0368 103 455</p>
-                  <span className="inline-flex items-center gap-0.5 text-xs text-muted-foreground mt-1 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
-                    {t("mentorPage.contact.zaloAction")}
-                    <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </a>
-
-              {/* Email Card */}
-              <a
-                href="mailto:javabuilder.platform@gmail.com"
-                className="flex items-center gap-4 p-4 bg-background border border-border hover:border-rose-500/50 hover:shadow-sm rounded-xl transition-all duration-200 group active:scale-[0.98] text-left cursor-pointer"
-              >
-                <div className="w-11 h-11 rounded-lg bg-white dark:bg-slate-800 border border-border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
-                  <Image
-                    src="/social/email.webp"
-                    alt="Email"
-                    width={26}
-                    height={26}
-                    className="object-contain"
-                  />
-                </div>
-                <div className="flex-grow min-w-0">
-                  <p className="text-[10px] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">{t("mentorPage.contact.email")}</p>
-                  <p className="text-sm font-bold text-foreground truncate mt-0.5">javabuilder.platform</p>
-                  <span className="inline-flex items-center gap-0.5 text-xs text-muted-foreground mt-1 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
-                    {t("mentorPage.contact.emailAction")}
-                    <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </a>
-
-            </div>
+            {/* Email Card */}
+            <a
+              href="mailto:javabuilder.platform@gmail.com"
+              className="flex items-center gap-3.5 p-4 bg-background border border-border hover:border-primary/40 rounded-xl transition-colors group text-left cursor-pointer"
+            >
+              <div className="w-10 h-10 rounded-lg bg-surface border border-border flex items-center justify-center shrink-0">
+                <Image
+                  src="/social/email.webp"
+                  alt="Email"
+                  width={24}
+                  height={24}
+                  className="object-contain"
+                />
+              </div>
+              <div className="flex-grow min-w-0">
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">{t("mentorPage.contact.email")}</p>
+                <p className="text-sm font-bold text-foreground truncate mt-0.5">javabuilder.platform</p>
+                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground mt-0.5 group-hover:text-primary transition-colors">
+                  {t("mentorPage.contact.emailAction")}
+                  <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </a>
           </div>
-        </div>
+        </section>
 
       </div>
-    </div>
+    </main>
   );
 }

@@ -22,8 +22,8 @@ export default function MyContributionsFilter({
   counts,
 }: MyContributionsFilterProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
-      <div className="flex items-center justify-between border-b border-gray-200 px-5 py-3 dark:border-slate-700">
+    <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-border bg-white shadow-sm dark:border-border dark:bg-muted">
+      <div className="flex items-center justify-between border-b border-gray-200 px-5 py-3 dark:border-border">
         <div className="flex items-center gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded-md bg-accent/10">
             <SlidersHorizontal className="h-3.5 w-3.5 text-accent" />
@@ -53,7 +53,7 @@ export default function MyContributionsFilter({
                 <span
                   className={`inline-flex items-center justify-center rounded-full px-1.5 text-[10px] font-bold tabular-nums ${isActive
                       ? "bg-white/20 text-white"
-                      : "bg-white text-gray-600 dark:bg-slate-800 dark:text-gray-300"
+                      : "bg-white text-gray-600 dark:bg-muted dark:text-gray-300"
                     }`}
                 >
                   {count}
