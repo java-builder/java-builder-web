@@ -8,7 +8,7 @@ import {
   PolicySection,
   PolicyTable,
 } from "@/components/legal/PolicyPrimitives";
-import { OWNER_INFO, POLICY_LINKS } from "@/config/legal";
+import { OWNER_INFO, POLICY_LINKS } from "@/configuration/legal";
 import { generateSEO } from "@/lib/seo";
 
 export const metadata: Metadata = generateSEO({

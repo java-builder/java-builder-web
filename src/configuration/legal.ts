@@ -10,7 +10,7 @@ export const OWNER_INFO = {
   website: "https://javabuilder.vn",
   email: "javabuilder.platform@gmail.com",
   lastUpdated: "7/12/2026",
-  ownerName: "Lê Khánh Đức (cá nhân)",
+  ownerName: "Lê Khánh Đức",
   address: "Xóm Sơn Lộc, xã Nghĩa Lộc, tỉnh Nghệ An",
   phone: "0368103455",
   taxOrBusinessId: "040203013003",

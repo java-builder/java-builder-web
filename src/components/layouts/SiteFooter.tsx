@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MOIT_BADGE, OWNER_INFO, POLICY_LINKS } from "@/config/legal";
+import { MOIT_BADGE, OWNER_INFO, POLICY_LINKS } from "@/configuration/legal";
 
 export default function SiteFooter() {
   const currentYear = new Date().getFullYear();

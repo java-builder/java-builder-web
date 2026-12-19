@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { ArrowLeft, ChevronRight, Home, Mail } from "lucide-react";
 import ThemeToggle from "@/components/header-components/ThemeToggle";
 import SiteFooter from "@/components/layouts/SiteFooter";
-import { OWNER_INFO, POLICY_LINKS } from "@/config/legal";
+import { OWNER_INFO, POLICY_LINKS } from "@/configuration/legal";
 
 export interface PolicyTocItem {
   id: string;
