@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, useRef, useEffect, useMemo } from "react";
+import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { Conversation, UserPresenceStatus } from "@/components/messages/types";
 import { useChatCurrentUser } from "@/hooks/useCurrentUser";
 import { conversationApi } from "@/services/conversation.service";
 import { MessagingContactResponse } from "@/types/conversation";
 import { courseApi } from "@/services/course.service";
+import { userApi } from "@/services/user.service";
+import { UserDetailResponse } from "@/types/user";
 import { useDebounce } from "@/hooks/useDebounce";
 import ConversationHeader from "@/components/messages/ConversationHeader";
 import ConversationSearchBar from "@/components/messages/ConversationSearchBar";
@@ -126,9 +128,25 @@ export default function AdminConversationList({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Fetch enrolled users when searching or selecting course
+  const currentUserId = currentUser?.id;
+  const isSystemUsersTab = filterTab === "users";
+
+  const mapSystemUsers = useCallback(
+    (users: UserDetailResponse[]): MessagingContactResponse[] =>
+      users
+        .filter((u) => u.id !== currentUserId)
+        .map((u) => ({
+          id: u.id,
+          username: u.username,
+          email: u.email,
+          avatar: u.avatar,
+          role: u.authorities?.some((a) => a === "ADMIN" || a === "ROLE_ADMIN") ? "ADMIN" : "USER",
+        })),
+    [currentUserId]
+  );
+
   useEffect(() => {
-    if (!debouncedSearch.trim() && selectedCourseId === "ALL") {
+    if (!isSystemUsersTab && !debouncedSearch.trim() && selectedCourseId === "ALL") {
       setSearchResults([]);
       setIsSearchingApi(false);
       setHasMoreSearch(false);
@@ -140,6 +158,40 @@ export default function AdminConversationList({
     let isMounted = true;
     setIsSearchingApi(true);
     setSearchPage(1);
+
+    if (isSystemUsersTab) {
+      userApi
+        .search({
+          page: 1,
+          search: debouncedSearch.trim() ? debouncedSearch.trim() : undefined,
+        })
+        .then((res) => {
+          if (isMounted) {
+            const rawList: UserDetailResponse[] = res?.data?.data || [];
+            const mapped = mapSystemUsers(rawList);
+            const uniqueList = Array.from(new Map(mapped.map((u) => [u.id, u])).values());
+            setSearchResults(uniqueList);
+            const currentPage = res?.data?.currentPage || 1;
+            const totalPages = res?.data?.totalPages || 1;
+            setHasMoreSearch(currentPage < totalPages);
+            setTotalSearchElements(res?.data?.totalElements || uniqueList.length);
+          }
+        })
+        .catch(() => {
+          if (isMounted) {
+            setSearchResults([]);
+            setHasMoreSearch(false);
+            setTotalSearchElements(0);
+          }
+        })
+        .finally(() => {
+          if (isMounted) setIsSearchingApi(false);
+        });
+
+      return () => {
+        isMounted = false;
+      };
+    }
 
     const courseIdParam = selectedCourseId !== "ALL" ? selectedCourseId : undefined;
 
@@ -175,16 +227,39 @@ export default function AdminConversationList({
     return () => {
       isMounted = false;
     };
-  }, [debouncedSearch, selectedCourseId]);
+  }, [debouncedSearch, selectedCourseId, isSystemUsersTab, mapSystemUsers]);
 
   const handleLoadMoreSearch = async () => {
     if (isLoadingMoreSearch || !hasMoreSearch) return;
 
     setIsLoadingMoreSearch(true);
     const nextPage = searchPage + 1;
-    const courseIdParam = selectedCourseId !== "ALL" ? selectedCourseId : undefined;
 
     try {
+      if (isSystemUsersTab) {
+        const res = await userApi.search({
+          page: nextPage,
+          search: debouncedSearch.trim() ? debouncedSearch.trim() : undefined,
+        });
+
+        const rawList: UserDetailResponse[] = res?.data?.data || [];
+        const mapped = mapSystemUsers(rawList);
+        if (mapped.length > 0) {
+          setSearchResults((prev) => {
+            const combined = [...prev, ...mapped];
+            return Array.from(new Map(combined.map((u) => [u.id, u])).values());
+          });
+          setSearchPage(nextPage);
+          const currentPage = res?.data?.currentPage || nextPage;
+          const totalPages = res?.data?.totalPages || nextPage;
+          setHasMoreSearch(currentPage < totalPages);
+        } else {
+          setHasMoreSearch(false);
+        }
+        return;
+      }
+
+      const courseIdParam = selectedCourseId !== "ALL" ? selectedCourseId : undefined;
       const res = await conversationApi.searchContacts({
         page: nextPage,
         size: 20,
@@ -246,7 +321,9 @@ export default function AdminConversationList({
   }, [conversations, searchQuery, filterTab, selectedCourseId, courses]);
 
   const showSearchResults =
-    searchQuery.trim().length > 0 || (filterTab === "groups" && selectedCourseId !== "ALL");
+    isSystemUsersTab ||
+    searchQuery.trim().length > 0 ||
+    (filterTab === "groups" && selectedCourseId !== "ALL");
 
   return (
     <div className="w-full md:w-80 h-full bg-card text-card-foreground border-r border-border flex flex-col shadow-2xs select-none">
@@ -269,6 +346,7 @@ export default function AdminConversationList({
         activeTab={filterTab}
         onSelectTab={handleSelectTab}
         conversations={conversations}
+        showUsersTab
       />
 
       {/* Course Filter Dropdown Component */}
@@ -292,7 +370,11 @@ export default function AdminConversationList({
         {showSearchResults ? (
           <div>
             <div className="px-4 py-2 text-[11px] font-bold text-muted-foreground uppercase bg-muted/30 border-b border-border/50 flex justify-between items-center">
-              <span>Học viên ({totalSearchElements})</span>
+              <span>
+                {isSystemUsersTab
+                  ? `Người dùng hệ thống (${totalSearchElements})`
+                  : `Học viên (${totalSearchElements})`}
+              </span>
               {isSearchingApi && <Loader2 className="w-3 h-3 animate-spin text-accent" />}
             </div>
 
@@ -303,6 +385,7 @@ export default function AdminConversationList({
                     key={user.id}
                     user={user}
                     onSelectUser={onSelectEnrolledUser}
+                    showEmail={isSystemUsersTab}
                   />
                 ))}
 
@@ -320,7 +403,7 @@ export default function AdminConversationList({
                           <span>Đang tải...</span>
                         </>
                       ) : (
-                        <span>Tải thêm học viên</span>
+                        <span>{isSystemUsersTab ? "Tải thêm người dùng" : "Tải thêm học viên"}</span>
                       )}
                     </button>
                   </div>
@@ -328,7 +411,7 @@ export default function AdminConversationList({
               </>
             ) : !isSearchingApi ? (
               <div className="p-6 text-center text-xs text-muted-foreground">
-                Không tìm thấy học viên phù hợp
+                {isSystemUsersTab ? "Không tìm thấy người dùng phù hợp" : "Không tìm thấy học viên phù hợp"}
               </div>
             ) : null}
           </div>

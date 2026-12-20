@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import { userApi } from "@/services/user.service";
 import {
   Conversation,
   ChatMessage,
@@ -26,6 +28,9 @@ import toast from "react-hot-toast";
 import { RefreshButton } from "@/components/ui/refresh-button";
 
 export default function AdminMessagesClient() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const handledTargetUserRef = useRef<string | null>(null);
   const currentUser = useChatCurrentUser();
   const queryClient = useQueryClient();
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -449,7 +454,7 @@ export default function AdminMessagesClient() {
       });
   };
 
-  const handleSelectEnrolledUser = async (user: MessagingContactResponse) => {
+  const handleSelectEnrolledUser = useCallback(async (user: MessagingContactResponse) => {
     try {
       const res = await conversationApi.createConversation({
         conversationType: "PRIVATE",
@@ -495,7 +500,34 @@ export default function AdminMessagesClient() {
       const apiErr = err as { response?: { data?: { message?: string } } };
       toast.error(apiErr?.response?.data?.message || "Không thể khởi tạo cuộc trò chuyện");
     }
-  };
+  }, [currentUser]);
+
+  useEffect(() => {
+    const targetUserId = searchParams.get("userId");
+    if (!targetUserId || handledTargetUserRef.current === targetUserId) return;
+    handledTargetUserRef.current = targetUserId;
+
+    userApi
+      .getById(targetUserId)
+      .then((res) => {
+        const u = res?.data;
+        if (!u) return;
+        return handleSelectEnrolledUser({
+          id: u.id,
+          username: u.username,
+          email: u.email,
+          avatar: u.avatar,
+          role: u.authorities?.some((a) => a === "ADMIN" || a === "ROLE_ADMIN") ? "ADMIN" : "USER",
+          status: "online",
+        });
+      })
+      .catch(() => {
+        toast.error("Không thể mở cuộc trò chuyện với người dùng này");
+      })
+      .finally(() => {
+        router.replace("/admin/messages");
+      });
+  }, [searchParams, router, handleSelectEnrolledUser]);
 
   const handleSendMessage = async (
     content: string,
@@ -601,6 +633,25 @@ export default function AdminMessagesClient() {
     }
   };
 
+  const handleClearHistory = async (conversationId: string) => {
+    try {
+      await conversationApi.clearHistory(conversationId);
+      setConversations((prev) => prev.filter((c) => c.id !== conversationId));
+      setMessagesMap((prev) => {
+        const copy = { ...prev };
+        delete copy[conversationId];
+        return copy;
+      });
+      if (activeConversationId === conversationId) {
+        setActiveConversationId(null);
+        setIsDrawerOpen(false);
+      }
+      toast.success("Đã xóa cuộc trò chuyện");
+    } catch {
+      toast.error("Không thể xóa cuộc trò chuyện");
+    }
+  };
+
   return (
     <div className="flex flex-col h-full w-full bg-background overflow-hidden relative">
       {/* Top Toolbar */}
@@ -626,10 +677,7 @@ export default function AdminMessagesClient() {
             onToggleMute={handleToggleMute}
             onTogglePin={handleTogglePin}
             onToggleUnread={handleToggleUnread}
-            onDeleteConversation={(id) => {
-              setConversations((prev) => prev.filter((c) => c.id !== id));
-              toast.success("Đã xóa cuộc trò chuyện");
-            }}
+            onDeleteConversation={handleClearHistory}
             onToggleSidebar={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
             mutedConvIds={mutedConvIds}
           />
@@ -666,6 +714,7 @@ export default function AdminMessagesClient() {
             onClose={() => setIsDrawerOpen(false)}
             onToggleMute={() => handleToggleMute(activeConversation.id)}
             onTogglePin={() => handleTogglePin(activeConversation)}
+            onDeleteConversation={handleClearHistory}
             isMuted={mutedConvIds.includes(activeConversation.id)}
           />
         )}

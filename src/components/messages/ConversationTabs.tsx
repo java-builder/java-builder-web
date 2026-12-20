@@ -1,17 +1,19 @@
 import { Conversation } from "./types";
 
-export type FilterTab = "all" | "unread" | "groups" | "admin";
+export type FilterTab = "all" | "unread" | "groups" | "admin" | "users";
 
 interface ConversationTabsProps {
   activeTab: FilterTab;
   onSelectTab: (tab: FilterTab) => void;
   conversations: Conversation[];
+  showUsersTab?: boolean;
 }
 
 export default function ConversationTabs({
   activeTab,
   onSelectTab,
   conversations,
+  showUsersTab = false,
 }: ConversationTabsProps) {
   const unreadCount = conversations.filter((c) => (c.unreadCount || 0) > 0).length;
 
@@ -66,6 +68,19 @@ export default function ConversationTabs({
       >
         Quản trị
       </button>
+      {showUsersTab && (
+        <button
+          type="button"
+          onClick={() => onSelectTab("users")}
+          className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all cursor-pointer ${
+            activeTab === "users"
+              ? "bg-accent text-white shadow-xs"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          }`}
+        >
+          Người dùng
+        </button>
+      )}
     </div>
   );
 }

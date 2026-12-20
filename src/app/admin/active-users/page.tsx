@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { activeUserService } from "@/services/active-user.service";
 
 import { useI18n } from "@/contexts/I18nContext";
+import ActiveUserHoverCard from "@/components/admin/active-users/ActiveUserHoverCard";
 
 interface ActiveUser {
   id: string;
@@ -104,11 +105,14 @@ export default function ActiveUsersPage() {
           />
         </div>
 
-        <div className="flex items-center gap-2 self-end sm:self-auto text-xs">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
-          <div className="text-muted-foreground font-medium tabular-nums">
+        <div className="inline-flex items-center gap-2 self-end sm:self-auto px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+          <span className="relative flex h-2 w-2 shrink-0">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+          </span>
+          <span>
             {t("admin.activeUsers.totalOnline").replace("{count}", String(filteredUsers.length))}
-          </div>
+          </span>
         </div>
       </div>
 
@@ -141,46 +145,47 @@ export default function ActiveUsersPage() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
           {filteredUsers.map((user) => (
-            <div
-              key={user.id}
-              className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-3 shadow-none transition-all duration-200 hover:shadow-sm min-w-0"
-            >
-              {/* Avatar on the left */}
-              <div className="relative flex-shrink-0">
-                {user.avatar ? (
-                  <div className="relative h-11 w-11 ring-2 ring-emerald-500/10 rounded-full overflow-hidden transition-transform duration-200 group-hover:scale-105">
-                    <Image
-                      src={user.avatar}
-                      alt={user.username}
-                      fill
-                      sizes="44px"
-                      className="object-cover animate-in fade-in duration-300"
-                    />
-                  </div>
-                ) : (
-                  <div className="h-11 w-11 rounded-full flex items-center justify-center bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 transition-transform duration-200 group-hover:scale-105">
-                    <span className="text-base font-bold uppercase">
-                      {user.username.charAt(0)}
-                    </span>
-                  </div>
-                )}
-                {/* Glowing green presence dot */}
-                <span className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-surface"></span>
-                </span>
-              </div>
+            <ActiveUserHoverCard key={user.id} user={user}>
+              <div
+                className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-3 shadow-none transition-all duration-200 hover:shadow-sm hover:border-primary/40 min-w-0 cursor-pointer"
+              >
+                {/* Avatar on the left */}
+                <div className="relative flex-shrink-0">
+                  {user.avatar ? (
+                    <div className="relative h-11 w-11 ring-2 ring-emerald-500/10 rounded-full overflow-hidden transition-transform duration-200 group-hover:scale-105">
+                      <Image
+                        src={user.avatar}
+                        alt={user.username}
+                        fill
+                        sizes="44px"
+                        className="object-cover animate-in fade-in duration-300"
+                      />
+                    </div>
+                  ) : (
+                    <div className="h-11 w-11 rounded-full flex items-center justify-center bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 transition-transform duration-200 group-hover:scale-105">
+                      <span className="text-base font-bold uppercase">
+                        {user.username.charAt(0)}
+                      </span>
+                    </div>
+                  )}
+                  {/* Glowing green presence dot */}
+                  <span className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-surface"></span>
+                  </span>
+                </div>
 
-              {/* Details on the right */}
-              <div className="flex-1 min-w-0">
-                <h3 className="font-semibold text-xs text-foreground truncate leading-normal" title={user.username}>
-                  {user.username}
-                </h3>
-                <p className="text-[10px] text-muted-foreground truncate font-mono mt-0.5" title={user.email}>
-                  {user.email}
-                </p>
+                {/* Details on the right */}
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-semibold text-xs text-foreground truncate leading-normal" title={user.username}>
+                    {user.username}
+                  </h3>
+                  <p className="text-[10px] text-muted-foreground truncate font-mono mt-0.5" title={user.email}>
+                    {user.email}
+                  </p>
+                </div>
               </div>
-            </div>
+            </ActiveUserHoverCard>
           ))}
         </div>
       )}

@@ -4,11 +4,13 @@ import { MessagingContactResponse } from "@/types/conversation";
 interface EnrolledUserItemProps {
   user: MessagingContactResponse;
   onSelectUser: (user: MessagingContactResponse) => void;
+  showEmail?: boolean;
 }
 
 export default function EnrolledUserItem({
   user,
   onSelectUser,
+  showEmail = false,
 }: EnrolledUserItemProps) {
   const isOnline = user.status === "online";
 
@@ -51,7 +53,7 @@ export default function EnrolledUserItem({
         )}
 
         <p className="text-xs text-muted-foreground truncate font-normal">
-          Bấm để bắt đầu trò chuyện
+          {showEmail && user.email ? user.email : "Bấm để bắt đầu trò chuyện"}
         </p>
       </div>
     </div>

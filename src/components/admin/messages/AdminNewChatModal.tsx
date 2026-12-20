@@ -8,6 +8,8 @@ import { useChatCurrentUser } from "@/hooks/useCurrentUser";
 import { conversationApi } from "@/services/conversation.service";
 import { MessagingContactResponse } from "@/types/conversation";
 import { courseApi } from "@/services/course.service";
+import { userApi } from "@/services/user.service";
+import { UserDetailResponse } from "@/types/user";
 import { useDebounce } from "@/hooks/useDebounce";
 import toast from "react-hot-toast";
 
@@ -38,6 +40,7 @@ export default function AdminNewChatModal({
   const [groupAvatar, setGroupAvatar] = useState(DEFAULT_GROUP_AVATAR);
   const [selectedUserIds, setSelectedUserIds] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [userSource, setUserSource] = useState<"enrolled" | "system">("enrolled");
   const [selectedCourseId, setSelectedCourseId] = useState<string>("ALL");
   const [courses, setCourses] = useState<CourseSelectItem[]>([]);
   const [isLoadingCourses, setIsLoadingCourses] = useState(false);
@@ -76,12 +79,59 @@ export default function AdminNewChatModal({
 
   const currentUserId = currentUser?.id;
 
-  // Search enrolled users according to course or query
   useEffect(() => {
     if (!isOpen) return;
 
     let isMounted = true;
     setIsSearchingApi(true);
+
+    if (userSource === "system") {
+      userApi
+        .search({
+          page: 1,
+          search: debouncedSearch.trim() ? debouncedSearch.trim() : undefined,
+        })
+        .then((res) => {
+          if (isMounted) {
+            const rawList: UserDetailResponse[] = res?.data?.data || [];
+            const mappedContacts: MessagingContactResponse[] = rawList
+              .filter((u) => u.id !== currentUserId)
+              .map((u) => ({
+                id: u.id,
+                username: u.username,
+                email: u.email,
+                avatar: u.avatar,
+                role: u.authorities?.some((a) => a === "ADMIN" || a === "ROLE_ADMIN")
+                  ? "ADMIN"
+                  : "USER",
+              }));
+            const uniqueList = Array.from(new Map(mappedContacts.map((u) => [u.id, u])).values());
+            setRawEnrolledUsers(uniqueList);
+
+            const converted: ChatUser[] = uniqueList.map((u) => ({
+              id: u.id,
+              name: u.username,
+              avatar:
+                u.avatar ||
+                "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
+              role: (u.role as string) || "USER",
+              email: u.email || "",
+              status: "online",
+            }));
+            setApiUsers(converted);
+          }
+        })
+        .catch((err) => {
+          console.error("Lỗi khi tìm kiếm người dùng hệ thống:", err);
+        })
+        .finally(() => {
+          if (isMounted) setIsSearchingApi(false);
+        });
+
+      return () => {
+        isMounted = false;
+      };
+    }
 
     const courseIdParam = selectedCourseId !== "ALL" ? selectedCourseId : undefined;
 
@@ -124,7 +174,7 @@ export default function AdminNewChatModal({
     return () => {
       isMounted = false;
     };
-  }, [isOpen, debouncedSearch, selectedCourseId, currentUserId]);
+  }, [isOpen, debouncedSearch, selectedCourseId, currentUserId, userSource]);
 
   if (!isOpen) return null;
 
@@ -338,30 +388,58 @@ export default function AdminNewChatModal({
 
           {/* Member Selection */}
           <div>
-            <label className="block text-xs font-bold text-foreground mb-1.5">
-              {chatType === "GROUP" ? "Chọn học viên tham gia nhóm" : "Chọn học viên cần trao đổi"}
-            </label>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <label className="block text-xs font-bold text-foreground">
+                {chatType === "GROUP" ? "Chọn thành viên tham gia nhóm" : "Chọn người cần trao đổi"}
+              </label>
+              <div className="inline-flex p-0.5 bg-muted/60 border border-border rounded-full text-[11px] font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setUserSource("enrolled")}
+                  className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+                    userSource === "enrolled"
+                      ? "bg-surface text-primary shadow-2xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Học viên khóa học
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setUserSource("system")}
+                  className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+                    userSource === "system"
+                      ? "bg-surface text-primary shadow-2xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Tất cả người dùng
+                </button>
+              </div>
+            </div>
 
             {/* Course Filter & Search Bar */}
             <div className="space-y-2 mb-3">
-              <div className="flex items-center gap-2 px-3 py-2 rounded-full bg-muted/50 border border-border">
-                <BookOpen className="w-4 h-4 text-accent shrink-0" />
-                <select
-                  value={selectedCourseId}
-                  onChange={(e) => setSelectedCourseId(e.target.value)}
-                  className="w-full bg-transparent text-xs font-semibold text-foreground focus:outline-none cursor-pointer"
-                >
-                  <option value="ALL" className="bg-background text-foreground">
-                    Tất cả khóa học hệ thống ({courses.length} khóa)
-                  </option>
-                  {courses.map((course) => (
-                    <option key={course.id} value={course.id} className="bg-background text-foreground">
-                      {course.title}
+              {userSource === "enrolled" && (
+                <div className="flex items-center gap-2 px-3 py-2 rounded-full bg-muted/50 border border-border">
+                  <BookOpen className="w-4 h-4 text-accent shrink-0" />
+                  <select
+                    value={selectedCourseId}
+                    onChange={(e) => setSelectedCourseId(e.target.value)}
+                    className="w-full bg-transparent text-xs font-semibold text-foreground focus:outline-none cursor-pointer"
+                  >
+                    <option value="ALL" className="bg-background text-foreground">
+                      Tất cả khóa học hệ thống ({courses.length} khóa)
                     </option>
-                  ))}
-                </select>
-                {isLoadingCourses && <Loader2 className="w-3.5 h-3.5 animate-spin text-accent shrink-0" />}
-              </div>
+                    {courses.map((course) => (
+                      <option key={course.id} value={course.id} className="bg-background text-foreground">
+                        {course.title}
+                      </option>
+                    ))}
+                  </select>
+                  {isLoadingCourses && <Loader2 className="w-3.5 h-3.5 animate-spin text-accent shrink-0" />}
+                </div>
+              )}
 
               <div className="relative flex items-center">
                 <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
@@ -369,7 +447,11 @@ export default function AdminNewChatModal({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Tìm theo tên học viên..."
+                  placeholder={
+                    userSource === "system"
+                      ? "Tìm theo tên hoặc email người dùng..."
+                      : "Tìm theo tên học viên..."
+                  }
                   className="w-full pl-9 pr-4 py-2 rounded-xl bg-muted/30 border border-border text-xs focus:outline-none focus:ring-1 focus:ring-accent"
                 />
               </div>
