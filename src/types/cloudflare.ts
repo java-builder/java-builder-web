@@ -46,3 +46,11 @@ export interface GetAccessRulesRequest {
   notes?: string;
 }
 
+export interface ImportAccessRulesResponse {
+  total: number;
+  imported: number;
+  skipped: number;
+  failed: number;
+  errors: string[];
+}
+

@@ -256,7 +256,7 @@ export default function CreateQuestionSetModal({
                         ? "例: OOPの基礎"
                         : "예: OOP 기초"
                 }
-                className="w-full px-4 py-2.5 border border-border rounded-full focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors"
+                className="w-full px-4 py-2.5 border border-border rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors"
                 disabled={isSubmitting}
               />
             </div>
@@ -270,7 +270,7 @@ export default function CreateQuestionSetModal({
                 onChange={(e) => updateTranslation(activeLocale, "description", e.target.value)}
                 placeholder="Mô tả ngắn về bộ câu hỏi..."
                 rows={3}
-                className="w-full px-4 py-2.5 border border-border rounded-full focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors resize-none"
+                className="w-full px-4 py-2.5 border border-border rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors resize-none"
                 disabled={isSubmitting}
               />
             </div>
@@ -362,7 +362,7 @@ export default function CreateQuestionSetModal({
                 min="1"
                 value={formData.displayOrder}
                 onChange={(e) => setFormData({ ...formData, displayOrder: parseInt(e.target.value) || 1 })}
-                className="w-full px-4 py-2 bg-background border border-border text-foreground rounded-full focus:ring-2 focus:ring-accent focus:border-transparent transition-colors"
+                className="w-full px-4 py-2 bg-background border border-border text-foreground rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent transition-colors"
               />
             </div>
           </div>

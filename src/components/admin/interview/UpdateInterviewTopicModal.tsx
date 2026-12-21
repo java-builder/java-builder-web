@@ -359,7 +359,7 @@ export default function UpdateInterviewTopicModal({
                           ? "例: データベース"
                           : "예: 데이터베이스"
                   }
-                  className="w-full px-4 py-2.5 border border-border rounded-full focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors"
+                  className="w-full px-4 py-2.5 border border-border rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors"
                   disabled={isSubmitting}
                 />
               </div>
@@ -373,7 +373,7 @@ export default function UpdateInterviewTopicModal({
                   onChange={(e) => updateTranslation(activeLocale, "description", e.target.value)}
                   placeholder={t("admin.interviewTopics.descriptionPlaceholder")}
                   rows={3}
-                  className="w-full px-4 py-2.5 border border-border rounded-full focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors resize-none"
+                  className="w-full px-4 py-2.5 border border-border rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors resize-none"
                   disabled={isSubmitting}
                 />
               </div>
@@ -467,7 +467,7 @@ export default function UpdateInterviewTopicModal({
                     })
                   }
                   min={1}
-                  className="w-full px-4 py-2.5 border border-border rounded-full focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground transition-colors"
+                  className="w-full px-4 py-2.5 border border-border rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground transition-colors"
                   disabled={isSubmitting}
                 />
               </div>
@@ -481,7 +481,7 @@ export default function UpdateInterviewTopicModal({
                   onChange={(e) =>
                     setFormData({ ...formData, active: e.target.value === "true" })
                   }
-                  className="w-full px-4 py-2.5 border border-border rounded-full focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground transition-colors"
+                  className="w-full px-4 py-2.5 border border-border rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground transition-colors"
                   disabled={isSubmitting}
                 >
                   <option value="true">{t("admin.interviewTopics.statusActive")}</option>

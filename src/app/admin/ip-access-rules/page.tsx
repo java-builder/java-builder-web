@@ -1,20 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import toast from "react-hot-toast";
 import { useIpAccessRules } from "@/hooks/use-ip-access-rules";
+import { cloudflareService } from "@/services/cloudflare.service";
 import { CreateRuleModal } from "@/components/admin/ip-access-rules/CreateRuleModal";
 import { EditRuleModal } from "@/components/admin/ip-access-rules/EditRuleModal";
 import ConfirmModal from "@/components/ui/confirm-modal";
 import { Button } from "@/components/ui/button";
 import { RefreshButton } from "@/components/ui/refresh-button";
-import { CloudflareAccessRule } from "@/types/cloudflare";
-import { ChevronDown, Pencil, Trash2, ChevronLeft, ChevronRight, Shield, ShieldAlert, ShieldCheck, ShieldQuestion } from "lucide-react";
+import { CloudflareAccessRule, CreateAccessRuleRequest } from "@/types/cloudflare";
+import { ChevronDown, Download, Loader2, Pencil, Trash2, Upload, ChevronLeft, ChevronRight, Shield, ShieldAlert, ShieldCheck, ShieldQuestion } from "lucide-react";
 import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
 import { useI18n } from "@/contexts/I18nContext";
 
 export default function AdminIpAccessRulesPage() {
   const { t } = useI18n();
   const [ruleToDelete, setRuleToDelete] = useState<CloudflareAccessRule | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
+  const [isImporting, setIsImporting] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const {
     rules,
     isLoading,
@@ -50,6 +55,58 @@ export default function AdminIpAccessRulesPage() {
     refresh,
   } = useIpAccessRules();
 
+  const handleExportJson = async () => {
+    setIsExporting(true);
+    try {
+      await cloudflareService.exportJson({
+        target: filterTarget || undefined,
+        value: filterValue || undefined,
+        mode: filterMode || undefined,
+        notes: filterNotes || undefined,
+      });
+      toast.success("Xuất danh sách IP (JSON) thành công");
+    } catch {
+      toast.error("Xuất danh sách IP thất bại");
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    setIsImporting(true);
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text) as unknown;
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        toast.error("File JSON phải là mảng chứa ít nhất 1 IP rule");
+        return;
+      }
+
+      const res = await cloudflareService.importJson(parsed as CreateAccessRuleRequest[]);
+      const summary = res?.data;
+      if (summary) {
+        toast.success(
+          `Import xong: ${summary.imported} mới, ${summary.skipped} trùng lặp${summary.failed > 0 ? `, ${summary.failed} lỗi` : ""}`
+        );
+      } else {
+        toast.success("Import danh sách IP thành công");
+      }
+      refresh();
+    } catch (err) {
+      if (err instanceof SyntaxError) {
+        toast.error("File JSON không đúng định dạng");
+      } else {
+        toast.error("Import danh sách IP thất bại");
+      }
+    } finally {
+      setIsImporting(false);
+    }
+  };
+
   return (
     <div className="p-6 min-h-screen bg-background text-foreground transition-colors duration-200">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
@@ -64,7 +121,32 @@ export default function AdminIpAccessRulesPage() {
             {t("admin.ipAccessRules.pageSubtitle")}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json,application/json"
+            onChange={handleImportFile}
+            className="hidden"
+          />
+          <button
+            type="button"
+            onClick={handleExportJson}
+            disabled={isExporting}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-full border border-border bg-surface hover:bg-muted text-foreground transition-colors disabled:opacity-50 cursor-pointer"
+          >
+            {isExporting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+            <span>Export JSON</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isImporting}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-full border border-border bg-surface hover:bg-muted text-foreground transition-colors disabled:opacity-50 cursor-pointer"
+          >
+            {isImporting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+            <span>{isImporting ? "Đang import..." : "Import JSON"}</span>
+          </button>
           <RefreshButton onClick={refresh} isLoading={isLoading} />
           <button
             onClick={() => setShowCreateModal(true)}

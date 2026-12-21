@@ -294,7 +294,7 @@ export default function UpdateQuestionSetModal({
                 type="text"
                 value={currentTrans?.title || ""}
                 onChange={(e) => updateTranslation(activeLocale, "title", e.target.value)}
-                className="w-full px-4 py-2.5 border border-border rounded-full focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors"
+                className="w-full px-4 py-2.5 border border-border rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors"
                 disabled={isSubmitting}
               />
               {touched && !currentTrans?.title?.trim() && (
@@ -313,7 +313,7 @@ export default function UpdateQuestionSetModal({
                 onChange={(e) => updateTranslation(activeLocale, "description", e.target.value)}
                 placeholder="Mô tả ngắn về bộ câu hỏi..."
                 rows={3}
-                className="w-full px-4 py-2.5 border border-border rounded-full focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors resize-none"
+                className="w-full px-4 py-2.5 border border-border rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent bg-background text-foreground placeholder-muted-foreground transition-colors resize-none"
                 disabled={isSubmitting}
               />
             </div>
@@ -407,7 +407,7 @@ export default function UpdateQuestionSetModal({
                   min="1"
                   value={formData.displayOrder}
                   onChange={(e) => setFormData({ ...formData, displayOrder: parseInt(e.target.value) || 1 })}
-                  className="w-full px-4 py-2 bg-background border border-border text-foreground rounded-full focus:ring-2 focus:ring-accent focus:border-transparent transition-colors"
+                  className="w-full px-4 py-2 bg-background border border-border text-foreground rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent transition-colors"
                 />
               </div>
               <div>
@@ -417,7 +417,7 @@ export default function UpdateQuestionSetModal({
                 <select
                   value={formData.active ? "true" : "false"}
                   onChange={(e) => setFormData({ ...formData, active: e.target.value === "true" })}
-                  className="w-full px-4 py-2 bg-background border border-border text-foreground rounded-full focus:ring-2 focus:ring-accent focus:border-transparent transition-colors"
+                  className="w-full px-4 py-2 bg-background border border-border text-foreground rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent transition-colors"
                 >
                   <option value="true">Hoạt động</option>
                   <option value="false">Ẩn</option>

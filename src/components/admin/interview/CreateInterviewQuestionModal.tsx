@@ -227,7 +227,7 @@ export default function CreateInterviewQuestionModal({
                 value={currentTrans?.question || ""}
                 onChange={(e) => updateTranslation(activeLocale, "question", e.target.value)}
                 rows={3}
-                className="w-full px-4 py-2.5 border border-gray-300 dark:border-border rounded-full focus:ring-2 focus:ring-accent focus:border-transparent bg-white dark:bg-background text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors resize-none"
+                className="w-full px-4 py-2.5 border border-gray-300 dark:border-border rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent bg-white dark:bg-background text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 transition-colors resize-none"
                 placeholder="Nhập câu hỏi..."
                 disabled={isSubmitting}
               />
@@ -274,7 +274,7 @@ export default function CreateInterviewQuestionModal({
                 onChange={(e) =>
                   setFormData({ ...formData, difficulty: e.target.value as Difficulty })
                 }
-                className="w-full px-4 py-2 border border-gray-300 dark:border-border rounded-full focus:ring-2 focus:ring-accent focus:border-transparent bg-white dark:bg-background text-gray-900 dark:text-white"
+                className="w-full px-4 py-2 border border-gray-300 dark:border-border rounded-xl focus:ring-2 focus:ring-accent focus:border-transparent bg-white dark:bg-background text-gray-900 dark:text-white"
               >
                 <option value="EASY">Dễ</option>
                 <option value="MEDIUM">Trung bình</option>
