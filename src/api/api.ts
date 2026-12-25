@@ -305,6 +305,8 @@ export const API = {
     CERTIFICATES: "/api/v1/certificates",
     CERTIFICATES_MY: "/api/v1/certificates/my-certificates",
     CERTIFICATES_CREATE: "/api/v1/certificates",
+    CERTIFICATES_REVOKE: (id: string) => `/api/v1/certificates/${id}/revoke`,
+    CERTIFICATES_DELETE: (id: string) => `/api/v1/certificates/${id}`,
 
     // CACHE MANAGEMENT
     ADMIN_CACHES: "/api/v1/admin/caches",

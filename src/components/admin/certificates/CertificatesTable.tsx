@@ -1,7 +1,20 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { AlertTriangle, Award, CheckCircle2, Download, Eye, Loader2, MoreHorizontal, ShieldCheck, XCircle } from "lucide-react";
+import {
+  AlertTriangle,
+  Award,
+  CheckCircle2,
+  Clock,
+  Download,
+  Eye,
+  Loader2,
+  MoreHorizontal,
+  ShieldCheck,
+  ShieldOff,
+  Trash2,
+  XCircle,
+} from "lucide-react";
 import { CertificateDetailResponse } from "@/types/certificate";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,6 +33,8 @@ interface CertificatesTableProps {
   totalElements: number;
   onView: (cert: CertificateDetailResponse) => void;
   onPrint: (cert: CertificateDetailResponse) => void;
+  onRevoke?: (cert: CertificateDetailResponse) => void;
+  onDelete?: (cert: CertificateDetailResponse) => void;
 }
 
 export const CertificatesTable = ({
@@ -28,6 +43,8 @@ export const CertificatesTable = ({
   totalElements,
   onView,
   onPrint,
+  onRevoke,
+  onDelete,
 }: CertificatesTableProps) => {
   const [activeMenu, setActiveMenu] = useState<{
     cert: CertificateDetailResponse;
@@ -72,6 +89,20 @@ export const CertificatesTable = ({
 
   const renderStatusBadge = (status: string) => {
     switch (status) {
+      case "PROCESSING":
+        return (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-sky-700 dark:border-sky-900/40 dark:bg-sky-950/40 dark:text-sky-400">
+            <Clock className="h-3 w-3 animate-pulse" />
+            Đang tạo
+          </span>
+        );
+      case "FAILED":
+        return (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-red-700 dark:border-red-900/40 dark:bg-red-950/40 dark:text-red-400">
+            <AlertTriangle className="h-3 w-3" />
+            Lỗi tạo
+          </span>
+        );
       case "REVOKED":
         return (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-rose-700 dark:border-rose-900/40 dark:bg-rose-950/40 dark:text-rose-400">
@@ -206,11 +237,11 @@ export const CertificatesTable = ({
                           } else {
                             const rect = e.currentTarget.getBoundingClientRect();
                             const spaceBelow = window.innerHeight - rect.bottom;
-                            const popUp = spaceBelow < 130;
+                            const popUp = spaceBelow < 220;
                             setActiveMenu({
                               cert,
-                              top: popUp ? rect.top - 120 : rect.bottom + 6,
-                              left: Math.max(10, rect.right - 180),
+                              top: popUp ? Math.max(10, rect.top - 210) : rect.bottom + 6,
+                              left: Math.max(10, rect.right - 196),
                             });
                           }
                         }}
@@ -241,7 +272,7 @@ export const CertificatesTable = ({
               top: `${activeMenu.top}px`,
               left: `${activeMenu.left}px`,
             }}
-            className="w-48 bg-card rounded-xl shadow-2xl border border-border py-1.5 z-50 text-left"
+            className="w-52 bg-card rounded-xl shadow-2xl border border-border py-1.5 z-50 text-left"
           >
             <button
               type="button"
@@ -275,6 +306,38 @@ export const CertificatesTable = ({
               <Download className="w-4 h-4 text-muted-foreground" />
               <span>In / Tải PDF</span>
             </button>
+
+            {(onRevoke || onDelete) && (
+              <div className="my-1 border-t border-border" />
+            )}
+
+            {onRevoke && activeMenu.cert.status !== "REVOKED" && (
+              <button
+                type="button"
+                onClick={() => {
+                  onRevoke(activeMenu.cert);
+                  setActiveMenu(null);
+                }}
+                className="flex items-center gap-2.5 w-full px-3.5 py-2 text-xs font-medium text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 transition-colors text-left cursor-pointer"
+              >
+                <ShieldOff className="w-4 h-4" />
+                <span>Thu hồi chứng chỉ</span>
+              </button>
+            )}
+
+            {onDelete && (
+              <button
+                type="button"
+                onClick={() => {
+                  onDelete(activeMenu.cert);
+                  setActiveMenu(null);
+                }}
+                className="flex items-center gap-2.5 w-full px-3.5 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors text-left cursor-pointer"
+              >
+                <Trash2 className="w-4 h-4" />
+                <span>Xóa chứng chỉ</span>
+              </button>
+            )}
           </div>
         </div>
       )}

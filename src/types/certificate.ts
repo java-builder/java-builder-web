@@ -1,4 +1,4 @@
-export type CertificateStatus = "ISSUED" | "EXPIRED" | "REVOKED";
+export type CertificateStatus = "PROCESSING" | "ISSUED" | "FAILED" | "EXPIRED" | "REVOKED";
 export type CertificateStatusFilter = "ALL" | CertificateStatus;
 
 export interface CertificateDetailResponse {

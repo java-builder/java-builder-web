@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAdminCertificates } from "@/hooks/useAdminCertificates";
+import { confirmDialog } from "@/hooks/useConfirm";
 
 export default function AdminCertificatesPage() {
   const [page, setPage] = useState(1);
@@ -22,19 +23,30 @@ export default function AdminCertificatesPage() {
 
   const debouncedSearchCode = useDebounce(searchCode, 300);
 
-  const { certificates, isLoading, totalPages, totalElements, refetch } = useAdminCertificates(
-    page,
-    15,
-    statusFilter,
-    debouncedSearchCode
-  );
-  const { totalElements: allCertCount } = useAdminCertificates(1, 1, "ALL", "");
-  const { totalElements: issuedCertCount } = useAdminCertificates(1, 1, "ISSUED", "");
-  const { totalElements: expiredCertCount } = useAdminCertificates(1, 1, "EXPIRED", "");
-  const { totalElements: revokedCertCount } = useAdminCertificates(1, 1, "REVOKED", "");
+  const {
+    certificates,
+    isLoading,
+    totalPages,
+    totalElements,
+    refetch,
+    revokeCertificate,
+    deleteCertificate,
+  } = useAdminCertificates(page, 15, statusFilter, debouncedSearchCode);
+  const { totalElements: allCertCount, refetch: refetchAllCount } = useAdminCertificates(1, 1, "ALL", "");
+  const { totalElements: issuedCertCount, refetch: refetchIssuedCount } = useAdminCertificates(1, 1, "ISSUED", "");
+  const { totalElements: expiredCertCount, refetch: refetchExpiredCount } = useAdminCertificates(1, 1, "EXPIRED", "");
+  const { totalElements: revokedCertCount, refetch: refetchRevokedCount } = useAdminCertificates(1, 1, "REVOKED", "");
 
   const [selectedCert, setSelectedCert] = useState<CertificateDetailResponse | null>(null);
   const [isGrantModalOpen, setIsGrantModalOpen] = useState(false);
+
+  const refreshAll = () => {
+    refetch();
+    refetchAllCount();
+    refetchIssuedCount();
+    refetchExpiredCount();
+    refetchRevokedCount();
+  };
 
   const handlePrint = (cert: CertificateDetailResponse) => {
     setSelectedCert(cert);
@@ -43,9 +55,46 @@ export default function AdminCertificatesPage() {
     }, 300);
   };
 
+  const handleRevoke = async (cert: CertificateDetailResponse) => {
+    const ok = await confirmDialog({
+      title: "Thu hồi chứng chỉ",
+      message: `Bạn có chắc chắn muốn thu hồi chứng chỉ "${cert.certificateCode}" của học viên "${cert.studentName || "Học viên"}"? Trạng thái chứng chỉ sẽ chuyển sang Đã thu hồi khi tra cứu công khai.`,
+      confirmText: "Thu hồi chứng chỉ",
+      cancelText: "Hủy",
+      type: "warning",
+    });
+    if (!ok) return;
+
+    const success = await revokeCertificate(cert.id, cert.certificateCode);
+    if (success) {
+      refreshAll();
+    }
+  };
+
+  const handleDelete = async (cert: CertificateDetailResponse) => {
+    const ok = await confirmDialog({
+      title: "Xóa vĩnh viễn chứng chỉ",
+      message: `Bạn có chắc chắn muốn xóa vĩnh viễn chứng chỉ "${cert.certificateCode}" (bao gồm cả file PDF trên S3)? Hành động này không thể hoàn tác.`,
+      confirmText: "Xóa chứng chỉ",
+      cancelText: "Hủy",
+      type: "danger",
+    });
+    if (!ok) return;
+
+    const success = await deleteCertificate(cert.id, cert.certificateCode);
+    if (success) {
+      if (selectedCert?.id === cert.id) {
+        setSelectedCert(null);
+      }
+      refreshAll();
+    }
+  };
+
   const statusOptions: FilterOption<CertificateStatusFilter>[] = [
     { value: "ALL", label: "Tất cả trạng thái" },
+    { value: "PROCESSING", label: "Đang tạo (PROCESSING)" },
     { value: "ISSUED", label: "Đã cấp (ISSUED)" },
+    { value: "FAILED", label: "Lỗi tạo (FAILED)" },
     { value: "EXPIRED", label: "Hết hạn (EXPIRED)" },
     { value: "REVOKED", label: "Đã thu hồi (REVOKED)" },
   ];
@@ -59,7 +108,7 @@ export default function AdminCertificatesPage() {
         totalCount={totalElements}
         searchTerm={searchCode}
         isLoading={isLoading}
-        onRefresh={refetch}
+        onRefresh={refreshAll}
         onCreate={() => setIsGrantModalOpen(true)}
       />
 
@@ -185,6 +234,8 @@ export default function AdminCertificatesPage() {
         totalElements={totalElements}
         onView={(cert) => setSelectedCert(cert)}
         onPrint={handlePrint}
+        onRevoke={handleRevoke}
+        onDelete={handleDelete}
       />
 
       {/* Pagination */}
@@ -203,7 +254,7 @@ export default function AdminCertificatesPage() {
       <GrantCertificateModal
         isOpen={isGrantModalOpen}
         onClose={() => setIsGrantModalOpen(false)}
-        onSuccess={refetch}
+        onSuccess={refreshAll}
       />
 
       {/* View Certificate Modal */}

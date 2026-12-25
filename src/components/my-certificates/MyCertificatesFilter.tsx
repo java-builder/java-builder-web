@@ -14,11 +14,13 @@ interface MyCertificatesFilterProps {
   counts: Record<StatusFilterType, number>;
 }
 
-const OPTIONS: StatusFilterType[] = ["ALL", "ISSUED", "EXPIRED", "REVOKED"];
+const OPTIONS: StatusFilterType[] = ["ALL", "ISSUED", "PROCESSING", "EXPIRED", "REVOKED"];
 
 const LABELS: Record<StatusFilterType, string> = {
   ALL: "Tất cả",
+  PROCESSING: "Đang xử lý",
   ISSUED: "Đã cấp chính thức",
+  FAILED: "Lỗi tạo",
   EXPIRED: "Hết hạn",
   REVOKED: "Đã thu hồi",
 };

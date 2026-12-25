@@ -5,7 +5,7 @@ import { API } from "@/api/api";
 
 export const certificateApi = {
   /**
-   * Admin lấy danh sách tất cả chứng chỉ với phân trang, mã bảo chứng & lọc trạng thái (ISSUED, EXPIRED, REVOKED)
+   * Admin lấy danh sách tất cả chứng chỉ với phân trang, mã bảo chứng & lọc trạng thái
    */
   getAllCertificates: async (
     page: number = 1,
@@ -52,6 +52,26 @@ export const certificateApi = {
     const response = await apiClient.post<ApiResponse<CreateCertificateResponse>>(
       API.CERTIFICATES_CREATE,
       request
+    );
+    return response.data;
+  },
+
+  /**
+   * Admin thu hồi chứng chỉ theo ID
+   */
+  revokeCertificate: async (id: string) => {
+    const response = await apiClient.patch<ApiResponse<CertificateDetailResponse>>(
+      API.CERTIFICATES_REVOKE(id)
+    );
+    return response.data;
+  },
+
+  /**
+   * Admin xóa vĩnh viễn chứng chỉ theo ID (và xóa PDF trên S3)
+   */
+  deleteCertificate: async (id: string) => {
+    const response = await apiClient.delete<ApiResponse<void>>(
+      API.CERTIFICATES_DELETE(id)
     );
     return response.data;
   },

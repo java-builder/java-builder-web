@@ -56,6 +56,36 @@ export function useAdminCertificates(
     }
   };
 
+  const revokeCertificate = async (id: string, certificateCode?: string) => {
+    try {
+      await certificateApi.revokeCertificate(id);
+      toast.success(`Đã thu hồi chứng chỉ${certificateCode ? ` "${certificateCode}"` : ""} thành công!`);
+      fetchCertificates();
+      return true;
+    } catch (err: unknown) {
+      console.error("Error revoking certificate:", err);
+      const errorObj = err as { response?: { data?: { message?: string } } };
+      const msg = errorObj?.response?.data?.message || "Không thể thu hồi chứng chỉ. Vui lòng thử lại!";
+      toast.error(msg);
+      return false;
+    }
+  };
+
+  const deleteCertificate = async (id: string, certificateCode?: string) => {
+    try {
+      await certificateApi.deleteCertificate(id);
+      toast.success(`Đã xóa vĩnh viễn chứng chỉ${certificateCode ? ` "${certificateCode}"` : ""}!`);
+      fetchCertificates();
+      return true;
+    } catch (err: unknown) {
+      console.error("Error deleting certificate:", err);
+      const errorObj = err as { response?: { data?: { message?: string } } };
+      const msg = errorObj?.response?.data?.message || "Không thể xóa chứng chỉ. Vui lòng thử lại!";
+      toast.error(msg);
+      return false;
+    }
+  };
+
   return {
     certificates,
     isLoading,
@@ -63,6 +93,8 @@ export function useAdminCertificates(
     totalElements,
     refetch: fetchCertificates,
     grantCertificate,
+    revokeCertificate,
+    deleteCertificate,
   };
 }
 

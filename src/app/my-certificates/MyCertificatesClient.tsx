@@ -110,7 +110,9 @@ export default function MyCertificatesClient() {
   const filterCounts = useMemo(() => {
     return {
       ALL: certificates.length,
+      PROCESSING: certificates.filter((c) => c.status === "PROCESSING").length,
       ISSUED: certificates.filter((c) => c.status === "ISSUED").length,
+      FAILED: certificates.filter((c) => c.status === "FAILED").length,
       EXPIRED: certificates.filter((c) => c.status === "EXPIRED").length,
       REVOKED: certificates.filter((c) => c.status === "REVOKED").length,
     } satisfies Record<StatusFilterType, number>;
