@@ -679,10 +679,11 @@ export default function DocsDetailPage() {
               </nav>
 
               <CourseOverview
-                course={{ ...course, isEnrolled: hasAccess }}
+                course={course}
                 chapterLessons={chapterLessons}
                 onLessonClick={handleLessonClick}
                 onEnrollClick={handleEnrollClick}
+                isEnrolling={isEnrollingFree}
                 selectedLessonId={selectedChapter}
                 isFavorite={isFavorite}
                 favoriteLoading={favoriteLoading}

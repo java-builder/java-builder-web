@@ -133,8 +133,11 @@ export default function CourseDetailPage() {
           const courseData = result.data;
           setCourse(courseData);
           setIsFavorite(courseData.isFavorite ?? false);
+          const isFreeCourse = !courseData.price || courseData.price === 0;
           setIsEnrolled(
-            Boolean(courseData.isEnrolled || courseData.isPremiumUser)
+            isFreeCourse
+              ? Boolean(courseData.isEnrolled)
+              : Boolean(courseData.isEnrolled || courseData.isPremiumUser)
           );
 
           if (courseData.chapters && courseData.chapters.length > 0) {
