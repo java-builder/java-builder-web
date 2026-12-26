@@ -11,7 +11,11 @@ import {
   GraduationCap,
   Clock,
   Star,
+  ShoppingCart,
+  Check,
 } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
+import { OrderItemType } from "@/types/order";
 
 interface CourseSidebarProps {
   course: CourseDetailResponse;
@@ -43,7 +47,27 @@ export default function CourseSidebar({
   totalReviews = 0,
 }: CourseSidebarProps) {
   const { t } = useI18n();
+  const { addItem, hasItem, openCart } = useCart();
   const isFree = !course.price || course.price === 0;
+  const inCart = hasItem(OrderItemType.COURSE, course.id);
+
+  const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (inCart) {
+      openCart();
+      return;
+    }
+    addItem(
+      {
+        itemType: OrderItemType.COURSE,
+        itemId: course.id,
+        title: course.title,
+        price: course.price || 0,
+        thumbnailUrl: course.thumbnailUrl,
+        slug: course.slug,
+      },
+      e.currentTarget
+    );
+  };
 
   return (
     <div className="rounded-2xl p-6 sticky top-20 border border-border bg-surface shadow-xs">
@@ -98,13 +122,37 @@ export default function CourseSidebar({
             <span>{t("courseDetail.joinNow")}</span>
           </button>
         ) : (
-          <button
-            type="button"
-            onClick={onPayment}
-            className="w-full bg-primary hover:bg-primary/90 active:scale-95 text-white font-semibold py-2.5 px-5 rounded-full transition-all shadow-xs cursor-pointer text-sm"
-          >
-            {t("courseDetail.enrollNow")}
-          </button>
+          <>
+            <button
+              type="button"
+              onClick={onPayment}
+              className="w-full bg-primary hover:bg-primary/90 active:scale-95 text-white font-semibold py-2.5 px-5 rounded-full transition-all shadow-xs cursor-pointer text-sm"
+            >
+              {t("courseDetail.enrollNow")}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className={`w-full font-semibold py-2.5 px-5 rounded-full border transition-all flex items-center justify-center gap-2 text-sm cursor-pointer active:scale-95 ${
+                inCart
+                  ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/15"
+                  : "bg-background hover:bg-muted/60 text-foreground border-border hover:border-primary/50 hover:text-primary"
+              }`}
+            >
+              {inCart ? (
+                <>
+                  <Check className="w-4 h-4" />
+                  <span>Đã có trong giỏ hàng</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingCart className="w-4 h-4" />
+                  <span>Thêm vào giỏ hàng</span>
+                </>
+              )}
+            </button>
+          </>
         )}
 
         <button

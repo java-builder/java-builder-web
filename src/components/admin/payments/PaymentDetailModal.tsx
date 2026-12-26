@@ -62,8 +62,7 @@ const STATUS_DOT: Record<"emerald" | "amber" | "rose" | "gray" | "orange", strin
 const TYPE_LABEL: Record<TransactionType, string> = {
   [TransactionType.PAYIN]: "Thanh toán",
   [TransactionType.PAYOUT]: "Rút tiền",
-  [TransactionType.SUBSCRIPTION]: "Đăng ký",
-  [TransactionType.CHALLENGE]: "Thử thách",
+  [TransactionType.REFUND]: "Hoàn tiền",
 };
 
 const TYPE_TONE: Record<TransactionType, string> = {
@@ -71,10 +70,8 @@ const TYPE_TONE: Record<TransactionType, string> = {
     "bg-blue-50 text-blue-700 ring-blue-200 dark:bg-blue-900/30 dark:text-blue-400",
   [TransactionType.PAYOUT]:
     "bg-purple-50 text-purple-700 ring-purple-200 dark:bg-purple-900/30 dark:text-purple-400",
-  [TransactionType.SUBSCRIPTION]:
-    "bg-orange-50 text-orange-700 ring-orange-200 dark:bg-orange-900/30 dark:text-orange-400",
-  [TransactionType.CHALLENGE]:
-    "bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-400",
+  [TransactionType.REFUND]:
+    "bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-900/30 dark:text-amber-400",
 };
 
 const getPaymentMethodText = (method: PaymentMethod) => {
@@ -120,10 +117,7 @@ export const PaymentDetailModal = ({
 
   const statusCfg = STATUS_CONFIG[payment.paymentStatus] ?? STATUS_CONFIG.PENDING;
   const productName = payment.paymentItem?.itemName;
-  const productLabel =
-    payment.transactionType === TransactionType.SUBSCRIPTION
-      ? "Gói đăng ký"
-      : "Khóa học";
+  const productLabel = "Đơn hàng";
   const formattedAmount = new Intl.NumberFormat("vi-VN", {
     style: "currency",
     currency: "VND",

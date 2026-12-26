@@ -9,6 +9,9 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import PresenceProvider from "@/components/providers/PresenceProvider";
 import { SettingsProvider } from "@/contexts/SettingsContext";
 import { SidebarProvider } from "@/contexts/SidebarContext";
+import { CartProvider } from "@/contexts/CartContext";
+import CartDrawer from "@/components/cart/CartDrawer";
+import CheckoutModal from "@/components/cart/CheckoutModal";
 import { I18nProvider } from "@/contexts/I18nContext";
 import { Locale } from "@/i18n/config";
  
@@ -56,10 +59,14 @@ export default function Providers({ children, initialLocale = "en" }: { children
             <PresenceProvider>
               <SettingsProvider>
                 <SidebarProvider>
-                  <PushNotificationProvider>
-                    {children}
-                    <ToastProvider />
-                  </PushNotificationProvider>
+                  <CartProvider>
+                    <PushNotificationProvider>
+                      {children}
+                      <CartDrawer />
+                      <CheckoutModal />
+                      <ToastProvider />
+                    </PushNotificationProvider>
+                  </CartProvider>
                 </SidebarProvider>
               </SettingsProvider>
             </PresenceProvider>

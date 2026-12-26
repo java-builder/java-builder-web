@@ -95,6 +95,19 @@ export const API = {
     PAYMENT_DELETE: "/api/v1/payments", // + /:id
     PAYMENT_DELETE_ALL_EXPIRED: "/api/v1/payments/expired",
 
+    // ORDERS
+    ORDERS: "/api/v1/orders",
+    ORDERS_MY: "/api/v1/orders/my-orders",
+    ORDER_BY_ID: (id: string) => `/api/v1/orders/${id}`,
+    ORDER_CANCEL: (id: string) => `/api/v1/orders/${id}/cancel`,
+    ORDER_CLEANUP: "/api/v1/orders/cleanup",
+
+    // COUPONS
+    COUPONS: "/api/v1/coupons",
+    COUPON_BY_ID: (id: string) => `/api/v1/coupons/${id}`,
+    COUPON_TOGGLE: (id: string) => `/api/v1/coupons/${id}/toggle`,
+    COUPON_PREVIEW: "/api/v1/coupons/preview",
+
     // NOTIFICATION
     GET_NOTIFICATIONS: "/api/v1/notifications",
     GET_UNREAD_NOTIFICATIONS: "/api/v1/notifications/unread",
@@ -346,4 +359,9 @@ export const API = {
     CHALLENGE_ENROLLMENT_STUDENTS: (challengeId: string) => `/api/v1/challenge-enrollments/challenge/${challengeId}`,
     CHALLENGE_UNENROLL: (enrollmentId: string) => `/api/v1/challenge-enrollments/${enrollmentId}`,
     CHALLENGE_ENROLL_ADMIN: "/api/v1/challenge-enrollments/admin/enroll",
+
+    // CART
+    CART: "/api/v1/cart",
+    CART_ITEMS: "/api/v1/cart/items",
+    CART_REMOVE_ITEM: (itemType: string, itemId: string) => `/api/v1/cart/items/${itemType}/${itemId}`,
 };

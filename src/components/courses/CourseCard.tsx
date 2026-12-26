@@ -3,8 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CourseDetailResponse, CourseLevel, CourseFormat } from "@/types/course";
-import { Clock, BarChart2, ArrowRight } from "lucide-react";
+import { Clock, BarChart2, ArrowRight, ShoppingCart, Check } from "lucide-react";
 import { useI18n } from "@/contexts/I18nContext";
+import { useCart } from "@/contexts/CartContext";
+import { OrderItemType } from "@/types/order";
 
 interface CourseCardProps {
   course: CourseDetailResponse;
@@ -82,6 +84,7 @@ export default function CourseCard({
   index = 0,
 }: CourseCardProps) {
   const { locale } = useI18n();
+  const { addItem, hasItem, openCart } = useCart();
 
   const detailHref =
     course.courseFormat === CourseFormat.TEXT
@@ -95,6 +98,27 @@ export default function CourseCard({
   const difficultyLabel = getDifficultyText(course.level, locale);
   const hoursLabel = locale === "vi" ? "giờ" : locale === "ja" ? "時間" : locale === "ko" ? "시간" : "hrs";
   const isFree = !course.price || course.price <= 0;
+  const inCart = hasItem(OrderItemType.COURSE, course.id);
+
+  const handleCartClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (inCart) {
+      openCart();
+      return;
+    }
+    addItem(
+      {
+        itemType: OrderItemType.COURSE,
+        itemId: course.id,
+        title: course.title,
+        price: course.price || 0,
+        thumbnailUrl: course.thumbnailUrl,
+        slug: course.slug,
+      },
+      e.currentTarget
+    );
+  };
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#E8E8E8] dark:border-border bg-white dark:bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
@@ -152,38 +176,73 @@ export default function CourseCard({
         </p>
 
         {/* Footer */}
-        <div className="mt-auto flex items-center justify-between gap-1.5 pt-2.5 border-t border-[#E8E8E8] dark:border-border">
-          {/* Duration & Level */}
-          <div className="flex items-center gap-2 text-[11px] text-[#64748B] dark:text-slate-400 min-w-0">
-            <span className="inline-flex items-center gap-1 whitespace-nowrap">
-              <Clock className="w-3 h-3 text-[#64748B] shrink-0" />
-              <span>{durationHours} {hoursLabel}</span>
-            </span>
-            <span className="inline-flex items-center gap-1 whitespace-nowrap">
-              <BarChart2 className="w-3 h-3 text-[#64748B] shrink-0" />
-              <span>{difficultyLabel}</span>
-            </span>
-          </div>
+        <div className="mt-auto pt-2.5 border-t border-[#E8E8E8] dark:border-border space-y-2">
+          {/* Meta & Price */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-[11px] text-[#64748B] dark:text-slate-400 min-w-0">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <Clock className="w-3 h-3 text-[#64748B] shrink-0" />
+                <span>{durationHours} {hoursLabel}</span>
+              </span>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <BarChart2 className="w-3 h-3 text-[#64748B] shrink-0" />
+                <span>{difficultyLabel}</span>
+              </span>
+            </div>
 
-          {/* Price & Action */}
-          <Link
-            href={detailHref}
-            aria-label={course.title}
-            className="inline-flex items-center gap-1 shrink-0 whitespace-nowrap"
-          >
             {isFree ? (
-              <span className="px-2 py-0.5 rounded-full bg-[#FFF0E8] text-[#FF5A1F] dark:bg-orange-950/40 dark:text-orange-400 font-semibold text-[10px] border border-[#FFD8C7] dark:border-orange-900/50">
+              <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 font-semibold text-[10px] border border-emerald-200 dark:border-emerald-900/50 shrink-0">
                 Miễn phí
               </span>
             ) : (
-              <span className="text-xs font-bold text-[#FF5A1F]">
+              <span className="text-xs font-bold tabular-nums text-[#FF5A1F] shrink-0">
                 {formatPrice(course.price)}
               </span>
             )}
-            <span className="w-5 h-5 rounded-full border border-[#E8E8E8] dark:border-border flex items-center justify-center text-[#64748B] group-hover:bg-[#FF5A1F] group-hover:border-[#FF5A1F] group-hover:text-white transition-all">
+          </div>
+
+          {/* Action Buttons */}
+          {isFree ? (
+            <Link
+              href={detailHref}
+              className="w-full inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-md text-[11px] font-semibold border border-[#E8E8E8] dark:border-border bg-[#F8F8F8] dark:bg-background hover:bg-[#FF5A1F] hover:border-[#FF5A1F] hover:text-white text-[#171717] dark:text-slate-200 transition-colors"
+            >
+              <span>Xem khóa học</span>
               <ArrowRight className="w-3 h-3" />
-            </span>
-          </Link>
+            </Link>
+          ) : (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleCartClick}
+                className={`flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-md text-[11px] font-semibold border transition-all cursor-pointer active:scale-[0.98] ${
+                  inCart
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-400"
+                    : "bg-[#FFF5F0] border-[#FFD8C7] text-[#FF5A1F] hover:bg-[#FF5A1F] hover:border-[#FF5A1F] hover:text-white dark:bg-primary/10 dark:border-primary/30 dark:hover:bg-primary dark:hover:text-white"
+                }`}
+              >
+                {inCart ? (
+                  <>
+                    <Check className="w-3 h-3 shrink-0" />
+                    <span>Trong giỏ</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingCart className="w-3 h-3 shrink-0" />
+                    <span>Thêm vào giỏ</span>
+                  </>
+                )}
+              </button>
+
+              <Link
+                href={detailHref}
+                className="inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-md text-[11px] font-semibold border border-[#E8E8E8] dark:border-border bg-white dark:bg-background hover:bg-muted text-[#171717] dark:text-slate-200 transition-colors shrink-0"
+              >
+                <span>Chi tiết</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </article>

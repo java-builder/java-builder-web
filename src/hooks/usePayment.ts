@@ -27,7 +27,7 @@ export const useAllPayments = (params: PaymentSearchParams) => {
 
 export const useCreatePaymentLink = () => {
   return useMutation({
-    mutationFn: (courseId: string) => paymentApi.createPaymentLink(courseId),
+    mutationFn: (orderId: string) => paymentApi.createPaymentLink(orderId),
   });
 };
 

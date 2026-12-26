@@ -1178,6 +1178,8 @@ export const ko = {
       scheduledJobs: "예약 작업",
       subscriptions: "프리미엄 플랜",
       userSubscriptions: "구독 관리",
+      orders: "주문",
+      coupons: "쿠폰",
       payments: "결제",
       aiTraining: "AI 트레이닝",
       reports: "보고서",

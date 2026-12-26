@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { X, Loader2, Sparkles, Flame } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { X, Loader2, Sparkles, Flame, UploadCloud, Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 import { CustomSelect, SelectOption } from "@/components/ui/select";
 import {
@@ -12,6 +13,7 @@ import {
   UpdateChallengeRequest,
 } from "@/types/challenge";
 import { categoryService } from "@/services/category.service";
+import { fileApi } from "@/services/course.service";
 import { CategoryDetailResponse, CategoryType } from "@/types/category";
 import { formatPriceInput, parsePriceInput } from "@/utils/formatters";
 
@@ -63,6 +65,10 @@ export default function ChallengeModal({
   const [status, setStatus] = useState<ChallengeStatus>("ACTIVE");
   const [colorGradient, setColorGradient] = useState(GRADIENT_PRESETS[0].value);
   const [categoryId, setCategoryId] = useState<string>("");
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageRemoved, setImageRemoved] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [categories, setCategories] = useState<CategoryDetailResponse[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -97,6 +103,9 @@ export default function ChallengeModal({
       setStatus(initialData.status || "ACTIVE");
       setColorGradient(initialData.colorGradient || GRADIENT_PRESETS[0].value);
       setCategoryId(initialData.category?.id || "");
+      setImageFile(null);
+      setImagePreview(initialData.thumbnailUrl || null);
+      setImageRemoved(false);
     } else {
       setTitle("");
       setDescription("");
@@ -109,6 +118,12 @@ export default function ChallengeModal({
       setStatus("ACTIVE");
       setColorGradient(GRADIENT_PRESETS[0].value);
       setCategoryId("");
+      setImageFile(null);
+      setImagePreview(null);
+      setImageRemoved(false);
+    }
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
     }
   }, [initialData, isOpen]);
 
@@ -134,12 +149,47 @@ export default function ChallengeModal({
     setPriceDisplay(formatPriceInput(rawVal));
   };
 
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("Vui lòng chọn file ảnh hợp lệ");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Kích thước ảnh không được vượt quá 5MB");
+      return;
+    }
+    setImageFile(file);
+    setImageRemoved(false);
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      setImagePreview(ev.target?.result as string);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleRemoveImage = () => {
+    setImageFile(null);
+    setImagePreview(null);
+    setImageRemoved(true);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !description.trim()) return;
 
     setIsSubmitting(true);
     try {
+      let uploadedKey: string | undefined;
+      if (imageFile) {
+        const result = await fileApi.uploadPublicImage(imageFile);
+        uploadedKey = result.key;
+      }
+
       const finalPrice = isFreeChallenge ? 0 : (price !== undefined && price >= 0 ? price : undefined);
       const finalFreeDays = isFreeChallenge ? totalDays : (freePreviewDays && freePreviewDays > 0 ? freePreviewDays : undefined);
 
@@ -154,6 +204,7 @@ export default function ChallengeModal({
           status,
           colorGradient,
           categoryId: categoryId || undefined,
+          thumbnailKey: uploadedKey !== undefined ? uploadedKey : imageRemoved ? "" : undefined,
         };
         await onSubmit(updatePayload);
       } else {
@@ -166,6 +217,7 @@ export default function ChallengeModal({
           price: finalPrice,
           colorGradient,
           categoryId: categoryId || undefined,
+          thumbnailKey: uploadedKey,
         };
         await onSubmit(createPayload);
       }
@@ -368,6 +420,67 @@ export default function ChallengeModal({
               onChange={(val) => setStatus(val as ChallengeStatus)}
               options={statusOptions}
             />
+          </div>
+
+          {/* Ảnh bìa (Thumbnail) */}
+          <div className="space-y-2 pt-2 border-t border-border">
+            <label className="text-xs font-semibold text-foreground flex items-center justify-between">
+              <span>Ảnh bìa thử thách</span>
+              <span className="text-[11px] font-normal text-muted-foreground">
+                Tỷ lệ 16:9, tối đa 5MB (tùy chọn)
+              </span>
+            </label>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              className="hidden"
+            />
+
+            {imagePreview ? (
+              <div className="relative group rounded-xl overflow-hidden border border-border bg-slate-900 aspect-[16/9] max-h-48 w-full">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={imagePreview}
+                  alt="Ảnh bìa thử thách"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="h-8 px-3 rounded-lg bg-white/95 text-slate-900 text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-white transition-colors cursor-pointer"
+                  >
+                    <UploadCloud className="w-3.5 h-3.5" />
+                    <span>Đổi ảnh</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleRemoveImage}
+                    className="h-8 px-3 rounded-lg bg-rose-600 text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-rose-700 transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Xóa ảnh</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full rounded-xl border-2 border-dashed border-border hover:border-primary/60 hover:bg-muted/30 transition-colors py-6 px-4 flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer"
+              >
+                <UploadCloud className="w-6 h-6 text-muted-foreground" />
+                <span className="text-xs font-semibold text-foreground">
+                  Nhấn để tải ảnh bìa lên
+                </span>
+                <span className="text-[11px] text-muted-foreground">
+                  PNG, JPG, WEBP (tối đa 5MB) • Nếu bỏ trống sẽ dùng màu nền bên dưới
+                </span>
+              </button>
+            )}
           </div>
 
           {/* Màu sắc Gradient Banner */}

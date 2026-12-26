@@ -9,6 +9,8 @@ import DocsArticle from "@/components/docs/DocsArticle";
 import DocsTableOfContents from "@/components/docs/DocsTableOfContents";
 import CourseOverview from "@/components/docs/CourseOverview";
 import ReviewSection from "@/components/courses/ReviewSection";
+import { useCart } from "@/contexts/CartContext";
+import { OrderItemType } from "@/types/order";
 import PaymentModal from "@/components/courses/PaymentModal";
 import CourseUnlockModal from "@/components/courses/CourseUnlockModal";
 import AuthRequiredModal from "@/components/ui/auth-required-modal";
@@ -62,6 +64,7 @@ export default function DocsDetailPage() {
   usePaymentWebSocket(course?.id);
   const createPaymentMutation = useCreatePaymentLink();
 
+  const { openCheckout } = useCart();
   const [paymentModal, setPaymentModal] = useState<{
     isOpen: boolean;
     isLoading: boolean;
@@ -95,20 +98,19 @@ export default function DocsDetailPage() {
       return;
     }
 
-    setPaymentModal({ isOpen: true, isLoading: true, data: null });
-
-    try {
-      const result = await createPaymentMutation.mutateAsync(course.id);
-      if (result.code === 201 && result.data) {
-        setPaymentModal({ isOpen: true, isLoading: false, data: result.data });
-      } else {
-        toast.error("Không thể tạo link thanh toán");
-        setPaymentModal({ isOpen: false, isLoading: false, data: null });
-      }
-    } catch {
-      setPaymentModal({ isOpen: false, isLoading: false, data: null });
-      toast.error("Có lỗi xảy ra khi tạo mã thanh toán.");
-    }
+    openCheckout(
+      [
+        {
+          itemType: OrderItemType.COURSE,
+          itemId: course.id,
+          title: course.title,
+          price: course.price || 0,
+          thumbnailUrl: course.thumbnailUrl,
+          slug: course.slug,
+        },
+      ],
+      { title: "Thanh toán khóa học" }
+    );
   };
 
   const [isEnrollingFree, setIsEnrollingFree] = useState(false);

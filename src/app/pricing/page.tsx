@@ -6,12 +6,11 @@ import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { usePaymentWebSocket } from "@/hooks/usePaymentWebSocket";
 import AuthRequiredModal from "@/components/ui/auth-required-modal";
 import RateLimitModal from "@/components/ui/rate-limit-modal";
+import { useCart } from "@/contexts/CartContext";
+import { OrderItemType } from "@/types/order";
 import { subscriptionPlanService } from "@/services/subscription-plan.service";
-import { userSubscriptionService } from "@/services/user-subscription.service";
 import { SubscriptionPlan } from "@/types/subscription";
 import { SubscribeResponse } from "@/types/user-subscription";
-import { getErrorMessage, isRateLimitError } from "@/utils/apiError";
-import toast from "react-hot-toast";
 import { QRCodeSVG } from "qrcode.react";
 import { useI18n } from "@/contexts/I18nContext";
 
@@ -32,11 +31,12 @@ interface PlanDisplay {
 
 export default function PricingPage() {
   const { t, locale } = useI18n();
+  const { openCheckout } = useCart();
   const { data: currentUser } = useCurrentUser();
   usePaymentWebSocket();
 
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
+  const [loadingPlan] = useState<string | null>(null);
   const [apiPlans, setApiPlans] = useState<PlanDisplay[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [rateLimitModalOpen, setRateLimitModalOpen] = useState(false);
@@ -160,39 +160,17 @@ export default function PricingPage() {
       return;
     }
 
-    // Open modal with loading state
-    setPaymentModal({
-      isOpen: true,
-      isLoading: true,
-      data: null,
-      planName: plan.name,
-    });
-
-    try {
-      setLoadingPlan(plan.id);
-      const response = await userSubscriptionService.subscribe(plan.apiPlanId);
-
-      if (response.data) {
-        setPaymentModal({
-          isOpen: true,
-          isLoading: false,
-          data: response.data,
-          planName: plan.name,
-        });
-      } else {
-        toast.error(t("pricingPage.paymentLinkError"));
-        setPaymentModal({ isOpen: false, isLoading: false, data: null, planName: "" });
-      }
-    } catch (error) {
-      setPaymentModal({ isOpen: false, isLoading: false, data: null, planName: "" });
-      if (isRateLimitError(error)) {
-        setRateLimitModalOpen(true);
-        return;
-      }
-      toast.error(getErrorMessage(error, t("pricingPage.subscribeFailed")));
-    } finally {
-      setLoadingPlan(null);
-    }
+    openCheckout(
+      [
+        {
+          itemType: OrderItemType.SUBSCRIPTION,
+          itemId: plan.apiPlanId,
+          title: plan.name,
+          price: plan.price,
+        },
+      ],
+      { title: `Đăng ký ${plan.name}` }
+    );
   };
 
   const formatPrice = (price: number) => {

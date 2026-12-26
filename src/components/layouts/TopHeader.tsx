@@ -15,6 +15,8 @@ import {
   Lightbulb,
   MessageCircle,
   Menu,
+  ShoppingCart,
+  ReceiptText,
 } from "lucide-react";
 import ThemeToggle from "@/components/header-components/ThemeToggle";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
@@ -22,6 +24,7 @@ import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useAuth } from "@/contexts/AuthContext";
 import { useI18n } from "@/contexts/I18nContext";
 import { useSidebar } from "@/contexts/SidebarContext";
+import { useCart } from "@/contexts/CartContext";
 import Image from "next/image";
 
 export default function TopHeader() {
@@ -31,9 +34,27 @@ export default function TopHeader() {
   const { logout, hasAdminAccess } = useAuth();
   const { t } = useI18n();
   const { setIsMobileOpen } = useSidebar();
+  const { itemCount, openCart, cartBumpKey } = useCart();
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const cartButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (cartBumpKey === 0 || !cartButtonRef.current) return;
+    cartButtonRef.current.animate(
+      [
+        { transform: "scale(1) rotate(0deg)" },
+        { transform: "scale(1.25) rotate(-10deg)", offset: 0.35 },
+        { transform: "scale(0.92) rotate(6deg)", offset: 0.7 },
+        { transform: "scale(1) rotate(0deg)" },
+      ],
+      {
+        duration: 380,
+        easing: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      }
+    );
+  }, [cartBumpKey]);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -89,8 +110,24 @@ export default function TopHeader() {
           </button>
         </div>
 
-        {/* Right side controls: ThemeToggle + LanguageSwitcher + Divider + Auth */}
+        {/* Right side controls: Cart + ThemeToggle + LanguageSwitcher + Divider + Auth */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 ml-auto">
+          <button
+            ref={cartButtonRef}
+            data-cart-target="true"
+            type="button"
+            onClick={openCart}
+            aria-label={`Mở giỏ hàng (${itemCount} sản phẩm)`}
+            className="relative p-2 rounded-full text-foreground hover:bg-primary-soft hover:text-primary dark:hover:bg-muted transition-colors cursor-pointer"
+          >
+            <ShoppingCart className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+            {itemCount > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF5A1F] text-white text-[10px] font-bold flex items-center justify-center tabular-nums shadow-xs">
+                {itemCount > 99 ? "99+" : itemCount}
+              </span>
+            )}
+          </button>
+
           <ThemeToggle variant="default" />
           <LanguageSwitcher variant="ghost" showLabel={true} />
 
@@ -192,6 +229,15 @@ export default function TopHeader() {
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-warning-soft text-warning border border-warning-border">
                         PRO
                       </span>
+                    </Link>
+
+                    <Link
+                      href="/my-orders"
+                      onClick={() => setIsDropdownOpen(false)}
+                      className="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-primary-soft hover:text-primary dark:hover:bg-muted/70 transition-colors"
+                    >
+                      <ReceiptText className="w-4 h-4 text-text-muted group-hover:text-primary transition-colors" />
+                      <span>Đơn hàng của tôi</span>
                     </Link>
 
                     <Link

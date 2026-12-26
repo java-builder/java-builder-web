@@ -67,6 +67,7 @@ export interface Challenge {
   tag: "HOT" | "NEW" | "PRO" | "RECOMMENDED";
   tagVariant: "hot" | "new" | "pro";
   colorGradient: string;
+  thumbnailUrl?: string | null;
   iconName: string;
   price?: number;
   freePreviewDays?: number;

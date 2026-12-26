@@ -20,6 +20,7 @@ export function adaptChallengeResponseToUi(res: ChallengeResponse): Challenge {
     tag: isFree ? "HOT" : res.status === "ACTIVE" ? "HOT" : "PRO",
     tagVariant: isFree ? "new" : "hot",
     colorGradient: res.colorGradient || "linear-gradient(135deg, #f97316 0%, #ea580c 100%)",
+    thumbnailUrl: res.thumbnailUrl ?? null,
     iconName: "Flame",
     price: res.price,
     freePreviewDays: res.freePreviewDays ?? 0,

@@ -9,7 +9,6 @@ import { courseApi, lessonApi } from "@/services/course.service";
 import { enrollmentApi } from "@/services/enrollment.service";
 import { favoriteService } from "@/services/favorite.service";
 import { FavoriteTargetType } from "@/types/favorite";
-import { paymentApi } from "@/services/payment.service";
 import { CreatePaymentResponse } from "@/types/payment";
 import {
   CourseDetailResponse,
@@ -19,7 +18,6 @@ import {
 } from "@/types/course";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { usePaymentWebSocket } from "@/hooks/usePaymentWebSocket";
-import { isRateLimitError } from "@/utils/apiError";
 import { useReviews } from "@/hooks/useReviews";
 import toast from "react-hot-toast";
 import ReviewSection from "@/components/courses/ReviewSection";
@@ -29,6 +27,8 @@ import CourseCurriculum from "@/components/courses/CourseCurriculum";
 import CourseInstructor from "@/components/courses/CourseInstructor";
 import CourseSidebar from "@/components/courses/CourseSidebar";
 import VideoPreviewModal from "@/components/courses/VideoPreviewModal";
+import { useCart } from "@/contexts/CartContext";
+import { OrderItemType } from "@/types/order";
 import PaymentModal from "@/components/courses/PaymentModal";
 import CourseUnlockModal from "@/components/courses/CourseUnlockModal";
 import { useI18n } from "@/contexts/I18nContext";
@@ -86,6 +86,7 @@ export default function CourseDetailPage() {
     message: "",
   });
 
+  const { openCheckout } = useCart();
   const [paymentModal, setPaymentModal] = useState<{
     isOpen: boolean;
     isLoading: boolean;
@@ -249,15 +250,7 @@ export default function CourseDetailPage() {
       handleEnrollFree();
       return;
     }
-    if (!currentUser) {
-      setAuthModal({
-        isOpen: true,
-        title: t("courseDetail.enrollLoginTitle"),
-        message: t("courseDetail.enrollLoginMessage"),
-      });
-      return;
-    }
-    setUnlockModalOpen(true);
+    handlePayment();
   };
 
   const handlePayment = async () => {
@@ -271,24 +264,20 @@ export default function CourseDetailPage() {
       return;
     }
 
-    setPaymentModal({ isOpen: true, isLoading: true, data: null });
-
-    try {
-      const result = await paymentApi.createPaymentLink(course.id);
-      if (result.code === 201 && result.data) {
-        setPaymentModal({ isOpen: true, isLoading: false, data: result.data });
-      } else {
-        toast.error(t("courseDetail.paymentLinkError"));
-        setPaymentModal({ isOpen: false, isLoading: false, data: null });
-      }
-    } catch (err) {
-      setPaymentModal({ isOpen: false, isLoading: false, data: null });
-      if (isRateLimitError(err)) {
-        setRateLimitModalOpen(true);
-        return;
-      }
-      toast.error(t("courseDetail.genericError"));
-    }
+    setUnlockModalOpen(false);
+    openCheckout(
+      [
+        {
+          itemType: OrderItemType.COURSE,
+          itemId: course.id,
+          title: course.title,
+          price: course.price || 0,
+          thumbnailUrl: course.thumbnailUrl,
+          slug: course.slug,
+        },
+      ],
+      { title: "Thanh toán khóa học" }
+    );
   };
 
   const [isEnrollingFree, setIsEnrollingFree] = useState(false);

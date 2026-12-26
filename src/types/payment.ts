@@ -21,9 +21,8 @@ export interface PaymentDetailResponse {
 }
 
 export interface CreatePaymentRequest {
-  transactionType: TransactionType;
+  orderId: string;
   paymentGateWay: PaymentGateWay;
-  targetId: string;
 }
 
 export interface CreatePaymentResponse {
@@ -54,6 +53,5 @@ export enum PaymentStatus {
 export enum TransactionType {
   PAYIN = "PAYIN",
   PAYOUT = "PAYOUT",
-  SUBSCRIPTION = "SUBSCRIPTION",
-  CHALLENGE = "CHALLENGE",
+  REFUND = "REFUND",
 }

@@ -1,11 +1,12 @@
 import { apiClient } from "@/api/axios";
 import { ApiResponse, PageResponse } from "@/types/api";
 import {
-  CreatePaymentRequest,
   CreatePaymentResponse,
   PaymentGateWay,
-  TransactionType,
+  PaymentStatus,
 } from "@/types/payment";
+import { OrderItemType } from "@/types/order";
+import { orderApi } from "@/services/order.service";
 import { API } from "@/api/api";
 import { downloadBlobFromResponse } from "@/utils/fileDownload";
 import {
@@ -16,21 +17,30 @@ import {
 } from "@/types/user-subscription";
 
 export const userSubscriptionService = {
-  // Đăng ký Premium (gọi thẳng Payment create-link)
+  // Đăng ký Premium qua Order API
   subscribe: async (
     planId: string,
-    paymentGateWay: PaymentGateWay = PaymentGateWay.PAYOS
-  ) => {
-    const payload: CreatePaymentRequest = {
-      transactionType: TransactionType.SUBSCRIPTION,
-      paymentGateWay,
-      targetId: planId,
+    paymentGateWay: PaymentGateWay = PaymentGateWay.PAYOS,
+    couponCode?: string
+  ): Promise<ApiResponse<SubscribeResponse>> => {
+    const res = await orderApi.createOrder({
+      items: [{ itemType: OrderItemType.SUBSCRIPTION, itemId: planId }],
+      couponCode,
+      paymentGateway: paymentGateWay,
+    });
+    const order = res.data;
+    return {
+      code: res.code,
+      message: res.message,
+      data: {
+        orderCode: order?.paymentCode ?? 0,
+        checkoutUrl: order?.checkoutUrl ?? "",
+        qrCode: order?.qrCode ?? "",
+        status: PaymentStatus.PENDING,
+        totalPrice: order?.finalAmount ?? 0,
+        paymentGateway: order?.paymentGateway ?? paymentGateWay,
+      },
     };
-    const response = await apiClient.post<ApiResponse<SubscribeResponse>>(
-      API.PAYMENT_CREATE_LINK,
-      payload
-    );
-    return response.data;
   },
 
   // Lấy subscription hiện tại
@@ -61,21 +71,30 @@ export const userSubscriptionService = {
     return response.data;
   },
 
-  // Gia hạn subscription (gọi thẳng Payment create-link)
+  // Gia hạn subscription qua Order API
   renew: async (
     subscriptionPlanId: string,
-    paymentGateWay: PaymentGateWay = PaymentGateWay.PAYOS
-  ) => {
-    const payload: CreatePaymentRequest = {
-      transactionType: TransactionType.SUBSCRIPTION,
-      paymentGateWay,
-      targetId: subscriptionPlanId,
+    paymentGateWay: PaymentGateWay = PaymentGateWay.PAYOS,
+    couponCode?: string
+  ): Promise<ApiResponse<CreatePaymentResponse>> => {
+    const res = await orderApi.createOrder({
+      items: [{ itemType: OrderItemType.SUBSCRIPTION, itemId: subscriptionPlanId }],
+      couponCode,
+      paymentGateway: paymentGateWay,
+    });
+    const order = res.data;
+    return {
+      code: res.code,
+      message: res.message,
+      data: {
+        orderCode: order?.paymentCode ?? 0,
+        checkoutUrl: order?.checkoutUrl ?? "",
+        qrCode: order?.qrCode ?? "",
+        status: PaymentStatus.PENDING,
+        totalPrice: order?.finalAmount ?? 0,
+        paymentGateway: order?.paymentGateway ?? paymentGateWay,
+      },
     };
-    const response = await apiClient.post<ApiResponse<CreatePaymentResponse>>(
-      API.PAYMENT_CREATE_LINK,
-      payload
-    );
-    return response.data;
   },
 
   // Admin: Lấy tất cả user subscriptions

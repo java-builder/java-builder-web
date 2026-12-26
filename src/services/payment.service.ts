@@ -5,7 +5,6 @@ import {
   CreatePaymentResponse,
   PaymentDetailResponse,
   PaymentGateWay,
-  TransactionType,
 } from "@/types/payment";
 import { API } from "@/api/api";
 import { downloadBlobFromResponse } from "@/utils/fileDownload";
@@ -21,29 +20,12 @@ export interface PaymentSearchParams {
 
 export const paymentApi = {
   createPaymentLink: async (
-    courseId: string,
+    orderId: string,
     paymentGateWay: PaymentGateWay = PaymentGateWay.PAYOS
   ) => {
     const payload: CreatePaymentRequest = {
-      transactionType: TransactionType.PAYIN,
+      orderId,
       paymentGateWay,
-      targetId: courseId,
-    };
-    const response = await apiClient.post<ApiResponse<CreatePaymentResponse>>(
-      API.PAYMENT_CREATE_LINK,
-      payload
-    );
-    return response.data;
-  },
-
-  createChallengePaymentLink: async (
-    challengeId: string,
-    paymentGateWay: PaymentGateWay = PaymentGateWay.PAYOS
-  ) => {
-    const payload: CreatePaymentRequest = {
-      transactionType: TransactionType.CHALLENGE,
-      paymentGateWay,
-      targetId: challengeId,
     };
     const response = await apiClient.post<ApiResponse<CreatePaymentResponse>>(
       API.PAYMENT_CREATE_LINK,

@@ -12,8 +12,9 @@ import { usePaymentWebSocket } from "@/hooks/usePaymentWebSocket";
 import { useBackToTop } from "@/hooks/useBackToTop";
 import { useChallengeProgress } from "@/hooks/useChallengeProgress";
 import { challengeService } from "@/services/challenge.service";
-import { paymentApi } from "@/services/payment.service";
 import { CreatePaymentResponse } from "@/types/payment";
+import { useCart } from "@/contexts/CartContext";
+import { OrderItemType } from "@/types/order";
 import PaymentModal from "@/components/courses/PaymentModal";
 import AuthRequiredModal from "@/components/ui/auth-required-modal";
 import {
@@ -90,6 +91,7 @@ export default function ChallengeDetailClient({ challenge: initialChallenge }: P
   const [isEnrolling, setIsEnrolling] = useState<boolean>(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
   const [premiumUpgradeModalOpen, setPremiumUpgradeModalOpen] = useState<boolean>(false);
+  const { openCheckout } = useCart();
   const [paymentModal, setPaymentModal] = useState<{
     isOpen: boolean;
     isLoading: boolean;
@@ -243,24 +245,18 @@ export default function ChallengeDetailClient({ challenge: initialChallenge }: P
       return;
     }
 
-    setPaymentModal({ isOpen: true, isLoading: true, data: null });
-    try {
-      const res = await paymentApi.createChallengePaymentLink(challenge.id);
-      if (res.code === 200 || res.code === 201) {
-        setPaymentModal({ isOpen: true, isLoading: false, data: res.data ?? null });
-      } else {
-        toast.error("Không thể tạo liên kết thanh toán. Vui lòng thử lại!");
-        setPaymentModal({ isOpen: false, isLoading: false, data: null });
-      }
-    } catch (err: unknown) {
-      console.error("Payment error:", err);
-      const errorResponse = err as { response?: { data?: { message?: string } } };
-      const msg =
-        errorResponse?.response?.data?.message ||
-        "Lỗi khi kết nối đến cổng thanh toán PayOS.";
-      toast.error(msg);
-      setPaymentModal({ isOpen: false, isLoading: false, data: null });
-    }
+    openCheckout(
+      [
+        {
+          itemType: OrderItemType.CHALLENGE,
+          itemId: challenge.id,
+          title: challenge.title,
+          price: challenge.price ?? 0,
+          slug: challenge.slug,
+        },
+      ],
+      { title: "Thanh toán thử thách" }
+    );
   };
 
   const handleOpenPremiumModal = () => {

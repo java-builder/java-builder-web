@@ -185,6 +185,7 @@ export interface ChallengeResponse {
   isPremium?: boolean;
   status: ChallengeStatus;
   colorGradient: string;
+  thumbnailUrl?: string | null;
   category?: CategorySummary;
   createdAt?: string;
   updatedAt?: string;
@@ -213,6 +214,7 @@ export interface CreateChallengeRequest {
   freePreviewDays?: number;
   categoryId?: string;
   colorGradient: string;
+  thumbnailKey?: string;
 }
 
 export interface UpdateChallengeRequest {
@@ -225,6 +227,7 @@ export interface UpdateChallengeRequest {
   status?: ChallengeStatus;
   categoryId?: string;
   colorGradient?: string;
+  thumbnailKey?: string;
 }
 
 export interface CreateChallengePhaseRequest {

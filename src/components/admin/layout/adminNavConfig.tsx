@@ -10,6 +10,8 @@ import {
   Flame,
   Crown,
   CreditCard,
+  ReceiptText,
+  Ticket,
   GraduationCap,
   BookOpen,
   Award,
@@ -148,6 +150,18 @@ export const navGroups: NavGroup[] = [
         href: "/admin/subscriptions",
         colorKey: "yellow",
         icon: <Crown className="w-5 h-5" />,
+      },
+      {
+        nameKey: "admin.layout.orders",
+        href: "/admin/orders",
+        colorKey: "orange",
+        icon: <ReceiptText className="w-5 h-5" />,
+      },
+      {
+        nameKey: "admin.layout.coupons",
+        href: "/admin/coupons",
+        colorKey: "rose",
+        icon: <Ticket className="w-5 h-5" />,
       },
       {
         nameKey: "admin.layout.payments",

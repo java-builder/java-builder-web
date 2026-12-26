@@ -1178,6 +1178,8 @@ export const en = {
       scheduledJobs: "Scheduled Jobs",
       subscriptions: "Premium plans",
       userSubscriptions: "Subscription management",
+      orders: "Orders",
+      coupons: "Coupons",
       payments: "Payments",
       aiTraining: "AI Training",
       reports: "Reports",

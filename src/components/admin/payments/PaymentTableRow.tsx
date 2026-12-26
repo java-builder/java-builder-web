@@ -67,11 +67,11 @@ const TransactionTypeBadge = ({ type }: { type: TransactionType }) => {
             "bg-purple-50 text-purple-700 ring-purple-200 dark:bg-purple-900/30 dark:text-purple-400",
           text: "Rút tiền",
         };
-      case TransactionType.SUBSCRIPTION:
+      case TransactionType.REFUND:
         return {
           color:
-            "bg-orange-50 text-orange-700 ring-orange-200 dark:bg-orange-900/30 dark:text-orange-400",
-          text: "Đăng ký",
+            "bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-900/30 dark:text-amber-400",
+          text: "Hoàn tiền",
         };
       default:
         return {

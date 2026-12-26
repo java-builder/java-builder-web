@@ -1178,6 +1178,8 @@ export const vi = {
       scheduledJobs: "Scheduled Jobs",
       subscriptions: "Gói Premium",
       userSubscriptions: "Quản lý Subscriptions",
+      orders: "Đơn hàng",
+      coupons: "Mã giảm giá",
       payments: "Thanh toán",
       aiTraining: "AI Training",
       reports: "Báo cáo",

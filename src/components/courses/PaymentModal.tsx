@@ -1,7 +1,7 @@
 "use client";
 
 import { QRCodeSVG } from "qrcode.react";
-import { CreditCard, ExternalLink, Lock, X } from "lucide-react";
+import { CreditCard, Lock, X } from "lucide-react";
 import { CreatePaymentResponse } from "@/types/payment";
 
 interface PaymentModalProps {
@@ -119,21 +119,6 @@ export default function PaymentModal({
                   #{data.orderCode}
                 </span>
               </div>
-
-              {/* Actions */}
-              {data.checkoutUrl && (
-                <div className="flex justify-center pt-0.5">
-                  <a
-                    href={data.checkoutUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#FF5A1F] hover:bg-[#e04b16] text-white shadow-xs transition-colors cursor-pointer"
-                  >
-                    <span>Mở trang thanh toán PayOS</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              )}
 
               {/* Footer Note */}
               <div className="pt-2 border-t border-border/60 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground text-center">

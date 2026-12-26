@@ -1178,6 +1178,8 @@ export const ja = {
       scheduledJobs: "スケジュールジョブ",
       subscriptions: "プレミアムプラン",
       userSubscriptions: "サブスクリプション管理",
+      orders: "注文",
+      coupons: "クーポン",
       payments: "決済",
       aiTraining: "AIトレーニング",
       reports: "レポート",

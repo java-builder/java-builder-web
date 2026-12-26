@@ -6,8 +6,12 @@ import {
   Sparkles,
   ArrowRight,
   Flame,
+  ShoppingCart,
+  Check,
 } from "lucide-react";
 import { Challenge } from "@/app/challenges/types";
+import { useCart } from "@/contexts/CartContext";
+import { OrderItemType } from "@/types/order";
 
 interface ChallengePurchaseSidebarProps {
   challenge: Challenge;
@@ -20,8 +24,28 @@ export function ChallengePurchaseSidebar({
   onUnlockStandalone,
   onOpenPremiumModal,
 }: ChallengePurchaseSidebarProps) {
+  const { addItem, hasItem, openCart } = useCart();
   const isFree = challenge.isFree || !challenge.price || challenge.price <= 0;
   const standalonePrice = challenge.price ?? 0;
+  const inCart = hasItem(OrderItemType.CHALLENGE, challenge.id);
+
+  const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (inCart) {
+      openCart();
+      return;
+    }
+    addItem(
+      {
+        itemType: OrderItemType.CHALLENGE,
+        itemId: challenge.id,
+        title: challenge.title,
+        price: standalonePrice,
+        thumbnailUrl: challenge.thumbnailUrl ?? undefined,
+        slug: challenge.slug,
+      },
+      e.currentTarget
+    );
+  };
 
   return (
     <div className="space-y-4">
@@ -75,14 +99,38 @@ export function ChallengePurchaseSidebar({
             </button>
 
             {!isFree && (
-              <button
-                type="button"
-                onClick={onOpenPremiumModal}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-semibold border border-amber-500/35 dark:border-amber-400/40 bg-amber-500/10 hover:bg-amber-500/20 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 transition-all cursor-pointer active:scale-[0.98]"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
-                <span>Nâng cấp Gói Premium (Mở khóa tất cả)</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  className={`w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-semibold border transition-all cursor-pointer active:scale-[0.98] ${
+                    inCart
+                      ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/15"
+                      : "bg-background hover:bg-muted/60 text-foreground border-border hover:border-primary/50 hover:text-primary"
+                  }`}
+                >
+                  {inCart ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 shrink-0" />
+                      <span>Đã có trong giỏ hàng</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingCart className="w-3.5 h-3.5 shrink-0" />
+                      <span>Thêm vào giỏ hàng</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onOpenPremiumModal}
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-semibold border border-amber-500/35 dark:border-amber-400/40 bg-amber-500/10 hover:bg-amber-500/20 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 transition-all cursor-pointer active:scale-[0.98]"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 shrink-0" />
+                  <span>Nâng cấp Gói Premium (Mở khóa tất cả)</span>
+                </button>
+              </>
             )}
           </div>
         </div>

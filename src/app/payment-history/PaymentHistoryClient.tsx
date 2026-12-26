@@ -105,8 +105,8 @@ const getTypeLabel = (
       return t("paymentHistoryPage.typePayment");
     case TransactionType.PAYOUT:
       return t("paymentHistoryPage.typeWithdraw");
-    case TransactionType.SUBSCRIPTION:
-      return t("paymentHistoryPage.typeSubscribe");
+    case TransactionType.REFUND:
+      return "Hoàn tiền";
     default:
       return type;
   }

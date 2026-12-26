@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Clock, ArrowRight, CalendarDays, CheckCircle2 } from "lucide-react";
+import { Clock, ArrowRight, CalendarDays, CheckCircle2, ShoppingCart, Check } from "lucide-react";
 import { Challenge } from "@/app/challenges/types";
 import { ChallengeLevel } from "@/types/challenge";
 import { useI18n } from "@/contexts/I18nContext";
+import { useCart } from "@/contexts/CartContext";
+import { OrderItemType } from "@/types/order";
 import { formatRelativeTime } from "@/utils/dateUtils";
 
 interface ChallengeCardProps {
@@ -42,12 +44,35 @@ export const LEVEL_STYLES: Record<ChallengeLevel, { label: string; className: st
 
 export function ChallengeCard({ challenge, userProgress }: ChallengeCardProps) {
   const { t } = useI18n();
+  const { addItem, hasItem, openCart } = useCart();
   const isEnrolled = !!userProgress && userProgress.completedCount > 0;
+  const isAlreadyOwned = Boolean(challenge.isEnrolled || isEnrolled);
   const progressPercent = userProgress
     ? Math.round((userProgress.completedCount / challenge.totalDays) * 100)
     : 0;
   const levelStyle = LEVEL_STYLES[challenge.level] || LEVEL_STYLES.JUNIOR;
   const relativeDate = formatRelativeTime(challenge.updatedAt || challenge.createdAt, t);
+  const inCart = hasItem(OrderItemType.CHALLENGE, challenge.id);
+
+  const handleCartClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (inCart) {
+      openCart();
+      return;
+    }
+    addItem(
+      {
+        itemType: OrderItemType.CHALLENGE,
+        itemId: challenge.id,
+        title: challenge.title,
+        price: challenge.price ?? 0,
+        thumbnailUrl: challenge.thumbnailUrl ?? undefined,
+        slug: challenge.slug,
+      },
+      e.currentTarget
+    );
+  };
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#E8E8E8] dark:border-border bg-white dark:bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
@@ -64,7 +89,15 @@ export function ChallengeCard({ challenge, userProgress }: ChallengeCardProps) {
               "linear-gradient(135deg, #f97316 0%, #ea580c 100%)",
           }}
         >
-          {/* Subtle top-right highlight & bottom dark scrim for text contrast on any gradient */}
+          {challenge.thumbnailUrl && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={challenge.thumbnailUrl}
+              alt={challenge.title}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+          {/* Subtle top-right highlight & bottom dark scrim for text contrast on any gradient/image */}
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.22),transparent_55%)]"
@@ -167,31 +200,69 @@ export function ChallengeCard({ challenge, userProgress }: ChallengeCardProps) {
           )}
         </div>
 
-        {/* Compact Card Footer */}
-        <div className="pt-2.5 border-t border-[#E8E8E8] dark:border-border flex items-center justify-between gap-2">
-          <span className="text-[11px] text-[#64748B] dark:text-slate-400 whitespace-nowrap truncate">
-            {challenge.phases.length > 0
-              ? `${challenge.phases.length} giai đoạn`
-              : `${challenge.totalDays} ngày học`}
-          </span>
+        {/* Card Footer */}
+        <div className="pt-2.5 border-t border-[#E8E8E8] dark:border-border space-y-2">
+          {/* Meta & Price */}
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] text-[#64748B] dark:text-slate-400 whitespace-nowrap truncate">
+              {challenge.phases.length > 0
+                ? `${challenge.phases.length} giai đoạn`
+                : `${challenge.totalDays} ngày học`}
+            </span>
 
-          <Link
-            href={`/challenges/${challenge.slug}`}
-            className="inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap"
-          >
             {challenge.isFree ? (
-              <span className="px-2 py-0.5 rounded-full bg-[#FFF0E8] text-[#FF5A1F] dark:bg-orange-950/40 dark:text-orange-400 font-semibold text-[10px] border border-[#FFD8C7] dark:border-orange-900/50">
+              <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 font-semibold text-[10px] border border-emerald-200 dark:border-emerald-900/50 shrink-0">
                 Miễn phí
               </span>
             ) : (
-              <span className="text-xs font-bold text-[#FF5A1F]">
+              <span className="text-xs font-bold tabular-nums text-[#FF5A1F] shrink-0">
                 {(challenge.price ?? 0).toLocaleString("vi-VN")} đ
               </span>
             )}
-            <span className="w-5 h-5 rounded-full border border-[#E8E8E8] dark:border-border flex items-center justify-center text-[#64748B] group-hover:bg-[#FF5A1F] group-hover:border-[#FF5A1F] group-hover:text-white transition-all">
+          </div>
+
+          {/* Action Buttons */}
+          {challenge.isFree || isAlreadyOwned ? (
+            <Link
+              href={`/challenges/${challenge.slug}`}
+              className="w-full inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-md text-[11px] font-semibold border border-[#E8E8E8] dark:border-border bg-[#F8F8F8] dark:bg-background hover:bg-[#FF5A1F] hover:border-[#FF5A1F] hover:text-white text-[#171717] dark:text-slate-200 transition-colors"
+            >
+              <span>{isAlreadyOwned ? "Tiếp tục thử thách" : "Xem thử thách"}</span>
               <ArrowRight className="w-3 h-3" />
-            </span>
-          </Link>
+            </Link>
+          ) : (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleCartClick}
+                className={`flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-md text-[11px] font-semibold border transition-all cursor-pointer active:scale-[0.98] ${
+                  inCart
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-400"
+                    : "bg-[#FFF5F0] border-[#FFD8C7] text-[#FF5A1F] hover:bg-[#FF5A1F] hover:border-[#FF5A1F] hover:text-white dark:bg-primary/10 dark:border-primary/30 dark:hover:bg-primary dark:hover:text-white"
+                }`}
+              >
+                {inCart ? (
+                  <>
+                    <Check className="w-3 h-3 shrink-0" />
+                    <span>Trong giỏ</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingCart className="w-3 h-3 shrink-0" />
+                    <span>Thêm vào giỏ</span>
+                  </>
+                )}
+              </button>
+
+              <Link
+                href={`/challenges/${challenge.slug}`}
+                className="inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-md text-[11px] font-semibold border border-[#E8E8E8] dark:border-border bg-white dark:bg-background hover:bg-muted text-[#171717] dark:text-slate-200 transition-colors shrink-0"
+              >
+                <span>Chi tiết</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </article>
