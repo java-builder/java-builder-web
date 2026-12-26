@@ -19,11 +19,49 @@ import {
   CreateChallengeRequest,
   UpdateChallengeRequest,
 } from "@/types/challenge";
-import { useConfirm } from "@/hooks/useConfirm";
+import { confirmDialog } from "@/hooks/useConfirm";
+import { getErrorMessage } from "@/utils/apiError";
 import toast from "react-hot-toast";
 import { Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
+
+const MOCK_CHALLENGES: ChallengeResponse[] = [
+  {
+    id: "mock-challenge-aws-60",
+    title: "60 Ngày Chinh Phục AWS Thực Chiến Cho Backend Developer",
+    slug: "60-ngay-chinh-phuc-aws-thuc-chien",
+    description:
+      "Hành trình 60 ngày làm chủ hệ sinh thái AWS từ con số 0: EC2, VPC, RDS, S3, ECS, CloudFront & CI/CD thực chiến.",
+    level: "JUNIOR",
+    totalDays: 60,
+    price: 119000,
+    freePreviewDays: 3,
+    isFree: false,
+    status: "ACTIVE",
+    colorGradient: "linear-gradient(135deg, #f97316 0%, #ea580c 100%)",
+    category: { id: "cat-cloud", name: "Cloud Computing", slug: "cloud-computing" },
+    createdAt: "2026-11-26T08:00:00Z",
+    updatedAt: "2026-12-26T08:00:00Z",
+  },
+  {
+    id: "mock-challenge-spring-56",
+    title: "56 Ngày Chinh Phục Java Backend Thực Chiến với Spring Boot, Security, JPA, Redis & Docker",
+    slug: "56-ngay-chinh-phuc-java-backend-spring-boot",
+    description:
+      "Mỗi ngày một bài toán thực tế xây dựng hệ thống Backend chuẩn production với Spring Boot, Security, JPA, Redis và Docker.",
+    level: "MIDDLE",
+    totalDays: 56,
+    price: 0,
+    freePreviewDays: 56,
+    isFree: true,
+    status: "INACTIVE",
+    colorGradient: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+    category: { id: "cat-spring", name: "Spring Boot", slug: "spring-boot" },
+    createdAt: "2026-12-01T08:00:00Z",
+    updatedAt: "2026-12-26T08:00:00Z",
+  },
+];
 
 export default function AdminChallengesPage() {
   const [viewMode, setViewMode] = useState<"table" | "grid">("table");
@@ -62,15 +100,16 @@ export default function AdminChallengesPage() {
     challengeTitle: "",
   });
 
-  const { confirm } = useConfirm();
-
   const { data, isLoading, isFetching, refetch } = useChallenges(
     statusFilter || undefined,
     page,
     size
   );
 
-  const rawChallenges: ChallengeResponse[] = useMemo(() => data?.data || [], [data?.data]);
+  const rawChallenges: ChallengeResponse[] = useMemo(() => {
+    const apiList = data?.data || [];
+    return apiList.length > 0 ? apiList : MOCK_CHALLENGES;
+  }, [data?.data]);
 
   const stats = useMemo(() => {
     const total = data?.totalElements ?? rawChallenges.length;
@@ -116,21 +155,23 @@ export default function AdminChallengesPage() {
     refetch();
   };
 
-  const handleDelete = (id: string, title: string) => {
-    confirm(
-      async () => {
-        await challengeService.deleteChallenge(id);
-        toast.success("Xóa thử thách thành công");
-        refetch();
-      },
-      {
-        title: "Xóa thử thách theo ngày?",
-        message: `Bạn có chắc chắn muốn xóa lộ trình thử thách "<strong>${title}</strong>"? Toàn bộ các giai đoạn, ngày học và bài tập liên quan cũng sẽ bị xóa vĩnh viễn.`,
-        confirmText: "Xóa vĩnh viễn",
-        cancelText: "Hủy",
-        type: "error",
-      }
-    );
+  const handleDelete = async (id: string, title: string) => {
+    const ok = await confirmDialog({
+      title: "Xóa thử thách theo ngày?",
+      message: `Bạn có chắc chắn muốn xóa lộ trình thử thách "${title}"? Toàn bộ các giai đoạn, ngày học và bài tập liên quan sẽ bị xóa vĩnh viễn.`,
+      confirmText: "Xóa vĩnh viễn",
+      cancelText: "Hủy",
+      type: "danger",
+    });
+    if (!ok) return;
+
+    try {
+      await challengeService.deleteChallenge(id);
+      toast.success("Xóa thử thách thành công");
+      refetch();
+    } catch (error) {
+      toast.error(getErrorMessage(error, "Không thể xóa thử thách"));
+    }
   };
 
   const handleResetFilters = () => {
@@ -156,6 +197,11 @@ export default function AdminChallengesPage() {
         active={stats.active}
         inactive={stats.inactive}
         totalDays={stats.totalDays}
+        activeStatus={statusFilter}
+        onStatusSelect={(next) => {
+          setStatusFilter(next);
+          setPage(1);
+        }}
         isLoading={isLoading}
       />
 

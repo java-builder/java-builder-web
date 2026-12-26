@@ -2,12 +2,15 @@
 
 import { Layers, CheckCircle2, EyeOff, CalendarDays } from "lucide-react";
 import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
+import { ChallengeStatus } from "@/types/challenge";
 
 interface ChallengeStatsCardsProps {
   total: number;
   active: number;
   inactive: number;
   totalDays: number;
+  activeStatus?: ChallengeStatus | "";
+  onStatusSelect?: (status: ChallengeStatus | "") => void;
   isLoading?: boolean;
 }
 
@@ -16,6 +19,8 @@ export default function ChallengeStatsCards({
   active,
   inactive,
   totalDays,
+  activeStatus = "",
+  onStatusSelect,
   isLoading = false,
 }: ChallengeStatsCardsProps) {
   return (
@@ -23,30 +28,36 @@ export default function ChallengeStatsCards({
       isLoading={isLoading}
       items={[
         {
-          label: "Tổng lộ trình",
+          label: "Tổng thử thách",
           value: total,
-          subtext: "Thử thách trong hệ thống",
           icon: Layers,
-          accent: "neutral",
+          accent: "sky",
+          active: activeStatus === "",
+          onClick: onStatusSelect ? () => onStatusSelect("") : undefined,
         },
         {
-          label: "Đang hoạt động",
+          label: "Đang mở",
           value: active,
-          subtext: "Công khai cho học viên",
           icon: CheckCircle2,
           accent: "emerald",
+          active: activeStatus === "ACTIVE",
+          onClick: onStatusSelect
+            ? () => onStatusSelect(activeStatus === "ACTIVE" ? "" : "ACTIVE")
+            : undefined,
         },
         {
-          label: "Đang tạm ẩn",
+          label: "Tạm ẩn",
           value: inactive,
-          subtext: "Bản nháp / Chưa mở",
           icon: EyeOff,
           accent: "amber",
+          active: activeStatus === "INACTIVE",
+          onClick: onStatusSelect
+            ? () => onStatusSelect(activeStatus === "INACTIVE" ? "" : "INACTIVE")
+            : undefined,
         },
         {
-          label: "Tổng số ngày học",
+          label: "Tổng ngày học",
           value: totalDays,
-          subtext: "Ngày bài học đã thiết kế",
           icon: CalendarDays,
           accent: "primary",
         },

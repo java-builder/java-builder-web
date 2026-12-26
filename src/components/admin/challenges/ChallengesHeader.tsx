@@ -18,22 +18,22 @@ export default function ChallengesHeader({
   isRefreshing = false,
 }: ChallengesHeaderProps) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-wrap items-start justify-between gap-3">
       <div>
         <div className="flex items-center gap-2.5 flex-wrap">
           <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            Quản lý Thử thách
+            Quản lý thử thách
           </h1>
-          <span className="inline-flex items-center rounded-md border border-border bg-surface px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
+          <span className="inline-flex items-center rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
             {totalCount.toLocaleString("vi-VN")} lộ trình
           </span>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          Thiết lập lộ trình rèn luyện theo ngày, quản lý giai đoạn (Phase), bài học và học viên tham gia
+          Quản lý lộ trình rèn luyện theo ngày, ảnh bìa, học phí và học viên tham gia
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         {onRefresh && (
           <RefreshButton onClick={onRefresh} isLoading={isRefreshing} />
         )}
@@ -41,10 +41,10 @@ export default function ChallengesHeader({
           type="button"
           size="sm"
           onClick={onCreate}
-          className="h-9 gap-1.5"
+          className="h-9 rounded-xl bg-[#FF5A1F] hover:bg-[#e04b16] text-white gap-1.5 shadow-xs cursor-pointer"
         >
-          <Plus className="h-3.5 w-3.5" />
-          <span>Tạo thử thách mới</span>
+          <Plus className="h-4 w-4" />
+          <span>Tạo thử thách</span>
         </Button>
       </div>
     </div>

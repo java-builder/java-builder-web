@@ -1,18 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
+import { useState } from "react";
 import Link from "next/link";
 import {
-  Edit2,
+  Edit,
   Trash2,
-  Calendar,
-  Eye,
   Layers,
   Users,
-  MoreVertical,
-  ExternalLink,
   UserPlus,
+  ExternalLink,
+  Flame,
+  Clock,
+  Coins,
+  Eye,
+  MoreHorizontal,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ChallengeLevel, ChallengeResponse } from "@/types/challenge";
@@ -26,41 +27,62 @@ interface ChallengeTableProps {
   onEnroll?: (challengeId: string, challengeTitle: string) => void;
 }
 
-const LEVEL_CONFIG: Record<
-  ChallengeLevel,
-  { label: string; className: string; dot: string }
-> = {
+const LEVEL_BADGE: Record<ChallengeLevel, { label: string; className: string }> = {
   INTERN: {
     label: "Intern",
     className:
-      "border-slate-200 bg-slate-50 text-slate-700 dark:border-border dark:bg-surface/40 dark:text-slate-300",
-    dot: "bg-slate-400",
+      "bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/20",
   },
   FRESHER: {
     label: "Fresher",
     className:
-      "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300",
-    dot: "bg-emerald-500",
+      "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
   },
   JUNIOR: {
     label: "Junior",
     className:
-      "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800/60 dark:bg-sky-950/40 dark:text-sky-300",
-    dot: "bg-sky-500",
+      "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
   },
   MIDDLE: {
     label: "Middle",
     className:
-      "border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-800/60 dark:bg-orange-950/40 dark:text-orange-300",
-    dot: "bg-orange-500",
+      "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
   },
   SENIOR: {
     label: "Senior",
     className:
-      "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-300",
-    dot: "bg-rose-500",
+      "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
   },
 };
+
+function ChallengeThumb({ challenge }: { challenge: ChallengeResponse }) {
+  const [imgErr, setImgErr] = useState(false);
+
+  if (challenge.thumbnailUrl && !imgErr) {
+    return (
+      /* eslint-disable-next-line @next/next/no-img-element */
+      <img
+        src={challenge.thumbnailUrl}
+        alt={challenge.title}
+        onError={() => setImgErr(true)}
+        className="w-full h-full object-cover"
+      />
+    );
+  }
+
+  return (
+    <div
+      className="w-full h-full flex items-center justify-center text-white/90"
+      style={{
+        background:
+          challenge.colorGradient ||
+          "linear-gradient(135deg, #f97316 0%, #ea580c 100%)",
+      }}
+    >
+      <Flame className="w-7 h-7 opacity-85" />
+    </div>
+  );
+}
 
 export default function ChallengeTable({
   challenges,
@@ -70,48 +92,24 @@ export default function ChallengeTable({
   onCreateNew,
   onEnroll,
 }: ChallengeTableProps) {
-  const [mounted, setMounted] = useState(false);
-  const [openMenu, setOpenMenu] = useState<{
-    id: string;
-    challenge: ChallengeResponse;
-    top: number;
-    right: number;
-  } | null>(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!openMenu) return;
-    const handleClose = () => setOpenMenu(null);
-    window.addEventListener("scroll", handleClose, true);
-    window.addEventListener("resize", handleClose);
-    return () => {
-      window.removeEventListener("scroll", handleClose, true);
-      window.removeEventListener("resize", handleClose);
-    };
-  }, [openMenu]);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
 
   if (isLoading) {
     return (
-      <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-xs">
-        <div className="p-4 border-b border-border bg-muted/20">
-          <div className="h-4 bg-muted rounded-full w-40 animate-pulse" />
-        </div>
-        <div className="divide-y divide-border">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="p-4 flex items-center justify-between gap-4 animate-pulse">
-              <div className="space-y-2 flex-1">
-                <div className="h-4 bg-muted rounded-full w-1/3" />
-                <div className="h-3 bg-muted rounded-full w-1/4" />
-              </div>
-              <div className="h-6 bg-muted rounded-full w-20" />
-              <div className="h-6 bg-muted rounded-full w-24" />
-              <div className="h-8 bg-muted rounded-xl w-28" />
+      <div className="space-y-4">
+        {[1, 2, 3].map((i) => (
+          <div
+            key={i}
+            className="bg-surface rounded-xl border border-border p-5 animate-pulse flex flex-col sm:flex-row gap-4"
+          >
+            <div className="w-full sm:w-44 aspect-video rounded-lg bg-muted shrink-0" />
+            <div className="flex-1 space-y-3 py-1">
+              <div className="h-4 bg-muted rounded w-1/2" />
+              <div className="h-3 bg-muted rounded w-3/4" />
+              <div className="h-5 bg-muted rounded w-2/3" />
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     );
   }
@@ -119,18 +117,22 @@ export default function ChallengeTable({
   if (challenges.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-surface py-16 text-center">
-        <div className="mx-auto w-12 h-12 rounded-full bg-primary-soft flex items-center justify-center text-primary mb-4">
-          <Layers className="h-6 w-6" />
+        <div className="mx-auto w-11 h-11 rounded-full bg-muted flex items-center justify-center text-muted-foreground mb-3.5">
+          <Layers className="h-5 w-5" />
         </div>
-        <h3 className="text-base font-semibold text-foreground">
-          Chưa có thử thách lập trình nào
+        <h3 className="text-sm font-semibold text-foreground">
+          Chưa có thử thách nào
         </h3>
-        <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-          Tạo lộ trình thử thách đầu tiên để học viên có thể rèn luyện kiến thức mỗi ngày.
+        <p className="mt-1 max-w-xs text-xs text-muted-foreground">
+          Tạo lộ trình thử thách mới để học viên rèn luyện thực chiến mỗi ngày.
         </p>
         {onCreateNew && (
-          <Button onClick={onCreateNew} variant="accent" size="sm" className="mt-5 gap-1.5 rounded-full">
-            + Tạo thử thách mới
+          <Button
+            onClick={onCreateNew}
+            size="sm"
+            className="mt-4 h-9 rounded-xl bg-[#FF5A1F] hover:bg-[#e04b16] text-white cursor-pointer"
+          >
+            Tạo thử thách mới
           </Button>
         )}
       </div>
@@ -138,297 +140,215 @@ export default function ChallengeTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-surface">
-      <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
-        <div>
-          <h3 className="text-sm font-semibold text-foreground">
-            Danh sách lộ trình thử thách
-          </h3>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            Bấm vào tên thử thách hoặc nút Lộ trình để cấu hình giai đoạn (Phase) và bài học từng ngày
-          </p>
-        </div>
-        <span className="whitespace-nowrap rounded-md border border-border bg-background px-2.5 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">
-          {challenges.length} thử thách
-        </span>
-      </div>
+    <div className="space-y-3.5">
+      {challenges.map((c) => {
+        const levelBadge =
+          LEVEL_BADGE[c.level as ChallengeLevel] || LEVEL_BADGE.JUNIOR;
+        const isActive = c.status === "ACTIVE";
+        const isFree =
+          Boolean(c.isFree) ||
+          c.price === undefined ||
+          c.price === null ||
+          Number(c.price) <= 0;
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm divide-y divide-border">
-          <thead className="bg-muted/40 text-[11px] uppercase tracking-wider font-semibold text-muted-foreground">
-            <tr>
-              <th scope="col" className="px-5 py-3 min-w-[300px]">
-                Thử thách
-              </th>
-              <th scope="col" className="px-4 py-3 whitespace-nowrap">
-                Cấp độ
-              </th>
-              <th scope="col" className="px-4 py-3 whitespace-nowrap">
-                Lộ trình
-              </th>
-              <th scope="col" className="px-4 py-3 whitespace-nowrap">
-                Học phí
-              </th>
-              <th scope="col" className="px-4 py-3 whitespace-nowrap">
-                Trạng thái
-              </th>
-              <th scope="col" className="px-5 py-3 text-right whitespace-nowrap">
-                Thao tác
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {challenges.map((c) => {
-              const levelCfg =
-                LEVEL_CONFIG[c.level as ChallengeLevel] || LEVEL_CONFIG.JUNIOR;
-              const isActive = c.status === "ACTIVE";
-              const isFree =
-                Boolean(c.isFree) ||
-                c.price === undefined ||
-                c.price === null ||
-                Number(c.price) <= 0;
-
-              return (
-                <tr
-                  key={c.id}
-                  className="hover:bg-muted/25 transition-colors duration-150 group"
+        return (
+          <div
+            key={c.id}
+            className="bg-surface rounded-xl border border-border hover:shadow-md transition-all duration-200"
+          >
+            <div className="p-5">
+              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                {/* Left 16:9 Thumbnail (matches CourseCard) */}
+                <Link
+                  href={`/admin/challenges/${c.id}`}
+                  className="relative w-full sm:w-44 aspect-video rounded-lg overflow-hidden bg-muted shrink-0 border border-border block"
                 >
-                  {/* Name & Metadata */}
-                  <td className="px-5 py-4">
-                    <div className="flex items-start gap-3">
-                      <div
-                        className="w-9 h-9 rounded-lg shrink-0 mt-0.5 flex items-center justify-center bg-background border border-border font-mono font-semibold text-xs text-foreground tabular-nums"
-                        title={`${c.totalDays} ngày`}
-                      >
-                        {c.totalDays}d
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <Link
-                            href={`/admin/challenges/${c.id}`}
-                            className="font-bold text-foreground hover:text-primary transition-colors line-clamp-1 text-sm"
-                            title={c.title}
-                          >
-                            {c.title}
-                          </Link>
-                          {c.category && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-muted text-muted-foreground border border-border">
-                              {c.category.name}
-                            </span>
-                          )}
-                        </div>
+                  <ChallengeThumb challenge={c} />
+                </Link>
 
-                        {c.description ? (
-                          <p className="mt-1 text-xs text-muted-foreground line-clamp-1 max-w-xl leading-relaxed">
-                            {c.description}
-                          </p>
-                        ) : (
-                          <p className="mt-1 font-mono text-[11px] text-muted-foreground/70 truncate max-w-md">
-                            /{c.slug}
-                          </p>
+                {/* Thin Vertical Divider (matches CourseCard) */}
+                <div className="hidden sm:block w-px h-22 bg-border shrink-0 self-center mx-1" />
+
+                {/* Middle Info */}
+                <div className="flex-1 min-w-0 w-full">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex-1 min-w-0">
+                      <Link
+                        href={`/admin/challenges/${c.id}`}
+                        className="block font-semibold text-foreground hover:text-primary transition-colors text-base mb-1 truncate"
+                        title={c.title}
+                      >
+                        {c.title}
+                      </Link>
+                      <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 mb-3 leading-relaxed">
+                        {c.description || "Chưa có mô tả cho lộ trình thử thách này."}
+                      </p>
+
+                      {/* Clean Metadata Strip (matches CourseCard) */}
+                      <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-xs text-muted-foreground">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${levelBadge.className}`}
+                        >
+                          {levelBadge.label}
+                        </span>
+
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border inline-flex items-center gap-1.5 ${
+                            isActive
+                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+                              : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
+                          }`}
+                        >
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              isActive ? "bg-emerald-500" : "bg-amber-500"
+                            }`}
+                          />
+                          {isActive ? "Đang mở" : "Tạm ẩn"}
+                        </span>
+
+                        {c.category && (
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-muted text-foreground/80 border border-border">
+                            {c.category.name}
+                          </span>
+                        )}
+
+                        <span className="inline-flex items-center gap-1 tabular-nums">
+                          <Clock className="w-3.5 h-3.5 text-muted-foreground/85" />
+                          <span>{c.totalDays} ngày</span>
+                        </span>
+
+                        <span className="inline-flex items-center gap-1 tabular-nums">
+                          <Eye className="w-3.5 h-3.5 text-muted-foreground/85" />
+                          <span>
+                            {isFree
+                              ? "Học thử toàn bộ"
+                              : `Thử ${c.freePreviewDays ?? 0} ngày`}
+                          </span>
+                        </span>
+
+                        <span className="inline-flex items-center gap-1 tabular-nums">
+                          <Coins className="w-3.5 h-3.5 text-muted-foreground/85" />
+                          <span className="font-semibold text-foreground">
+                            {!isFree && c.price
+                              ? `${c.price.toLocaleString("vi-VN")}đ`
+                              : "Miễn phí"}
+                          </span>
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Right Compact Actions (matches CourseCard MoreHorizontal menu) */}
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <Link
+                        href={`/admin/challenges/${c.id}`}
+                        className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-border bg-background hover:border-primary/50 hover:text-primary text-xs font-medium text-foreground transition-colors"
+                      >
+                        <Layers className="w-3.5 h-3.5" />
+                        <span>Lộ trình</span>
+                      </Link>
+
+                      <div className="relative">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setOpenMenuId(openMenuId === c.id ? null : c.id);
+                          }}
+                          className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors border border-border/60 cursor-pointer"
+                          title="Thao tác"
+                        >
+                          <MoreHorizontal className="w-4 h-4" />
+                        </button>
+
+                        {openMenuId === c.id && (
+                          <>
+                            <div
+                              className="fixed inset-0 z-30"
+                              onClick={() => setOpenMenuId(null)}
+                            />
+                            <div className="absolute right-0 top-full mt-1.5 w-48 bg-surface rounded-xl shadow-xl border border-border py-1 z-40">
+                              <Link
+                                href={`/admin/challenges/${c.id}`}
+                                onClick={() => setOpenMenuId(null)}
+                                className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+                              >
+                                <Layers className="w-3.5 h-3.5 text-primary" />
+                                <span>Quản lý lộ trình</span>
+                              </Link>
+
+                              {c.slug && (
+                                <Link
+                                  href={`/challenges/${c.slug}`}
+                                  target="_blank"
+                                  onClick={() => setOpenMenuId(null)}
+                                  className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+                                >
+                                  <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
+                                  <span>Xem trang học viên</span>
+                                </Link>
+                              )}
+
+                              <Link
+                                href={`/admin/challenges/${c.id}/enrollments`}
+                                onClick={() => setOpenMenuId(null)}
+                                className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+                              >
+                                <Users className="w-3.5 h-3.5 text-muted-foreground" />
+                                <span>Danh sách học viên</span>
+                              </Link>
+
+                              {onEnroll && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setOpenMenuId(null);
+                                    onEnroll(c.id, c.title);
+                                  }}
+                                  className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
+                                >
+                                  <UserPlus className="w-3.5 h-3.5 text-emerald-500" />
+                                  <span>Ghi danh học viên</span>
+                                </button>
+                              )}
+
+                              <div className="my-1 border-t border-border" />
+
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setOpenMenuId(null);
+                                  onEdit(c);
+                                }}
+                                className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
+                              >
+                                <Edit className="w-3.5 h-3.5 text-muted-foreground" />
+                                <span>Chỉnh sửa</span>
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setOpenMenuId(null);
+                                  onDelete(c.id, c.title);
+                                }}
+                                className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                                <span>Xóa thử thách</span>
+                              </button>
+                            </div>
+                          </>
                         )}
                       </div>
                     </div>
-                  </td>
-
-                  {/* Level */}
-                  <td className="px-4 py-4 whitespace-nowrap">
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${levelCfg.className}`}
-                    >
-                      <span className={`h-1.5 w-1.5 rounded-full ${levelCfg.dot}`} />
-                      {levelCfg.label}
-                    </span>
-                  </td>
-
-                  {/* Schedule */}
-                  <td className="px-4 py-4 whitespace-nowrap">
-                    <div className="flex flex-col text-xs">
-                      <span className="font-semibold text-foreground flex items-center gap-1.5 tabular-nums">
-                        <Calendar className="h-3.5 w-3.5 text-primary" />
-                        {c.totalDays} ngày
-                      </span>
-                      <span className="text-muted-foreground mt-0.5 flex items-center gap-1">
-                        <Eye className="h-3 w-3 text-emerald-500" />
-                        {isFree
-                          ? "Toàn bộ miễn phí"
-                          : `${c.freePreviewDays ?? 0} ngày học thử`}
-                      </span>
-                    </div>
-                  </td>
-
-                  {/* Price */}
-                  <td className="px-4 py-4 whitespace-nowrap">
-                    {!isFree && c.price ? (
-                      <span className="font-bold text-foreground text-sm tabular-nums">
-                        {c.price.toLocaleString("vi-VN")} đ
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                        Miễn phí
-                      </span>
-                    )}
-                  </td>
-
-                  {/* Status */}
-                  <td className="px-4 py-4 whitespace-nowrap">
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
-                        isActive
-                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-                          : "bg-muted text-muted-foreground border border-border"
-                      }`}
-                    >
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          isActive ? "bg-emerald-500" : "bg-muted-foreground"
-                        }`}
-                      />
-                      {isActive ? "Đang mở" : "Tạm ẩn"}
-                    </span>
-                  </td>
-
-                  {/* Actions */}
-                  <td className="px-5 py-4 text-right whitespace-nowrap">
-                    <div className="inline-flex items-center justify-end gap-1.5">
-                      <Button asChild variant="outline" size="sm" className="h-8 gap-1.5 px-3 text-xs">
-                        <Link href={`/admin/challenges/${c.id}`}>
-                          <Layers className="h-3.5 w-3.5" />
-                          <span>Lộ trình</span>
-                        </Link>
-                      </Button>
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (openMenu?.id === c.id) {
-                            setOpenMenu(null);
-                            return;
-                          }
-                          const rect = e.currentTarget.getBoundingClientRect();
-                          const dropdownHeight = 230;
-                          const spaceBelow = window.innerHeight - rect.bottom;
-                          const showAbove = spaceBelow < dropdownHeight && rect.top > dropdownHeight;
-                          setOpenMenu({
-                            id: c.id,
-                            challenge: c,
-                            top: showAbove ? rect.top - dropdownHeight - 4 : rect.bottom + 4,
-                            right: Math.max(16, window.innerWidth - rect.right),
-                          });
-                        }}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                        title="Thêm thao tác"
-                      >
-                        <MoreVertical className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-
-      {mounted &&
-        openMenu &&
-        createPortal(
-          <>
-            <div
-              className="fixed inset-0 z-40"
-              onClick={(e) => {
-                e.stopPropagation();
-                setOpenMenu(null);
-              }}
-            />
-            <div
-              style={{
-                position: "fixed",
-                top: `${openMenu.top}px`,
-                right: `${openMenu.right}px`,
-              }}
-              className="w-52 bg-surface rounded-2xl shadow-xl border border-border py-1.5 z-50 text-left animate-in fade-in zoom-in-95 duration-100"
-            >
-              <Link
-                href={`/admin/challenges/${openMenu.challenge.id}`}
-                className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors rounded-lg mx-1"
-                onClick={() => setOpenMenu(null)}
-              >
-                <Layers className="w-4 h-4 text-primary" />
-                <span>Chi tiết & Lộ trình</span>
-              </Link>
-
-              <Link
-                href={`/admin/challenges/${openMenu.challenge.id}/enrollments`}
-                className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors rounded-lg mx-1"
-                onClick={() => setOpenMenu(null)}
-              >
-                <Users className="w-4 h-4 text-sky-500" />
-                <span>Danh sách học viên</span>
-              </Link>
-
-              {onEnroll && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    const target = openMenu.challenge;
-                    setOpenMenu(null);
-                    onEnroll(target.id, target.title);
-                  }}
-                  className="flex items-center gap-2.5 w-full px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors text-left cursor-pointer rounded-lg"
-                >
-                  <UserPlus className="w-4 h-4 text-emerald-500" />
-                  <span>Ghi danh học viên</span>
-                </button>
-              )}
-
-              {openMenu.challenge.slug && (
-                <Link
-                  href={`/challenges/${openMenu.challenge.slug}`}
-                  target="_blank"
-                  className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors rounded-lg mx-1"
-                  onClick={() => setOpenMenu(null)}
-                >
-                  <ExternalLink className="w-4 h-4 text-muted-foreground" />
-                  <span>Xem trang học viên</span>
-                </Link>
-              )}
-
-              <div className="border-t border-border my-1" />
-
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  const target = openMenu.challenge;
-                  setOpenMenu(null);
-                  onEdit(target);
-                }}
-                className="flex items-center gap-2.5 w-full px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors text-left cursor-pointer"
-              >
-                <Edit2 className="w-4 h-4 text-muted-foreground" />
-                <span>Chỉnh sửa thông tin</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  const target = openMenu.challenge;
-                  setOpenMenu(null);
-                  onDelete(target.id, target.title);
-                }}
-                className="flex items-center gap-2.5 w-full px-3.5 py-2 text-xs font-medium text-destructive hover:bg-destructive/10 transition-colors text-left cursor-pointer"
-              >
-                <Trash2 className="w-4 h-4" />
-                <span>Xóa thử thách</span>
-              </button>
+                  </div>
+                </div>
+              </div>
             </div>
-          </>,
-          document.body
-        )}
+          </div>
+        );
+      })}
     </div>
   );
 }
