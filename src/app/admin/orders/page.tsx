@@ -23,7 +23,7 @@ import {
   useCleanupInactiveOrders,
   useDeleteInactiveOrder,
 } from "@/hooks/useOrder";
-import { useConfirm } from "@/hooks/useConfirm";
+import { confirmDialog } from "@/hooks/useConfirm";
 import { getErrorMessage } from "@/utils/apiError";
 import { OrderDetailResponse, OrderItemType, OrderStatus } from "@/types/order";
 import { AdminStatsGrid } from "@/components/admin/shared/AdminStatsGrid";
@@ -121,7 +121,6 @@ export default function AdminOrdersPage() {
   const [orderCode, setOrderCode] = useState("");
   const [status, setStatus] = useState<OrderStatus | "">("");
   const [selectedOrder, setSelectedOrder] = useState<OrderDetailResponse | null>(null);
-  const { confirm } = useConfirm();
   const cleanupMutation = useCleanupInactiveOrders();
   const deleteOrderMutation = useDeleteInactiveOrder();
 
@@ -155,50 +154,46 @@ export default function AdminOrdersPage() {
     setPage(1);
   };
 
-  const handleCleanupInactive = () => {
-    confirm(
-      async () => {
-        try {
-          const res = await cleanupMutation.mutateAsync();
-          const count = res.data ?? 0;
-          toast.success(
-            count > 0
-              ? `Đã dọn dẹp ${count} đơn hàng hết hạn / đã hủy`
-              : "Không có đơn hàng nào cần dọn dẹp"
-          );
-          refetch();
-        } catch (error) {
-          toast.error(getErrorMessage(error, "Không thể dọn dẹp đơn hàng"));
-        }
-      },
-      {
-        title: "Dọn dẹp đơn hàng hết hạn & đã hủy",
-        message:
-          "Thao tác này sẽ xóa vĩnh viễn toàn bộ đơn hàng có trạng thái Hết hạn hoặc Đã hủy cùng các giao dịch liên kết. Không ảnh hưởng đến đơn Đã thanh toán.",
-        confirmText: "Dọn dẹp ngay",
-        type: "danger",
-      }
-    );
+  const handleCleanupInactive = async () => {
+    const ok = await confirmDialog({
+      title: "Dọn dẹp đơn hàng hết hạn & đã hủy",
+      message:
+        "Thao tác này sẽ xóa vĩnh viễn toàn bộ đơn hàng có trạng thái Hết hạn hoặc Đã hủy cùng các giao dịch liên kết. Không ảnh hưởng đến đơn Đã thanh toán.",
+      confirmText: "Dọn dẹp ngay",
+      type: "danger",
+    });
+    if (!ok) return;
+
+    try {
+      const res = await cleanupMutation.mutateAsync();
+      const count = res.data ?? 0;
+      toast.success(
+        count > 0
+          ? `Đã dọn dẹp ${count} đơn hàng hết hạn / đã hủy`
+          : "Không có đơn hàng nào cần dọn dẹp"
+      );
+      refetch();
+    } catch (error) {
+      toast.error(getErrorMessage(error, "Không thể dọn dẹp đơn hàng"));
+    }
   };
 
-  const handleDeleteOrder = (order: OrderDetailResponse) => {
-    confirm(
-      async () => {
-        try {
-          await deleteOrderMutation.mutateAsync(order.id);
-          toast.success(`Đã xóa đơn hàng ${order.orderCode}`);
-          refetch();
-        } catch (error) {
-          toast.error(getErrorMessage(error, "Không thể xóa đơn hàng"));
-        }
-      },
-      {
-        title: `Xóa đơn hàng ${order.orderCode}`,
-        message: "Đơn hàng này và giao dịch liên kết sẽ bị xóa vĩnh viễn.",
-        confirmText: "Xóa đơn",
-        type: "danger",
-      }
-    );
+  const handleDeleteOrder = async (order: OrderDetailResponse) => {
+    const ok = await confirmDialog({
+      title: `Xóa đơn hàng ${order.orderCode}`,
+      message: "Đơn hàng này và giao dịch liên kết sẽ bị xóa vĩnh viễn.",
+      confirmText: "Xóa đơn",
+      type: "danger",
+    });
+    if (!ok) return;
+
+    try {
+      await deleteOrderMutation.mutateAsync(order.id);
+      toast.success(`Đã xóa đơn hàng ${order.orderCode}`);
+      refetch();
+    } catch (error) {
+      toast.error(getErrorMessage(error, "Không thể xóa đơn hàng"));
+    }
   };
 
   const orders = data?.data ?? [];

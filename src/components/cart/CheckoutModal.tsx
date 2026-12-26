@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState, FormEvent } from "react";
+import { useEffect, useMemo, useState, useCallback, FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { QRCodeSVG } from "qrcode.react";
 import {
   Check,
@@ -14,6 +16,9 @@ import {
 import { toast } from "react-hot-toast";
 import { getErrorMessage } from "@/utils/apiError";
 import { useCart } from "@/contexts/CartContext";
+import { useWebSocket } from "@/components/providers/PresenceProvider";
+import { subscribeToPaymentSuccess } from "@/lib/websocket";
+import { orderApi } from "@/services/order.service";
 import { useCoupons, usePreviewCoupon } from "@/hooks/useCoupon";
 import { useCreateOrder } from "@/hooks/useOrder";
 import {
@@ -156,6 +161,9 @@ function PayPalLogo() {
 }
 
 export default function CheckoutModal() {
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const { client, isConnected } = useWebSocket();
   const { checkout, closeCheckout, refreshCart } = useCart();
   const [couponInput, setCouponInput] = useState("");
   const [appliedPreview, setAppliedPreview] = useState<CouponPreviewResponse | null>(null);
@@ -179,18 +187,80 @@ export default function CheckoutModal() {
     }
   }, [checkout.isOpen]);
 
+  const handleOrderPaid = useCallback(() => {
+    setOrderResult((prev) => {
+      if (!prev || prev.status === OrderStatus.PAID) return prev;
+      return { ...prev, status: OrderStatus.PAID };
+    });
+    refreshCart();
+    queryClient.invalidateQueries({ queryKey: ["myOrders"] });
+    queryClient.invalidateQueries({ queryKey: ["currentUser"] });
+    checkout.onSuccess?.();
+  }, [checkout, queryClient, refreshCart]);
+
+  // 1. Direct WebSocket subscription while QR modal is open (works from ANY page, e.g. Home/Cart)
+  useEffect(() => {
+    if (
+      !checkout.isOpen ||
+      !orderResult ||
+      orderResult.status !== OrderStatus.PENDING ||
+      !client ||
+      !isConnected
+    ) {
+      return;
+    }
+
+    const subscription = subscribeToPaymentSuccess(client, (notification) => {
+      if (
+        orderResult.paymentCode &&
+        notification.orderCode &&
+        Number(notification.orderCode) !== Number(orderResult.paymentCode)
+      ) {
+        return;
+      }
+      toast.success("Thanh toán thành công!");
+      handleOrderPaid();
+    });
+
+    return () => {
+      subscription?.unsubscribe();
+    };
+  }, [checkout.isOpen, orderResult, client, isConnected, handleOrderPaid]);
+
+  // 2. Fallback window event listener (if page-level usePaymentWebSocket fired first)
   useEffect(() => {
     if (!checkout.isOpen || !orderResult || orderResult.status !== OrderStatus.PENDING) {
       return;
     }
-    const handlePaymentSuccess = () => {
-      setOrderResult((prev) => (prev ? { ...prev, status: OrderStatus.PAID } : prev));
-      refreshCart();
-      checkout.onSuccess?.();
+    const onPaymentSuccess = () => handleOrderPaid();
+    window.addEventListener("payment:success", onPaymentSuccess);
+    return () => window.removeEventListener("payment:success", onPaymentSuccess);
+  }, [checkout.isOpen, orderResult, handleOrderPaid]);
+
+  // 3. Fallback polling every 4s while QR modal is open (in case WS is temporarily disconnected)
+  useEffect(() => {
+    if (!checkout.isOpen || !orderResult || orderResult.status !== OrderStatus.PENDING) {
+      return;
+    }
+
+    let cancelled = false;
+    const timer = window.setInterval(async () => {
+      try {
+        const res = await orderApi.getOrderById(orderResult.orderId);
+        if (!cancelled && res.data?.status === OrderStatus.PAID) {
+          toast.success("Thanh toán thành công!");
+          handleOrderPaid();
+        }
+      } catch {
+        // ignore transient polling errors
+      }
+    }, 4000);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
     };
-    window.addEventListener("payment:success", handlePaymentSuccess);
-    return () => window.removeEventListener("payment:success", handlePaymentSuccess);
-  }, [checkout, orderResult, refreshCart]);
+  }, [checkout.isOpen, orderResult, handleOrderPaid]);
 
   useEffect(() => {
     if (!checkout.isOpen) return;
@@ -344,10 +414,20 @@ export default function CheckoutModal() {
                 </p>
                 <button
                   type="button"
-                  onClick={closeCheckout}
+                  onClick={() => {
+                    const isSubscription = orderResult.items?.some(
+                      (i) => i.itemType === OrderItemType.SUBSCRIPTION
+                    );
+                    closeCheckout();
+                    if (isSubscription) {
+                      router.push("/profile/subscription");
+                    }
+                  }}
                   className="mt-1 h-9 px-5 rounded-lg text-xs font-semibold bg-[#FF5A1F] hover:bg-[#e04b16] text-white transition-colors cursor-pointer"
                 >
-                  Bắt đầu học ngay
+                  {orderResult.items?.some((i) => i.itemType === OrderItemType.SUBSCRIPTION)
+                    ? "Xem gói Premium"
+                    : "Bắt đầu học ngay"}
                 </button>
               </div>
             ) : (

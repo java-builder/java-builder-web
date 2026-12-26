@@ -23,6 +23,7 @@ export const usePaymentWebSocket = (courseId?: string) => {
         window.dispatchEvent(new CustomEvent('payment:success', { detail: notification }));
       }
 
+      const isPricingPage = pathname?.startsWith('/pricing');
       const isChallengePage = pathname?.startsWith('/challenges');
       const isLearningPage =
         isChallengePage ||
@@ -31,7 +32,10 @@ export const usePaymentWebSocket = (courseId?: string) => {
         pathname?.startsWith('/courses') ||
         pathname?.startsWith('/interview');
 
-      if (notification.transactionType === 'SUBSCRIPTION') {
+      if (
+        notification.transactionType === 'SUBSCRIPTION' ||
+        (notification.transactionType === 'PAYIN' && isPricingPage)
+      ) {
         clearInterviewQuestionsCache();
 
         if (isChallengePage) {
@@ -39,7 +43,7 @@ export const usePaymentWebSocket = (courseId?: string) => {
           return;
         }
 
-        toast.success('🎉 Đăng ký Premium thành công!', {
+        toast.success('Đăng ký Premium thành công!', {
           duration: 5000,
           position: 'top-center',
           style: {
