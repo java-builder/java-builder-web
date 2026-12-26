@@ -5,7 +5,6 @@ import {
   BookOpen,
   ChevronDown,
   CheckCircle2,
-  Circle,
   Search,
   X,
 } from "lucide-react";
@@ -142,15 +141,15 @@ export default function DocsSidebar({
                   key={category.id}
                   type="button"
                   onClick={() => handleCategoryClick(category.id)}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-full text-[13px] transition-all cursor-pointer ${
+                  className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
                     isOverviewActive
-                      ? "bg-primary-soft text-primary font-semibold"
-                      : "text-foreground/80 hover:bg-muted/70 hover:text-foreground font-medium"
+                      ? "bg-muted/80 text-foreground font-semibold border-l-2 border-[#FF5A1F] rounded-l-none"
+                      : "text-text-muted hover:bg-muted/50 hover:text-foreground font-medium"
                   }`}
                 >
                   <BookOpen
-                    className={`w-4 h-4 shrink-0 ${
-                      isOverviewActive ? "text-primary" : "text-text-muted"
+                    className={`w-3.5 h-3.5 shrink-0 ${
+                      isOverviewActive ? "text-[#FF5A1F]" : "text-text-muted"
                     }`}
                   />
                   <span className="truncate">
@@ -201,10 +200,10 @@ export default function DocsSidebar({
 
                 {/* Chapter Lessons */}
                 {isExpanded && (
-                  <ul className="ml-3.5 pl-2.5 border-l border-border space-y-1 py-0.5">
+                  <ul className="ml-3 border-l border-border/80 space-y-0.5 py-0.5">
                     {!loadedChapters.has(category.id) ? (
-                      <li className="px-3 py-2 text-xs text-text-muted flex items-center gap-2">
-                        <div className="h-3.5 w-3.5 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+                      <li className="px-3 py-1.5 text-xs text-text-muted flex items-center gap-2">
+                        <div className="h-3 w-3 rounded-full border-2 border-primary border-t-transparent animate-spin" />
                         <span>Đang tải bài học...</span>
                       </li>
                     ) : category.topics.length > 0 ? (
@@ -221,31 +220,27 @@ export default function DocsSidebar({
                               type="button"
                               onClick={(e) => handleTopicClick(e, topic.id)}
                               title={topic.title}
-                              className={`w-full text-left px-3 py-2 rounded-xl text-[13px] transition-all flex items-start gap-2.5 cursor-pointer group/item ${
+                              className={`-ml-px w-full text-left pl-3 pr-2.5 py-1.5 rounded-r-lg border-l-2 text-[12.5px] transition-colors flex items-start gap-2 cursor-pointer group/item ${
                                 isTopicActive
-                                  ? "bg-primary-soft text-primary font-semibold"
-                                  : "text-foreground/80 hover:bg-muted/70 hover:text-foreground font-medium"
+                                  ? "border-[#FF5A1F] bg-muted/70 text-foreground font-semibold"
+                                  : "border-transparent text-text-muted hover:border-border hover:bg-muted/40 hover:text-foreground font-normal"
                               }`}
                             >
                               {topic.completed ? (
-                                <CheckCircle2
-                                  className={`w-4 h-4 shrink-0 mt-0.5 ${
-                                    isTopicActive
-                                      ? "text-primary"
-                                      : "text-success"
-                                  }`}
-                                />
+                                <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-[2px] text-emerald-500" />
                               ) : (
-                                <Circle
-                                  className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
+                                <span
+                                  className={`text-[11px] font-mono tabular-nums shrink-0 mt-[1px] w-4 text-right ${
                                     isTopicActive
-                                      ? "text-primary fill-primary/20"
-                                      : "text-text-muted/50 group-hover/item:text-primary"
+                                      ? "text-[#FF5A1F] font-semibold"
+                                      : "text-text-muted/70 group-hover/item:text-foreground/70"
                                   }`}
-                                />
+                                >
+                                  {index + 1}.
+                                </span>
                               )}
                               <span className="flex-1 leading-snug break-words min-w-0">
-                                {index + 1}. {strippedTitle}
+                                {strippedTitle}
                               </span>
                             </button>
                           </li>

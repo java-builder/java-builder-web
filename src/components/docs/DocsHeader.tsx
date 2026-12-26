@@ -5,7 +5,6 @@ import ThemeToggle from "@/components/header-components/ThemeToggle";
 import { CourseDetailResponse } from "@/types/course";
 import {
   ArrowLeft,
-  BookOpen,
   Heart,
   Menu,
   CheckCircle2,
@@ -71,12 +70,9 @@ export default function DocsHeader({
               <button
                 type="button"
                 onClick={onOverviewClick}
-                className="flex items-center gap-2 min-w-0 text-left group cursor-pointer"
+                className="flex items-center min-w-0 text-left group cursor-pointer"
                 title="Xem tổng quan khóa học"
               >
-                <div className="w-7 h-7 rounded-lg bg-primary-soft text-primary flex items-center justify-center shrink-0">
-                  <BookOpen className="w-3.5 h-3.5" />
-                </div>
                 <span className="text-sm font-bold text-foreground group-hover:text-primary transition-colors truncate">
                   {course.title}
                 </span>

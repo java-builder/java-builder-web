@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, BookOpen, Flame, Newspaper } from "lucide-react";
 import { Blog, BlogTypeDisplayNames } from "@/types/blog";
 import { formatApiDateOnly } from "@/utils/dateUtils";
 import BlogTypeIcon from "@/components/admin/blogs/BlogTypeIcon";
@@ -12,16 +13,20 @@ interface BlogSidebarProps {
   isLoadingRelated?: boolean;
 }
 
-export default function BlogSidebar({ blog, relatedBlogs, isLoadingRelated = false }: BlogSidebarProps) {
+export default function BlogSidebar({
+  blog,
+  relatedBlogs,
+  isLoadingRelated = false,
+}: BlogSidebarProps) {
   return (
-    <div className="space-y-3 sm:space-y-4">
-      {/* Author Info */}
-      <div className="bg-white dark:bg-muted rounded-lg shadow-sm border border-gray-200 dark:border-border p-3 sm:p-4">
-        <h3 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white mb-2 sm:mb-3">
-          Về tác giả
-        </h3>
-        <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center bg-white rounded-full">
+    <aside className="space-y-5">
+      {/* Author */}
+      <div className="rounded-2xl border border-border bg-surface p-4">
+        <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+          Tác giả
+        </span>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full overflow-hidden border border-border bg-white flex items-center justify-center shrink-0">
             <Image
               src="/logos/java-logo.png"
               alt="JavaBuilder"
@@ -30,12 +35,12 @@ export default function BlogSidebar({ blog, relatedBlogs, isLoadingRelated = fal
               className="w-full h-full object-contain"
             />
           </div>
-          <div>
-            <h4 className="text-xs sm:text-sm font-medium text-gray-900 dark:text-white">
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-foreground leading-tight">
               JavaBuilder
-            </h4>
-            <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">
-              Tác giả bài viết
+            </p>
+            <p className="text-xs text-muted-foreground mt-0.5 truncate">
+              Java & Backend Engineering
             </p>
           </div>
         </div>
@@ -43,129 +48,106 @@ export default function BlogSidebar({ blog, relatedBlogs, isLoadingRelated = fal
 
       {/* Related Blogs */}
       {(isLoadingRelated || relatedBlogs.length > 0) && (
-        <div className="bg-white dark:bg-muted rounded-lg shadow-sm border border-gray-200 dark:border-border p-3 sm:p-4">
-          <h3 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white mb-2 sm:mb-3">
-            Bài viết liên quan
-          </h3>
+        <div className="rounded-2xl border border-border bg-surface p-4">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Bài viết liên quan
+            </h3>
+            <Link
+              href="/blogs"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FF5A1F] hover:underline"
+            >
+              <span>Tất cả</span>
+              <ArrowRight className="w-3 h-3" />
+            </Link>
+          </div>
+
           {isLoadingRelated ? (
-            <div className="space-y-2 sm:space-y-3">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="flex space-x-2 ">
-                  <div className="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-md bg-gray-200 dark:bg-slate-700"></div>
-                  <div className="flex-1 min-w-0 space-y-2">
-                    <div className="h-3 bg-gray-200 dark:bg-slate-700 rounded w-full"></div>
-                    <div className="h-3 bg-gray-200 dark:bg-slate-700 rounded w-3/4"></div>
-                    <div className="h-2 bg-gray-200 dark:bg-slate-700 rounded w-1/2"></div>
+            <div className="space-y-3">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="flex gap-3 animate-pulse">
+                  <div className="w-[84px] aspect-video rounded-lg bg-muted shrink-0" />
+                  <div className="flex-1 min-w-0 space-y-2 py-0.5">
+                    <div className="h-3 bg-muted rounded w-full" />
+                    <div className="h-3 bg-muted rounded w-3/4" />
+                    <div className="h-2.5 bg-muted rounded w-1/3" />
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <>
-              <div className="space-y-2 sm:space-y-3">
-                {relatedBlogs.map((relatedBlog) => (
-                  <Link
-                    key={relatedBlog.id}
-                    href={`/blogs/${relatedBlog.slug}`}
-                    className="block group"
-                  >
-                    <div className="flex space-x-2">
-                      {relatedBlog.thumbnailUrl && (
-                        <div className="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-md overflow-hidden bg-gray-100 dark:bg-slate-700">
-                          <Image
-                            src={relatedBlog.thumbnailUrl}
-                            alt={relatedBlog.title}
-                            width={56}
-                            height={56}
-                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                          />
-                        </div>
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <h4 className="text-xs sm:text-sm font-medium text-gray-900 dark:text-white group-hover:text-accent-500 dark:group-hover:text-accent-400 transition-colors line-clamp-2 leading-tight">
-                          {relatedBlog.title}
-                        </h4>
-                        <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 mt-0.5 sm:mt-1">
-                          {formatApiDateOnly(relatedBlog.createdAt)}
-                        </p>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-              <div className="mt-2 sm:mt-3 pt-2 sm:pt-3 border-t border-gray-200 dark:border-border">
+            <div className="divide-y divide-border/60">
+              {relatedBlogs.map((relatedBlog) => (
                 <Link
-                  href="/blogs"
-                  className="text-xs sm:text-sm text-accent-500 hover:text-accent-600 dark:text-accent-400 dark:hover:text-accent-300 font-medium"
+                  key={relatedBlog.id}
+                  href={`/blogs/${relatedBlog.slug}`}
+                  className="group flex items-start gap-3 py-3 first:pt-0 last:pb-0 transition-colors"
                 >
-                  Xem tất cả →
+                  {relatedBlog.thumbnailUrl && (
+                    <div className="w-[84px] aspect-video rounded-lg overflow-hidden bg-muted border border-border/60 shrink-0">
+                      <Image
+                        src={relatedBlog.thumbnailUrl}
+                        alt={relatedBlog.title}
+                        width={84}
+                        height={48}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <h4 className="text-[13px] font-semibold text-foreground group-hover:text-[#FF5A1F] transition-colors line-clamp-2 leading-snug">
+                      {relatedBlog.title}
+                    </h4>
+                    <p className="text-[11px] text-muted-foreground tabular-nums mt-1">
+                      {formatApiDateOnly(relatedBlog.createdAt)}
+                    </p>
+                  </div>
                 </Link>
-              </div>
-            </>
+              ))}
+            </div>
           )}
         </div>
       )}
 
-      {/* Quick Actions */}
-      <div className="bg-white dark:bg-muted rounded-lg shadow-sm border border-gray-200 dark:border-border p-3 sm:p-4">
-        <h3 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white mb-2 sm:mb-3">
-          Hành động nhanh
-        </h3>
-        <div className="space-y-1 sm:space-y-2">
+      {/* Compact Explore Pills */}
+      <div className="rounded-2xl border border-border bg-surface p-4">
+        <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+          Khám phá thêm
+        </span>
+        <div className="flex flex-wrap gap-1.5">
           <Link
             href="/blogs"
-            className="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 dark:hover:bg-muted transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-background hover:border-[#FF5A1F]/50 hover:text-[#FF5A1F] text-xs font-medium text-foreground transition-colors"
           >
-            <svg
-              className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 dark:text-gray-500 flex-shrink-0"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
-              />
-            </svg>
-            <span className="text-xs sm:text-sm text-gray-700 dark:text-gray-300">
-              Tất cả bài viết
-            </span>
+            <Newspaper className="w-3.5 h-3.5 text-muted-foreground" />
+            <span>Tất cả bài viết</span>
           </Link>
           <Link
             href={`/blogs?blogType=${blog.blogType}`}
-            className="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 dark:hover:bg-muted transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-background hover:border-[#FF5A1F]/50 hover:text-[#FF5A1F] text-xs font-medium text-foreground transition-colors"
           >
             <BlogTypeIcon
               blogType={blog.blogType}
-              className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 dark:text-gray-500 flex-shrink-0"
+              className="w-3.5 h-3.5 text-muted-foreground"
             />
-            <span className="text-xs sm:text-sm text-gray-700 dark:text-gray-300">
-              {BlogTypeDisplayNames[blog.blogType]}
-            </span>
+            <span>{BlogTypeDisplayNames[blog.blogType]}</span>
           </Link>
           <Link
             href="/courses"
-            className="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 dark:hover:bg-muted transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-background hover:border-[#FF5A1F]/50 hover:text-[#FF5A1F] text-xs font-medium text-foreground transition-colors"
           >
-            <svg
-              className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 dark:text-gray-500 flex-shrink-0"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-              />
-            </svg>
-            <span className="text-xs sm:text-sm text-gray-700 dark:text-gray-300">Khóa học</span>
+            <BookOpen className="w-3.5 h-3.5 text-muted-foreground" />
+            <span>Khóa học</span>
+          </Link>
+          <Link
+            href="/challenges"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-background hover:border-[#FF5A1F]/50 hover:text-[#FF5A1F] text-xs font-medium text-foreground transition-colors"
+          >
+            <Flame className="w-3.5 h-3.5 text-muted-foreground" />
+            <span>Thử thách</span>
           </Link>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }
