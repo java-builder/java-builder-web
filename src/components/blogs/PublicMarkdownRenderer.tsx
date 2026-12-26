@@ -6,13 +6,11 @@ import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
 import { markdownSanitizeSchema } from "@/lib/markdown-sanitize";
 import dynamic from "next/dynamic";
-import { useTheme } from "next-themes";
-import React, { useState } from "react";
+import React from "react";
 import type { Components } from "react-markdown";
 import { slugify } from "@/utils/markdown";
+import CodeBlock from "@/components/markdown/CodeBlock";
 import {
-  Check,
-  Copy,
   Info,
   Lightbulb,
   AlertTriangle,
@@ -21,10 +19,6 @@ import {
 } from "lucide-react";
 
 const MermaidBlock = dynamic(() => import("@/components/markdown/MermaidBlock"), {
-  ssr: false,
-});
-
-const CodeHighlighter = dynamic(() => import("@/components/markdown/CodeHighlighter"), {
   ssr: false,
 });
 
@@ -47,33 +41,10 @@ const getTextFromChildren = (children: React.ReactNode): string => {
   return "";
 };
 
-const hashString = (str: string): string => {
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    hash = (hash << 5) - hash + str.charCodeAt(i);
-    hash |= 0;
-  }
-  return hash.toString(36);
-};
-
 export default function PublicMarkdownRenderer({
   content,
   className = "",
 }: PublicMarkdownRendererProps) {
-  const { resolvedTheme } = useTheme();
-  const [copiedCode, setCopiedCode] = useState<string | null>(null);
-  const codeTheme: "dark" | "light" = resolvedTheme === "dark" ? "dark" : "light";
-
-  const copyToClipboard = async (code: string, id: string) => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopiedCode(id);
-      setTimeout(() => setCopiedCode(null), 2000);
-    } catch (err) {
-      console.error("Failed to copy:", err);
-    }
-  };
-
   const components: Components = {
     h1(props) {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -168,84 +139,16 @@ export default function PublicMarkdownRenderer({
           return <MermaidBlock chart={codeString} />;
         }
 
-        const languageMap: Record<string, string> = {
-          springboot: "java",
-          js: "javascript",
-          ts: "typescript",
-          sh: "bash",
-          yml: "yaml",
-        };
-        const highlightLanguage =
-          languageMap[rawLanguage.toLowerCase()] || rawLanguage.toLowerCase();
-        const codeId = `code-${hashString(codeString)}`;
-        const displayLanguage =
-          rawLanguage === "js" || rawLanguage === "javascript"
-            ? "JavaScript"
-            : rawLanguage === "ts" || rawLanguage === "typescript"
-              ? "TypeScript"
-              : rawLanguage.toUpperCase();
-
-        return (
-          <div className="not-prose relative my-6 rounded-xl border border-slate-200 dark:border-[#30363d] overflow-hidden bg-[#f6f8fa] dark:bg-[#0d1117] shadow-2xs">
-            {/* Clean VS Code / GitHub Header Bar */}
-            <div className="flex items-center justify-between px-4 py-2 bg-slate-100/80 dark:bg-[#161b22] border-b border-slate-200 dark:border-[#30363d]">
-              <span className="text-[11px] font-mono font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase select-none">
-                {displayLanguage}
-              </span>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  copyToClipboard(codeString, codeId);
-                }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-muted transition-colors cursor-pointer select-none"
-                title="Copy code"
-              >
-                {copiedCode === codeId ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" strokeWidth={2.5} />
-                    <span className="text-emerald-600 dark:text-emerald-400">Đã chép</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Sao chép</span>
-                  </>
-                )}
-              </button>
-            </div>
-            {/* Code highlighter */}
-            <div className="text-sm font-normal overflow-x-auto relative">
-              <CodeHighlighter
-                language={highlightLanguage}
-                code={codeString}
-                theme={codeTheme}
-                showLineNumbers={false}
-                wrapLines={true}
-                wrapLongLines={true}
-                customStyle={{
-                  margin: 0,
-                  padding: "0.95rem 1.15rem",
-                  background: "transparent",
-                  fontSize: "0.845rem",
-                  lineHeight: "1.6",
-                  fontFamily:
-                    'JetBrains Mono, Fira Code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-                }}
-              />
-            </div>
-          </div>
-        );
+        return <CodeBlock language={rawLanguage} code={codeString} />;
       }
 
       return (
         <code
           style={{
             fontFamily:
-              'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace',
+              'JetBrains Mono, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace',
           }}
-          className="px-[0.4em] py-[0.2em] text-[85%] bg-[#eff1f3] dark:bg-[#30363d]/75 text-[#1f2328] dark:text-[#e6edf3] rounded-[6px] break-words"
+          className="px-1.5 py-0.5 text-[0.84em] font-medium bg-slate-100 dark:bg-slate-800/90 text-[#c2410c] dark:text-[#fb923c] border border-slate-200/80 dark:border-slate-700/70 rounded-md break-words"
           {...rest}
         >
           {children}

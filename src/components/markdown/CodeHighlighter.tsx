@@ -9,6 +9,7 @@ export interface CodeHighlighterProps {
   theme?: "dark" | "light";
   className?: string;
   customStyle?: CSSProperties;
+  lineNumberStyle?: CSSProperties;
   wrapLines?: boolean;
   wrapLongLines?: boolean;
   showLineNumbers?: boolean;
@@ -76,66 +77,67 @@ const githubLightTheme: Record<string, CSSProperties> = {
   annotation: { color: "#8250df" },
 };
 
-// Official GitHub Dark Default (Primer) Prism palette
-const githubDarkTheme: Record<string, CSSProperties> = {
+// Authentic IntelliJ IDEA Dark (New UI) palette — tailored for Java / Spring Boot
+const intellijDarkTheme: Record<string, CSSProperties> = {
   'code[class*="language-"]': {
-    color: "#e6edf3",
+    color: "#BCBEC4",
     background: "none",
     textAlign: "left",
     whiteSpace: "pre",
     wordSpacing: "normal",
     wordBreak: "normal",
     wordWrap: "normal",
-    lineHeight: "1.6",
+    lineHeight: "1.65",
     tabSize: 4,
     hyphens: "none",
   },
   'pre[class*="language-"]': {
-    color: "#e6edf3",
+    color: "#BCBEC4",
     background: "transparent",
     textAlign: "left",
     whiteSpace: "pre",
     wordSpacing: "normal",
     wordBreak: "normal",
     wordWrap: "normal",
-    lineHeight: "1.6",
+    lineHeight: "1.65",
     tabSize: 4,
     hyphens: "none",
     overflow: "auto",
   },
-  comment: { color: "#8b949e" },
-  prolog: { color: "#8b949e" },
-  doctype: { color: "#8b949e" },
-  cdata: { color: "#8b949e" },
-  punctuation: { color: "#e6edf3" },
-  namespace: { opacity: 0.8 },
-  property: { color: "#79c0ff" },
-  tag: { color: "#7ee787" },
-  boolean: { color: "#79c0ff" },
-  number: { color: "#79c0ff" },
-  constant: { color: "#79c0ff" },
-  symbol: { color: "#79c0ff" },
-  deleted: { color: "#ffdcd7", backgroundColor: "#67060c" },
-  selector: { color: "#7ee787" },
-  "attr-name": { color: "#79c0ff" },
-  string: { color: "#a5d6ff" },
-  char: { color: "#a5d6ff" },
-  builtin: { color: "#79c0ff" },
-  inserted: { color: "#aff5b4", backgroundColor: "#033a16" },
-  operator: { color: "#ff7b72" },
-  entity: { color: "#79c0ff", cursor: "help" },
-  url: { color: "#a5d6ff" },
-  variable: { color: "#ffa657" },
-  atrule: { color: "#ff7b72" },
-  "attr-value": { color: "#a5d6ff" },
-  function: { color: "#d2a8ff" },
-  "class-name": { color: "#ffa657" },
-  keyword: { color: "#ff7b72" },
-  regex: { color: "#a5d6ff" },
-  important: { color: "#ff7b72", fontWeight: "600" },
+  comment: { color: "#7A7E85", fontStyle: "italic" },
+  prolog: { color: "#7A7E85" },
+  doctype: { color: "#7A7E85" },
+  cdata: { color: "#7A7E85" },
+  punctuation: { color: "#BCBEC4" },
+  namespace: { color: "#BCBEC4" },
+  keyword: { color: "#CF8E6D", fontWeight: "500" },
+  atrule: { color: "#CF8E6D" },
+  boolean: { color: "#CF8E6D" },
+  operator: { color: "#BCBEC4" },
+  annotation: { color: "#B3AE60" },
+  decorator: { color: "#B3AE60" },
+  function: { color: "#56A8F5" },
+  "class-name": { color: "#D6D8DE" },
+  builtin: { color: "#56A8F5" },
+  string: { color: "#6AAB73" },
+  char: { color: "#6AAB73" },
+  "attr-value": { color: "#6AAB73" },
+  regex: { color: "#6AAB73" },
+  url: { color: "#6AAB73" },
+  number: { color: "#2AACB8" },
+  constant: { color: "#C77DBB", fontStyle: "italic" },
+  symbol: { color: "#C77DBB" },
+  property: { color: "#C77DBB" },
+  variable: { color: "#C77DBB" },
+  tag: { color: "#D5B778" },
+  selector: { color: "#D5B778" },
+  "attr-name": { color: "#BABABA" },
+  entity: { color: "#2AACB8", cursor: "help" },
+  inserted: { color: "#6AAB73", backgroundColor: "#294436" },
+  deleted: { color: "#F75464", backgroundColor: "#482628" },
+  important: { color: "#CF8E6D", fontWeight: "600" },
   bold: { fontWeight: "600" },
   italic: { fontStyle: "italic" },
-  annotation: { color: "#d2a8ff" },
 };
 
 export default function CodeHighlighter({
@@ -144,17 +146,19 @@ export default function CodeHighlighter({
   theme = "dark",
   className,
   customStyle,
+  lineNumberStyle,
   wrapLines = true,
-  wrapLongLines = true,
+  wrapLongLines = false,
   showLineNumbers = false,
 }: CodeHighlighterProps) {
   return (
     <SyntaxHighlighter
       language={language}
-      style={theme === "dark" ? githubDarkTheme : githubLightTheme}
+      style={theme === "dark" ? intellijDarkTheme : githubLightTheme}
       PreTag="div"
       className={className}
       showLineNumbers={showLineNumbers}
+      lineNumberStyle={lineNumberStyle}
       wrapLines={wrapLines}
       wrapLongLines={wrapLongLines}
       customStyle={customStyle}
