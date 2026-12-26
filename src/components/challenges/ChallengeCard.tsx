@@ -97,46 +97,39 @@ export function ChallengeCard({ challenge, userProgress }: ChallengeCardProps) {
               className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             />
           )}
-          {/* Subtle top-right highlight & bottom dark scrim for text contrast on any gradient/image */}
+          {/* Subtle top scrim for top badges contrast */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.22),transparent_55%)]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/5"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/25"
           />
 
           {/* Top Badges */}
           <div className="relative flex items-center justify-between gap-1.5 z-10">
             <div className="flex items-center gap-1 min-w-0">
-              <span className="inline-flex items-center rounded-full border border-white/25 bg-black/25 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white shadow-xs truncate">
+              <span className="inline-flex items-center rounded-full border border-white/25 bg-black/35 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white shadow-xs truncate">
                 {challenge.tag}
               </span>
               {challenge.freePreviewDays && challenge.freePreviewDays > 0 ? (
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/20 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white shadow-xs whitespace-nowrap">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+                <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-black/35 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white shadow-xs whitespace-nowrap">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   Thử {challenge.freePreviewDays} ngày
                 </span>
               ) : null}
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/35 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white shadow-xs shrink-0 whitespace-nowrap">
+            <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/40 backdrop-blur-md px-2 py-0.5 text-[10px] font-bold text-white shadow-xs shrink-0 whitespace-nowrap">
               <Clock className="w-3 h-3" />
               {challenge.totalDays} Ngày
             </span>
           </div>
 
-          {/* Banner Center Title */}
-          <div className="relative z-10">
-            {challenge.category && (
-              <span className="inline-block rounded bg-black/25 backdrop-blur-xs px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase text-white/95 mb-1 border border-white/15">
+          {/* Bottom-left subtle category pill */}
+          {challenge.category && (
+            <div className="relative z-10">
+              <span className="inline-block rounded-md bg-black/45 backdrop-blur-md px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-white/95 border border-white/15">
                 {challenge.category}
               </span>
-            )}
-            <h3 className="text-sm font-extrabold leading-snug line-clamp-2 text-white drop-shadow-xs">
-              {challenge.title}
-            </h3>
-          </div>
+            </div>
+          )}
         </div>
       </Link>
 
